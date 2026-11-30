@@ -35,7 +35,7 @@ function Ticket({ cta, onTear }) {
         <span className="display ticket__name">
           <span className="hl-teal">Build Forward</span>
         </span>
-        <span className="label ticket__meta">Kickoff TBA · Build for 2 months</span>
+        <span className="label ticket__meta">Opens Feb 6, 2027 · Build for 7 weeks</span>
       </div>
     </TearTicket>
   )
@@ -94,8 +94,12 @@ export default function Footer() {
         </nav>
         <div>
           <p className="label site-footer__h">Contact</p>
-          {event.links.contactEmail ? (
-            <a href={`mailto:${event.links.contactEmail}`}>{event.links.contactEmail}</a>
+          {event.links.contactEmails.length ? (
+            <ul>
+              {event.links.contactEmails.map((m) => (
+                <li key={m}><a href={`mailto:${m}`}>{m}</a></li>
+              ))}
+            </ul>
           ) : (
             <p className="site-footer__muted">Contact details coming soon.</p>
           )}
@@ -103,7 +107,7 @@ export default function Footer() {
         <div>
           <p className="label site-footer__h">Follow</p>
           <ul>
-            {event.socials.map((x) => (
+            {[...(event.links.devpost ? [{ name: 'Devpost', url: event.links.devpost }] : []), ...event.socials].map((x) => (
               <li key={x.name}>
                 <a href={x.url} target="_blank" rel="noopener noreferrer">
                   {x.name}

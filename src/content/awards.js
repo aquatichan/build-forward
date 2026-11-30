@@ -34,7 +34,19 @@ export const special = {
         { label: 'Open source repo', url: 'https://github.com/Graphify-Labs/graphify' },
       ],
     },
-    { hint: 'Most social impact', name: '', sponsor: '' },
-    { hint: 'Wildest idea', name: '', sponsor: '' },
+    {
+      name: 'Momen Prize',
+      sponsor: 'Momen',
+      text: 'Build your project with Momen, the AI + no-code app builder. Every participant gets $100 in Momen credit during the hackathon to build with.',
+      prize: '$2,000 in Momen credit for each winner',
+      links: [{ label: 'momen.app', url: 'https://momen.app/' }],
+    },
+    {
+      name: 'Scrimba Pro',
+      sponsor: 'Scrimba',
+      text: 'Interactive coding courses for leveling up after the hackathon, from web dev to building with AI.',
+      prize: 'Up to 10 one-year Scrimba Pro subscriptions for winners',
+      links: [{ label: 'scrimba.com', url: 'https://scrimba.com/' }],
+    },
   ],
 }

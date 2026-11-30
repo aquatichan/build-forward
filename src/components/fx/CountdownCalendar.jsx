@@ -9,7 +9,7 @@ import Icon from '../ui/Icon.jsx'
 
 const DAY = 86400000
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-const at = (iso) => new Date(iso + 'T09:00:00') // milestones count down to 9 AM local
+const at = (m) => new Date(m.at || m.date + 'T09:00:00') // exact Central time when given
 const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
 const pad = (n) => String(n).padStart(2, '0')
 const startOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate())
@@ -24,7 +24,7 @@ function relative(d, now) {
 
 export default function CountdownCalendar() {
   const [now, setNow] = useState(() => new Date())
-  const dated = useMemo(() => event.timeline.filter((m) => m.date).map((m) => ({ ...m, when: at(m.date) })), [])
+  const dated = useMemo(() => event.timeline.filter((m) => m.date).map((m) => ({ ...m, when: at(m) })), [])
   const next = dated.find((m) => m.when > now)
   const [month, setMonth] = useState(() => {
     const d = next ? next.when : new Date()
@@ -71,7 +71,7 @@ export default function CountdownCalendar() {
   return (
     <div className="cal">
       <div className="cal__count">
-        <p className="cal__eyebrow">{next ? `Until ${next.label.toLowerCase()}` : 'Counting down to kickoff'}</p>
+        <p className="cal__eyebrow">{next ? `Until ${next.label.toLowerCase()}` : 'Counting down'}</p>
         {next ? (
           <div className="cal__digits" role="timer" aria-live="off">
             {parts.map(([unit, v]) => (
@@ -150,7 +150,7 @@ export default function CountdownCalendar() {
         </div>
 
         <ul className="cal__legend">
-          {event.timeline.map((m) => {
+          {event.timeline.filter((m) => m.key).map((m) => {
             const d = dated.find((x) => x.id === m.id)
             return (
               <li key={m.id}>

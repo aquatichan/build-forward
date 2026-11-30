@@ -15,7 +15,6 @@ export const rules = {
 // While a group is empty its carousel shows labeled placeholder frames (no faces).
 // `slug` picks the placeholder art (public/placeholders/people-<slug>-1..5.jpg).
 export const people = [
-  { group: 'Organizers', slug: 'organizers', members: [] },
-  { group: 'Judges & mentors', slug: 'leads', members: [] },
+  { group: 'Judges', slug: 'leads', members: [] },
   { group: 'Founding team', slug: 'founders', members: [] },
 ]
