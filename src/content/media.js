@@ -23,8 +23,7 @@ export const schoolCards = {
 // name: company name · pitch: one sentence on what the company does · provides: what they give the challenge.
 // Leave pitch/provides empty ('') until the sponsor confirms the wording; the card shows "Details coming soon".
 export const sponsors = [
-  { src: '/sponsors/graphify.png', name: 'Graphify Labs', note: 'YC S26', pitch: 'Code knowledge graphs that give AI coding agents and teams shared context: auto wiki, PR reviews and memory.', provides: 'Best Use of Graphify award: 1 month of Graphify Pro for the winning team.', width: 150, rotate: -8 },
-  { src: '/sponsors/momen.png', name: 'Momen', note: 'Tool sponsor', pitch: 'An AI + no-code platform for building full-stack, AI-powered apps.', provides: '$100 credit for every participant, $2,000 credit per winner, and a pre-build workshop.', width: 150, rotate: 6 },
-  { src: '/sponsors/scrimba.png', name: 'Scrimba', note: 'Prize partner', pitch: 'Interactive coding courses you can pause and edit, from web dev to AI.', provides: 'Up to 10 one-year Scrimba Pro subscriptions for winners.', width: 150, rotate: -4 },
-  { src: '/placeholders/sponsor-04.png', name: 'Sponsor 04', note: 'Placeholder', pitch: '', provides: '', width: 150, rotate: 9 },
+  { src: '/sponsors/graphify.png', name: 'Graphify Labs', note: 'YC S26', pitch: 'Code knowledge graphs that give AI coding agents and teams shared context: auto wiki, PR reviews and memory.', provides: 'Best Use of Graphify award · free plan for every team', width: 150, rotate: -8 },
+  { src: '/sponsors/momen.png', name: 'Momen', note: 'Tool sponsor', pitch: 'An AI + no-code platform for building full-stack, AI-powered apps.', provides: 'Momen Prize · credit for every builder · opening workshop', width: 150, rotate: 6 },
+  { src: '/sponsors/scrimba.png', name: 'Scrimba', note: 'Prize partner', pitch: 'Interactive coding courses you can pause and edit, from web dev to AI.', provides: 'Scrimba Pro for winners', width: 150, rotate: -4 },
 ]

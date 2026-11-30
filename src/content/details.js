@@ -2,7 +2,7 @@
 export const facts = [
   { icon: 'calendar', title: 'The competition', text: 'A global, student-led build challenge across four AI tracks.' },
   { icon: 'users', title: 'Who can participate', text: 'High school students anywhere in the world. Full eligibility and team-size rules posting soon.' },
-  { icon: 'flag', title: 'The exhibition', text: 'A digital showcase featuring student projects and stories.' },
+  { icon: 'flag', title: 'The format', text: 'Online and team-based. Seven weeks to build, from Feb 6 to Mar 27, 2027.' },
 ]
 
 export const rules = {

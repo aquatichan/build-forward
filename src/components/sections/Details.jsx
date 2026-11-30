@@ -2,7 +2,6 @@ import { lazy, useRef } from 'react'
 import { facts, rules } from '../../content/details.js'
 import { tiers, tracks, grandNote, special } from '../../content/awards.js'
 import WhenNear from '../ui/WhenNear.jsx'
-import SponsorStickers from '../fx/SponsorStickers.jsx'
 import PeopleCarousels from '../fx/PeopleCarousels.jsx'
 import Icon from '../ui/Icon.jsx'
 
@@ -41,7 +40,7 @@ export default function Details() {
           {rules.note}
         </p>
 
-        {/* awards: tiers, tracks (with their sponsors), grand awards podium, special awards */}
+        {/* awards: tiers, tracks, grand awards podium, special awards */}
         <div className="prizes">
           <div className="prizes__head reveal">
             <h2 className="section-title details__title">
@@ -81,10 +80,7 @@ export default function Details() {
                 <ul className="track__ideas" aria-label="Example ideas">
                   {t.ideas.map((x) => <li key={x}>{x}</li>)}
                 </ul>
-                <p className="track__by">Track sponsors</p>
-                <div className="track__sponsors">
-                  <SponsorStickers sponsors={t.sponsors} />
-                </div>
+                <p className="track__by">{t.sponsor ? <>Sponsored by <strong>{t.sponsor}</strong></> : 'Track sponsor TBA'}</p>
               </li>
             ))}
           </ul>
@@ -114,32 +110,21 @@ export default function Details() {
           <p className="awards__lede reveal">{special.note}</p>
           <ul className="specials">
             {special.awards.map((a, i) => (
-              <li key={i} className={`special reveal${a.name ? ' is-open' : ''}`} style={{ '--d': `${i * 80}ms` }}>
-                <span className="special__seal" aria-hidden="true">{a.name ? '★' : '?'}</span>
-                <span className="special__n">Special award {String(i + 1).padStart(2, '0')}</span>
-                <h4 className="special__name">{a.name || 'Sealed'}</h4>
-                {a.name ? (
-                  <>
-                    <p className="special__text">{a.text}</p>
-                    {a.prize && (
-                      <p className="special__prize">
-                        <Icon name="gift" size={16} /> {a.prize}
-                      </p>
-                    )}
-                    {a.links && (
-                      <p className="special__links">
-                        {a.links.map((l) => (
-                          <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">
-                            {l.label} <Icon name="arrowUpRight" size={13} />
-                          </a>
-                        ))}
-                      </p>
-                    )}
-                  </>
-                ) : (
-                  <p className="special__hint">Rumored: {a.hint.toLowerCase()}</p>
-                )}
-                <span className="special__tag">{a.sponsor ? `By ${a.sponsor}` : 'Sponsor TBA'}</span>
+              <li key={i} className="special is-open reveal" style={{ '--c': a.color, '--d': `${i * 80}ms` }}>
+                <div className="special__head">
+                  <img className="special__logo" src={a.logo} alt="" width="56" height="56" loading="lazy" />
+                  <div>
+                    <span className="special__n">Special award · {a.sponsor}</span>
+                    <h4 className="special__name">{a.name}</h4>
+                  </div>
+                </div>
+                <p className="special__text">{a.text}</p>
+                <p className="special__prize">
+                  <Icon name="gift" size={18} /> {a.prize}
+                </p>
+                <a className="special__link" href={a.link.url} target="_blank" rel="noopener noreferrer">
+                  {a.link.label} <Icon name="arrowUpRight" size={13} />
+                </a>
               </li>
             ))}
           </ul>

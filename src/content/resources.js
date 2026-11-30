@@ -1,30 +1,9 @@
 // Student resources, keynote speakers, and programs.
 
-export const resources = [
-  {
-    name: 'JetBrains Student Pack',
-    by: 'JetBrains',
-    text: 'Free access to JetBrains IDEs (IntelliJ IDEA, PyCharm, WebStorm and more) plus AI tools, for as long as you are a student.',
-    cta: 'Get the Student Pack',
-    url: 'https://www.jetbrains.com/academy/student-pack/',
-    color: '#ff2d7a',
-  },
-  {
-    name: 'Momen credits + workshop',
-    by: 'Momen',
-    text: '$100 in Momen credit for every participant, issued during the hackathon, plus a pre-build workshop on building an AI-powered app with AI + no-code.',
-    cta: 'Visit Momen',
-    url: 'https://momen.app/',
-    color: '#1f8bff',
-  },
-  {
-    name: 'Graphify Free plan',
-    by: 'Graphify Labs',
-    text: 'Index up to 3 repos into a code knowledge graph your AI coding agent and teammates share. Hosted or through MCP.',
-    cta: 'Start free',
-    url: 'https://app.graphify.com',
-    color: '#2f9e5b',
-  },
+// Sponsor perks every participant can claim. (Winner prizes live in awards.js; public tools in library.js.)
+export const perks = [
+  { sponsor: 'Momen', logo: '/sponsors/momen.png', color: '#1f8bff', what: '$100 in Momen credit', how: 'Issued to every participant during the hackathon.', url: 'https://momen.app/' },
+  { sponsor: 'Graphify', logo: '/sponsors/graphify.png', color: '#2f9e5b', what: 'Graphify Free plan', how: 'Index up to 3 repos for your AI coding agent. Need more? Ask us.', url: 'https://app.graphify.com' },
 ]
 
 // Keynote speakers. photo: drop a file into public/people/ and set the path ('' shows initials).
