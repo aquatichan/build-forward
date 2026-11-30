@@ -33,8 +33,6 @@ function Ticket({ cta, onTear }) {
       <div className="ticket__body">
         <span className="label ticket__admit">Admit one builder</span>
         <span className="display ticket__name">
-          Houston ISD
-          <br />
           <span className="hl-teal">Build Forward</span>
         </span>
         <span className="label ticket__meta">Kickoff TBA · Build for 2 months</span>
@@ -101,6 +99,18 @@ export default function Footer() {
           ) : (
             <p className="site-footer__muted">Contact details coming soon.</p>
           )}
+        </div>
+        <div>
+          <p className="label site-footer__h">Follow</p>
+          <ul>
+            {event.socials.map((x) => (
+              <li key={x.name}>
+                <a href={x.url} target="_blank" rel="noopener noreferrer">
+                  {x.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

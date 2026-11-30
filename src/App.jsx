@@ -4,10 +4,12 @@ import Hero from './components/sections/Hero.jsx'
 import Stories from './components/sections/Stories.jsx'
 import Reach from './components/sections/Reach.jsx'
 import Projects from './components/sections/Projects.jsx'
+import Sponsors from './components/sections/Sponsors.jsx'
 import HowItWorks from './components/sections/HowItWorks.jsx'
 import Judging from './components/sections/Judging.jsx'
 import Details from './components/sections/Details.jsx'
 import Footer from './components/sections/Footer.jsx'
+import GyroscopeCursor from './components/GyroscopeCursor.jsx';
 import './components/sections/sections.css'
 import './components/sections/polish.css'
 import './components/fx/fx.css'
@@ -54,11 +56,13 @@ export default function App() {
       <div className="bp-grid" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <Header />
+      <GyroscopeCursor />
       <main className="page">
         <Hero />
         <Stories />
         <Reach />
         <Projects />
+        <Sponsors />
         <HowItWorks />
         <Judging />
         <Details />

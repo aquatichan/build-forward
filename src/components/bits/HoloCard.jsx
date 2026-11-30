@@ -1,4 +1,4 @@
-// Adapted from React Bits (https://reactbits.dev), MIT + Commons Clause. Restyled for the HISD Build Challenge.
+// Adapted from React Bits (https://reactbits.dev), MIT + Commons Clause. Restyled for Build Forward.
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -607,7 +607,7 @@ export default function HoloCard({
         gl.deleteTexture(texture);
         gl.deleteBuffer(buffer);
         gl.deleteProgram(program);
-        // HISD: free the context now, not at GC time; only once the canvas has left the page
+        // free the context now, not at GC time; only once the canvas has left the page
       // (React dev mode re-runs effects on the same canvas, which must stay usable)
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
       }

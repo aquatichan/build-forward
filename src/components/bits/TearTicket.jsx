@@ -1,4 +1,4 @@
-// Adapted from React Bits (https://reactbits.dev), MIT + Commons Clause. Restyled for the HISD Build Challenge.
+// Adapted from React Bits (https://reactbits.dev), MIT + Commons Clause. Restyled for Build Forward.
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { motion, useMotionTemplate, useReducedMotion, useSpring, useTransform } from 'motion/react';

@@ -6,7 +6,7 @@ import world from 'world-atlas/countries-110m.json'
 
 // Placeholder participants: edit this list (country names as in world-atlas).
 const PARTICIPANTS = [
-  { name: 'United States of America', label: 'United States', schools: 'Houston ISD, and more' },
+  { name: 'United States of America', label: 'United States', schools: 'Placeholder' },
   { name: 'Canada', label: 'Canada', schools: 'Placeholder' },
   { name: 'United Kingdom', label: 'United Kingdom', schools: 'Placeholder' },
   { name: 'India', label: 'India', schools: 'Placeholder' },

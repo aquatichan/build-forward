@@ -1,4 +1,4 @@
-// Adapted from React Bits (https://reactbits.dev), MIT + Commons Clause. Restyled for the HISD Build Challenge.
+// Adapted from React Bits (https://reactbits.dev), MIT + Commons Clause. Restyled for Build Forward.
 
 import { isValidElement, useEffect, useMemo, useRef, useState } from 'react';
 

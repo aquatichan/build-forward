@@ -4,6 +4,7 @@ export const NAV = [
   { id: 'stories', label: 'Stories' },
   { id: 'projects', label: 'Projects' },
   { id: 'reach', label: 'Global' },
+  { id: 'sponsors', label: 'Sponsors' },
   { id: 'how', label: 'How It Works' },
   { id: 'judging', label: 'Judging' },
   { id: 'details', label: 'Details' },

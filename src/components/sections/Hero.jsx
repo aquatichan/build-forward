@@ -26,15 +26,6 @@ export default function Hero() {
           Build <em className="hero__grad">Forward.</em>
         </h1>
         <p className="hero__tag">the international project incubator</p>
-        <a className="hero__endorse" href="https://www.houstonisd.org/" target="_blank" rel="noopener noreferrer">
-          <img src="/brand/hisd-seal-teal-192.png" alt="" width="28" height="28" />
-          <span>
-            Endorsed by <strong>Houston ISD</strong>
-          </span>
-          <span className="hero__endorse-url">
-            houstonisd.org <Icon name="arrowUpRight" size={14} />
-          </span>
-        </a>
       </div>
 
     </section>

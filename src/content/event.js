@@ -6,16 +6,21 @@ export const event = {
   coordinates: '29.7604° N, 95.3698° W',
 
   // Primary call to action. Flip `phase` to 'register' once registration opens.
-  // The pilot campus: the school that came up with the Build Challenge. Listed first wherever schools appear.
-  pilot: { school: 'Westside High School', url: 'https://whs-build-2627.web.app/' },
 
   phase: 'updates', // 'updates' | 'register'
   links: {
-    updates: '', // Google Form URL (user to provide)
+    updates: 'https://forms.gle/Nx5rsk1n7c7dXwFP7',
     register: '', // Registration URL (not yet available)
     bringSchool: '', // "Bring your school" form (user to provide)
     contactEmail: '', // user to provide
   },
+
+  socials: [
+    { name: 'Discord', url: 'https://discord.gg/9dDe5D9A4X' },
+    { name: 'Instagram', url: 'https://www.instagram.com/build_forwardorg/' },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@buildforwardorg' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/buildforwardorg/' },
+  ],
 
   // ISO dates when confirmed (e.g. '2026-01-12'); null renders "DATE TBA".
   timeline: [

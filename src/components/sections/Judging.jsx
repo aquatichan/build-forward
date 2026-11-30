@@ -3,9 +3,8 @@ import Icon from '../ui/Icon.jsx'
 
 const fmt = (iso) => (iso ? new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : 'Deadline TBA')
 
-// Judging: what to submit, and the rubric it's scored on (out of 100).
+// Judging: what to submit, and what judges look for.
 export default function Judging() {
-  const total = judging.rubric.reduce((s, r) => s + r.points, 0)
   return (
     <section id="judging" className="section judging">
       <div className="section__inner">
@@ -31,34 +30,21 @@ export default function Judging() {
           Due <strong>{fmt(judging.deadline)}</strong>. {judging.aiNote}
         </p>
 
-        {/* rubric */}
+        {/* criteria */}
         <h3 className="subsection-title judging__rubric-title reveal">
-          How it&rsquo;s <em className="accent">scored</em>
-          <span className="judging__total">out of {total}</span>
+          What judges <em className="accent">look for</em>
         </h3>
-        <table className="rubric reveal">
-          <thead>
-            <tr>
-              <th scope="col">Category</th>
-              <th scope="col">Points</th>
-              <th scope="col">Full marks look like</th>
-            </tr>
-          </thead>
-          <tbody>
-            {judging.rubric.map((r) => (
-              <tr key={r.name}>
-                <th scope="row">{r.name}</th>
-                <td className="rubric__points">
-                  <strong>{r.points}</strong>
-                  <span className="rubric__bar" aria-hidden="true">
-                    <i style={{ width: `${(r.points / 30) * 100}%` }} />
-                  </span>
-                </td>
-                <td>{r.full}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="cards criteria">
+          {judging.criteria.map((c) => (
+            <article key={c.name} className="outline-card reveal">
+              <div className="outline-card__top">
+                <Icon name={c.icon} size={26} strokeWidth={1.5} />
+              </div>
+              <h3 className="display">{c.name}</h3>
+              <p>{c.text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )

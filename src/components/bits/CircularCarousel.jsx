@@ -1,10 +1,10 @@
-// Adapted from React Bits (https://reactbits.dev), MIT + Commons Clause. Restyled for the HISD Build Challenge.
+// Adapted from React Bits (https://reactbits.dev), MIT + Commons Clause. Restyled for Build Forward.
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import './CircularCarousel.css';
 
-// No stock photos: callers always pass HISD items (placeholders until real photos with releases arrive).
+// No stock photos: callers always pass our own items (placeholders until real photos with releases arrive).
 const DEFAULT_ITEMS = [];
 
 const PRESETS = {

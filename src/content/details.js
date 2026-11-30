@@ -1,7 +1,7 @@
 // Details & people. Anything not confirmed says so plainly; replace text as it is confirmed.
 export const facts = [
-  { icon: 'calendar', title: 'The competition', text: 'A district-wide, student-led build challenge.' },
-  { icon: 'users', title: 'Who can participate', text: 'Houston ISD students. Full eligibility and team-size rules posting soon.' },
+  { icon: 'calendar', title: 'The competition', text: 'A global, student-led build challenge across four AI tracks.' },
+  { icon: 'users', title: 'Who can participate', text: 'High school students anywhere in the world. Full eligibility and team-size rules posting soon.' },
   { icon: 'flag', title: 'The exhibition', text: 'A digital showcase featuring student projects and stories.' },
 ]
 
@@ -15,7 +15,7 @@ export const rules = {
 // While a group is empty its carousel shows labeled placeholder frames (no faces).
 // `slug` picks the placeholder art (public/placeholders/people-<slug>-1..5.jpg).
 export const people = [
-  { group: 'District organizers', slug: 'organizers', members: [] },
-  { group: 'School leads', slug: 'leads', members: [] },
+  { group: 'Organizers', slug: 'organizers', members: [] },
+  { group: 'Judges & mentors', slug: 'leads', members: [] },
   { group: 'Founding team', slug: 'founders', members: [] },
 ]

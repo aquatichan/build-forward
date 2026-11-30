@@ -9,10 +9,10 @@ const PhotonKnot = lazy(() => import('../fx/PhotonKnot.jsx'))
 // 05 How it works: a clear, friendly timeline of the Build Challenge journey.
 // *words* in text are highlighted in teal.
 const STEPS = [
-  { icon: 'ideate', title: 'Ideate', text: 'Spot a *real need* at your school or in Houston.' },
+  { icon: 'ideate', title: 'Ideate', text: 'Spot a *real need* in your community.' },
   { icon: 'build', title: 'Build', text: 'Design and create a *solution* with your team.' },
   { icon: 'share', title: 'Share', text: 'Document your *process and project* for the digital exhibition.' },
-  { icon: 'exhibit', title: 'Exhibit', text: 'Showcase your work *district‑wide* in the Build Forward exhibition.', last: true },
+  { icon: 'exhibit', title: 'Exhibit', text: 'Showcase your work *worldwide* in the Build Forward exhibition.', last: true },
 ]
 
 const hl = (text) => text.split(/\*(.+?)\*/g).map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part))

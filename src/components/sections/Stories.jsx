@@ -1,7 +1,7 @@
 import { photos } from '../../content/media.js'
 import GridMotion from '../bits/GridMotion.jsx'
 
-// 02 Student stories: a full-bleed drifting wall of HISD photos (placeholders until real photos with releases arrive).
+// 02 Student stories: a full-bleed drifting wall of student photos (placeholders until real photos with releases arrive).
 // The copy sits on a solid-to-clear scrim, so it stays readable whatever photo drifts behind it.
 const wall = [...photos, ...photos.slice().reverse()].map((p) => ({ src: p.src, alt: '' }))
 

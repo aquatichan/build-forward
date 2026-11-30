@@ -5,7 +5,7 @@
 export const ideas = [
   {
     kind: 'example',
-    mockup: '',
+    mockup: '/mockups/campus-garden.png',
     icon: 'leaf',
     title: 'Campus Garden System',
     summary: 'A smart garden that uses sensors to monitor plant health and soil moisture, and waters only when needed to save water on campus.',
@@ -18,7 +18,7 @@ export const ideas = [
   },
   {
     kind: 'example',
-    mockup: '',
+    mockup: '/mockups/lunch-line-live.png',
     icon: 'calendar',
     title: 'Lunch Line Live',
     summary: 'A live estimate of cafeteria wait times, so students can pick the shortest line and get more of their lunch period back.',
@@ -31,7 +31,7 @@ export const ideas = [
   },
   {
     kind: 'example',
-    mockup: '',
+    mockup: '/mockups/campus-wayfinder.png',
     icon: 'pin',
     title: 'Campus Wayfinder',
     summary: 'An interactive map of a school building for new students and visitors, with room search and accessible routes.',
@@ -44,7 +44,7 @@ export const ideas = [
   },
   {
     kind: 'example',
-    mockup: '',
+    mockup: '/mockups/energy-watch.png',
     icon: 'spark',
     title: 'Energy Watch',
     summary: 'A dashboard that shows when classrooms leave lights and devices on, and how much energy the campus could save.',
@@ -57,7 +57,7 @@ export const ideas = [
   },
   {
     kind: 'example',
-    mockup: '',
+    mockup: '/mockups/club-match.png',
     icon: 'users',
     title: 'Club Match',
     summary: 'A short quiz that matches students with clubs and organizations that fit their interests and schedule.',
