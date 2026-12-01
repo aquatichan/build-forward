@@ -8,6 +8,7 @@ export const ideas = [
     mockup: '/mockups/campus-garden.png',
     icon: 'leaf',
     title: 'Campus Garden System',
+    level: 'Intermediate',
     summary: 'A smart garden that uses sensors to monitor plant health and soil moisture, and waters only when needed to save water on campus.',
     impact: [
       { icon: 'leaf', label: 'Sustainability' },
@@ -21,6 +22,7 @@ export const ideas = [
     mockup: '/mockups/lunch-line-live.png',
     icon: 'calendar',
     title: 'Lunch Line Live',
+    level: 'Intermediate',
     summary: 'A live estimate of cafeteria wait times, so students can pick the shortest line and get more of their lunch period back.',
     impact: [
       { icon: 'chart', label: 'Data' },
@@ -34,6 +36,7 @@ export const ideas = [
     mockup: '/mockups/campus-wayfinder.png',
     icon: 'pin',
     title: 'Campus Wayfinder',
+    level: 'Beginner',
     summary: 'An interactive map of a school building for new students and visitors, with room search and accessible routes.',
     impact: [
       { icon: 'access', label: 'Accessibility' },
@@ -47,6 +50,7 @@ export const ideas = [
     mockup: '/mockups/energy-watch.png',
     icon: 'spark',
     title: 'Energy Watch',
+    level: 'Intermediate',
     summary: 'A dashboard that shows when classrooms leave lights and devices on, and how much energy the campus could save.',
     impact: [
       { icon: 'leaf', label: 'Sustainability' },
@@ -60,6 +64,7 @@ export const ideas = [
     mockup: '/mockups/club-match.png',
     icon: 'users',
     title: 'Club Match',
+    level: 'Beginner',
     summary: 'A short quiz that matches students with clubs and organizations that fit their interests and schedule.',
     impact: [
       { icon: 'heart', label: 'Community' },

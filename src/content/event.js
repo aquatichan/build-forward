@@ -10,38 +10,42 @@ export const event = {
   phase: 'updates', // 'updates' | 'register'
   links: {
     updates: 'https://forms.gle/Nx5rsk1n7c7dXwFP7',
+    updatesEmbed: 'https://docs.google.com/forms/d/e/1FAIpQLSdLrt5_BAXIef4IEUM8WRrnkK8PxMyBxQ-gn8gVWSlKAJu9cw/viewform?embedded=true',
     register: '', // Registration URL (not yet available)
     devpost: '', // Devpost hackathon page (paste the URL once it is created)
     bringSchool: '', // "Bring your school" form (user to provide)
-    contactEmails: [], // e.g. ['name@example.com', 'name2@example.com']
+    contactEmails: ['aaronhanqin@gmail.com', 'miheerparasnis@gmail.com'],
   },
 
   socials: [
-    { name: 'Discord', url: 'https://discord.gg/9dDe5D9A4X' },
-    { name: 'Instagram', url: 'https://www.instagram.com/build_forwardorg/' },
-    { name: 'TikTok', url: 'https://www.tiktok.com/@buildforwardorg' },
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/buildforwardorg/' },
+    { id: 'discord', name: 'Discord', handle: 'Join the server', url: 'https://discord.gg/9dDe5D9A4X', color: '#5865f2' },
+    { id: 'instagram', name: 'Instagram', handle: '@build_forwardorg', url: 'https://www.instagram.com/build_forwardorg/', color: '#e1306c' },
+    { id: 'tiktok', name: 'TikTok', handle: '@buildforwardorg', url: 'https://www.tiktok.com/@buildforwardorg', color: '#111111' },
+    { id: 'linkedin', name: 'LinkedIn', handle: 'company/buildforwardorg', url: 'https://www.linkedin.com/company/buildforwardorg/', color: '#0a66c2' },
   ],
 
-  // Official 2026–27 schedule. All times US Central (Houston); `at` carries the UTC offset (CDT from Mar 14).
-  // `time` is the display text. `key: true` milestones get a button under the countdown calendar.
-  tz: 'Central Time (Houston)',
+  // Official 2026–27 schedule. `at` / `until` are exact instants (Houston time, with UTC offset; CDT from Mar 14),
+  // so the calendar can show them in Central or the viewer's local time.
+  // type: 'open' | 'live' (a session) | 'optional' | 'deadline' | 'phase' (multi-day) | 'result'
+  // `key: true` = a headline milestone (hero countdown, header chip).
+  tz: 'America/Chicago',
   timeline: [
-    { id: 'register', label: 'Registration opens', date: '2027-01-04', at: '2027-01-04T09:00:00-06:00', time: '9:00 AM', key: true },
-    { id: 'opening', label: 'Opening ceremony & build begins', date: '2027-02-06', at: '2027-02-06T10:00:00-06:00', time: '10:00 AM – 12:00 PM', key: true },
-    { id: 'teams', label: 'Team-building & Q&A (optional)', date: '2027-02-20', at: '2027-02-20T11:00:00-06:00', time: '11:00 AM – 12:00 PM' },
-    { id: 'checkin', label: 'Progress check-in (optional)', date: '2027-03-06', at: '2027-03-06T11:00:00-06:00', time: '11:00 AM – 12:00 PM' },
-    { id: 'subqa', label: 'Final submission Q&A (optional)', date: '2027-03-20', at: '2027-03-20T11:00:00-05:00', time: '11:00 AM – 12:00 PM' },
-    { id: 'submit', label: 'Registration & submissions close', date: '2027-03-27', at: '2027-03-27T23:59:00-05:00', time: '11:59 PM', key: true },
-    { id: 'judging', label: 'Judging', date: '2027-03-28', end: '2027-04-07', at: '2027-03-28T00:00:00-05:00', time: 'Through 11:59 PM Apr 7' },
-    { id: 'finalists', label: 'Finalists announced', date: '2027-04-08', at: '2027-04-08T18:00:00-05:00', time: '6:00 PM' },
-    { id: 'pitches', label: 'Finalist pitches & judging', date: '2027-04-10', at: '2027-04-10T10:00:00-05:00', time: '10:00 AM – 12:30 PM', key: true },
-    { id: 'winners', label: 'Winners & fellowship invitations', date: '2027-04-11', at: '2027-04-11T18:00:00-05:00', time: '6:00 PM', key: true },
-    { id: 'fresp', label: 'Fellowship responses due', date: '2027-04-18', at: '2027-04-18T23:59:00-05:00', time: '11:59 PM' },
-    { id: 'fkick', label: 'Fellowship kickoff', date: '2027-06-12', at: '2027-06-12T10:00:00-05:00', time: '10:00 – 11:00 AM', key: true },
-    { id: 'fmid', label: 'Fellowship midpoint meeting', date: '2027-07-10', at: '2027-07-10T10:00:00-05:00', time: '10:00 – 11:00 AM' },
-    { id: 'smat', label: 'Showcase materials due', date: '2027-08-07', at: '2027-08-07T23:59:00-05:00', time: '11:59 PM' },
-    { id: 'showcase', label: 'Impact Showcase & fellowship close', date: '2027-08-14', at: '2027-08-14T10:00:00-05:00', time: '10:00 – 11:30 AM', key: true },
+    { id: 'register', label: 'Registration opens', type: 'open', at: '2027-01-04T09:00:00-06:00', key: true },
+    { id: 'opening', label: 'Opening ceremony & build begins', type: 'live', at: '2027-02-06T10:00:00-06:00', until: '2027-02-06T12:00:00-06:00', key: true },
+    { id: 'teams', label: 'Team-building & Q&A', type: 'optional', at: '2027-02-20T11:00:00-06:00', until: '2027-02-20T12:00:00-06:00' },
+    { id: 'checkin', label: 'Progress check-in', type: 'optional', at: '2027-03-06T11:00:00-06:00', until: '2027-03-06T12:00:00-06:00' },
+    { id: 'subqa', label: 'Final submission Q&A', type: 'optional', at: '2027-03-20T11:00:00-05:00', until: '2027-03-20T12:00:00-05:00' },
+    { id: 'submit', label: 'Registration & submissions close', type: 'deadline', at: '2027-03-27T23:59:00-05:00', key: true },
+    { id: 'judging', label: 'Judging', type: 'phase', at: '2027-03-28T00:00:00-05:00', until: '2027-04-07T23:59:00-05:00' },
+    { id: 'finalists', label: 'Finalists announced', type: 'result', at: '2027-04-08T18:00:00-05:00' },
+    { id: 'pitches', label: 'Finalist pitches & judging', type: 'live', at: '2027-04-10T10:00:00-05:00', until: '2027-04-10T12:30:00-05:00', key: true },
+    { id: 'winners', label: 'Winners & fellowship invitations', type: 'result', at: '2027-04-11T18:00:00-05:00', key: true },
+    { id: 'fresp', label: 'Fellowship responses due', type: 'deadline', at: '2027-04-18T23:59:00-05:00' },
+    { id: 'fkick', label: 'Fellowship kickoff', type: 'live', at: '2027-06-12T10:00:00-05:00', until: '2027-06-12T11:00:00-05:00', key: true },
+    { id: 'mentor', label: 'Team-mentor meetings (weekly)', type: 'phase', at: '2027-06-12T00:00:00-05:00', until: '2027-08-14T23:59:00-05:00' },
+    { id: 'fmid', label: 'Fellowship midpoint meeting', type: 'live', at: '2027-07-10T10:00:00-05:00', until: '2027-07-10T11:00:00-05:00' },
+    { id: 'smat', label: 'Showcase materials due', type: 'deadline', at: '2027-08-07T23:59:00-05:00' },
+    { id: 'showcase', label: 'Impact Showcase & fellowship close', type: 'live', at: '2027-08-14T10:00:00-05:00', until: '2027-08-14T11:30:00-05:00', key: true },
   ],
 
   sections: {
@@ -58,7 +62,7 @@ export const event = {
 export function primaryCta() {
   const registering = event.phase === 'register'
   return {
-    label: registering ? 'Register' : 'Get updates',
+    label: registering ? 'Register' : 'Join the interest list',
     href: registering ? event.links.register : event.links.updates,
   }
 }

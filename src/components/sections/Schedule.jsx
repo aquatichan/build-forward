@@ -1,16 +1,17 @@
 import { event } from '../../content/event.js'
 import { speakers } from '../../content/resources.js'
+import { CT, date, when } from '../../content/time.js'
+import BigCalendar from '../fx/BigCalendar.jsx'
 import Icon from '../ui/Icon.jsx'
 
-const day = (iso) => new Date(iso + 'T12:00:00')
-const fmt = (iso, o) => day(iso).toLocaleDateString('en-US', o)
 const initials = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2)
 
-// Schedule: the opening ceremony + keynote speakers up top, then every milestone of the 2026–27 season.
+// Opens the contact form in the footer with a topic picked (the form listens for this event).
+export const askContact = (topic) => () => window.dispatchEvent(new CustomEvent('contact:topic', { detail: topic }))
+
+// Schedule: the opening ceremony + keynote speakers up top, then the whole season on a calendar.
 export default function Schedule() {
   const opening = event.timeline.find((m) => m.id === 'opening')
-  const now = Date.now()
-  const nextId = event.timeline.find((m) => new Date(m.at) > now)?.id
   return (
     <section id="schedule" className="section schedule">
       <div className="section__inner">
@@ -21,17 +22,17 @@ export default function Schedule() {
         {/* opening ceremony */}
         <div className="opening reveal">
           <div className="opening__date" aria-hidden="true">
-            <span>{fmt(opening.date, { month: 'short' })}</span>
-            <strong>{day(opening.date).getDate()}</strong>
-            <span>{fmt(opening.date, { weekday: 'short' })}</span>
+            <span>{date(opening.at, CT, { month: 'short' })}</span>
+            <strong>{date(opening.at, CT, { day: 'numeric' })}</strong>
+            <span>{date(opening.at, CT, { weekday: 'short' })}</span>
           </div>
           <div className="opening__body">
             <p className="opening__kicker">Opening ceremony</p>
             <h3 className="opening__title">The build begins.</h3>
             <p className="opening__meta">
-              {fmt(opening.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} · {opening.time} CT · Online
+              {date(opening.at, CT, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} · {when(opening, CT)} CT · Online
             </p>
-            <p className="opening__text">Meet the organizers, judges and sponsors, hear the keynote, get the prompts for all four tracks, and start building.</p>
+            <p className="opening__text">Meet the organizers, judges and sponsors, hear the keynote, get the challenges from our nonprofit partners, and start building.</p>
             {event.links.devpost && (
               <a className="btn opening__cta" href={event.links.devpost} target="_blank" rel="noopener noreferrer">
                 Join on Devpost <Icon name="arrowUpRight" size={16} />
@@ -61,34 +62,22 @@ export default function Schedule() {
             </li>
           ))}
           <li className="speaker speaker--more reveal">
-            <span className="speaker__photo"><span>+</span></span>
-            <p>More speakers announced soon.</p>
+            <a href="#contact" onClick={askContact('Speak or host a workshop')} className="speaker__more-link">
+              <span className="speaker__photo"><span>+</span></span>
+              <div>
+                <h4 className="speaker__name">Your talk here</h4>
+                <p className="speaker__talk">More speakers announced soon. Want to give a keynote or host a workshop? Get in touch.</p>
+                <span className="speaker__link">Pitch a talk <Icon name="arrowRight" size={13} /></span>
+              </div>
+            </a>
           </li>
         </ul>
 
-        {/* full timeline */}
+        {/* the whole season */}
         <h3 className="subsection-title schedule__sub reveal">
           Every <em className="accent">date</em>
-          <span className="schedule__tz">All times {event.tz}</span>
         </h3>
-        <ol className="timeline">
-          {event.timeline.map((m) => {
-            const past = new Date(m.end ? m.end + 'T23:59:00-05:00' : m.at) < now
-            return (
-              <li key={m.id} className={`timeline__row${m.key ? ' is-key' : ''}${past ? ' is-past' : ''}${m.id === nextId ? ' is-next' : ''}`}>
-                <span className="timeline__date">
-                  {fmt(m.date, { month: 'short', day: 'numeric' })}
-                  {m.end && `–${fmt(m.end, { month: 'short', day: 'numeric' })}`}
-                </span>
-                <span className="timeline__time">{m.time}</span>
-                <span className="timeline__what">
-                  {m.label}
-                  {m.id === nextId && <em className="timeline__next">Up next</em>}
-                </span>
-              </li>
-            )
-          })}
-        </ol>
+        <BigCalendar />
       </div>
     </section>
   )

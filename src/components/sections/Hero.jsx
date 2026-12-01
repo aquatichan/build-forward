@@ -3,14 +3,14 @@ import PixelSky from '../fx/PixelSky.jsx'
 import Aurora from '../bits/Aurora.jsx'
 import TextLoop from '../fx/TextLoop.jsx'
 import WhenNear from '../ui/WhenNear.jsx'
+import Countdown from '../fx/Countdown.jsx'
 import Icon from '../ui/Icon.jsx'
+import { primaryCta } from '../../content/event.js'
 
 const PixelCity = lazy(() => import('../fx/PixelCity.jsx'))
 
-// 01 Opening: a pixel-art night over Houston. The sky (stars, clouds, the HISD seal as the moon) fills the
-// screen; downtown, rebuilt from a real surface scan, rises from the bottom with its windows lighting up.
-// Under the tagline: the HISD endorsement, and along the street, the district's latest news
-// (scraped from houstonisd.org at build time, see scripts/fetch-hisd-news.mjs).
+// 01 Opening: a pixel-art night sky with the city rising from the bottom; the title on the left,
+// a live countdown to the next milestone on the right.
 export default function Hero() {
   return (
     <>
@@ -26,6 +26,13 @@ export default function Hero() {
           Build <em className="hero__grad">Forward.</em>
         </h1>
         <p className="hero__tag">the international project incubator</p>
+        <div className="hero__ctas">
+          <a className="hero__cta" href={primaryCta().href} target="_blank" rel="noopener noreferrer">
+            {primaryCta().label} <Icon name="arrowUpRight" size={18} />
+          </a>
+          <a className="hero__cta2" href="#how">How it works <Icon name="arrowRight" size={16} /></a>
+        </div>
+        <Countdown className="hero__cd" />
       </div>
 
     </section>

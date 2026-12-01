@@ -1,15 +1,16 @@
-// Images used across the site. Everything here is a labeled PLACEHOLDER (made by scripts/make-placeholders.mjs).
 // To swap in real photos: drop files into public/photos/ (only with signed photo releases) and change `src`.
 
+// PLACEHOLDER photos found online, until real Build Forward event photos (with releases) arrive.
 export const photos = [
-  { src: '/placeholders/photo-01.jpg', alt: 'Placeholder for a build day photo', title: 'Build day' },
-  { src: '/placeholders/photo-04.jpg', alt: 'Placeholder for a student builders photo', title: 'Student builders' },
-  { src: '/placeholders/photo-02.jpg', alt: 'Placeholder for a team at work photo', title: 'Team at work' },
-  { src: '/placeholders/photo-05.jpg', alt: 'Placeholder for a workshop photo', title: 'Workshop' },
-  { src: '/placeholders/photo-03.jpg', alt: 'Placeholder for a prototype testing photo', title: 'Prototype testing' },
-  { src: '/placeholders/photo-06.jpg', alt: 'Placeholder for a mentor session photo', title: 'Mentor session' },
-  { src: '/placeholders/photo-07.jpg', alt: 'Placeholder for a demo day photo', title: 'Demo day' },
-  { src: '/placeholders/photo-08.jpg', alt: 'Placeholder for a pitch practice photo', title: 'Pitch practice' },
+  { src: '/photos/hackathon-table.jpg', alt: '', title: 'Hackathon table' },
+  { src: '/photos/team-celebration.jpg', alt: '', title: 'Team celebration' },
+  { src: '/photos/hack-night.jpg', alt: '', title: 'Hack night' },
+  { src: '/photos/fireside-chat.jpg', alt: '', title: 'Fireside chat' },
+  { src: '/photos/first-startup.jpg', alt: '', title: 'First startup' },
+  { src: '/photos/keynote-stage.jpg', alt: '', title: 'Keynote' },
+  { src: '/photos/dorm-build.jpg', alt: '', title: 'Dorm-room build' },
+  { src: '/photos/internship.jpg', alt: '', title: 'Internship' },
+  { src: '/photos/first-computer.jpg', alt: '', title: 'First computer' },
 ]
 
 // Collectible cards for participating schools (front art per school). Keyed by NCES name.
@@ -19,11 +20,11 @@ export const schoolCards = {
   'Bellaire High School': '/placeholders/school-bellaire.jpg',
 }
 
-// Sponsor / partner stickers. Click a sticker to peel it off and reveal who they are.
+// Sponsors & partners: shown in the ribbon under the Stories photos (hover a logo for its card).
 // name: company name · pitch: one sentence on what the company does · provides: what they give the challenge.
 // Leave pitch/provides empty ('') until the sponsor confirms the wording; the card shows "Details coming soon".
 export const sponsors = [
-  { src: '/sponsors/graphify.png', name: 'Graphify Labs', note: 'YC S26', pitch: 'Code knowledge graphs that give AI coding agents and teams shared context: auto wiki, PR reviews and memory.', provides: 'Best Use of Graphify award · free plan for every team', width: 150, rotate: -8 },
-  { src: '/sponsors/momen.png', name: 'Momen', note: 'Tool sponsor', pitch: 'An AI + no-code platform for building full-stack, AI-powered apps.', provides: 'Momen Prize · credit for every builder · opening workshop', width: 150, rotate: 6 },
-  { src: '/sponsors/scrimba.png', name: 'Scrimba', note: 'Prize partner', pitch: 'Interactive coding courses you can pause and edit, from web dev to AI.', provides: 'Scrimba Pro for winners', width: 150, rotate: -4 },
+  { src: '/sponsors/graphify.png', url: 'https://app.graphify.com', color: '#2f9e5b', name: 'Graphify Labs', note: 'YC S26', pitch: 'Code knowledge graphs that give AI coding agents and teams shared context: auto wiki, PR reviews and memory.', provides: 'Best Use of Graphify award · free plan for every team', width: 150, rotate: -8 },
+  { src: '/sponsors/momen.png', url: 'https://momen.app/', color: '#1f8bff', name: 'Momen', note: 'Tool sponsor', pitch: 'An AI + no-code platform for building full-stack, AI-powered apps.', provides: 'Momen Prize · credit for every builder · opening workshop', width: 150, rotate: 6 },
+  { src: '/sponsors/scrimba.png', url: 'https://scrimba.com/', color: '#6a4cff', name: 'Scrimba', note: 'Prize partner', pitch: 'Interactive coding courses you can pause and edit, from web dev to AI.', provides: 'Scrimba Pro for winners', width: 150, rotate: -4 },
 ]

@@ -1,14 +1,15 @@
-import { lazy, useState } from 'react'
+import { lazy, useEffect, useRef, useState } from 'react'
 import { event, primaryCta } from '../../content/event.js'
-import { NAV } from '../../content/nav.js'
+import { HEADER_NAV } from '../../content/nav.js'
 import WhenNear from '../ui/WhenNear.jsx'
 import Icon from '../ui/Icon.jsx'
-import CountdownCalendar from '../fx/CountdownCalendar.jsx'
+import BrandIcon from '../ui/BrandIcon.jsx'
 
 const TearTicket = lazy(() => import('../bits/TearTicket.jsx'))
 
-// The end of the page is its last impression (peak-end): tear the ticket to get updates.
-function Ticket({ cta, onTear }) {
+const TOPICS = ['General question', 'Join as a student', 'Partner as a nonprofit', 'Sponsor Build Forward', 'Speak or host a workshop', 'Judge or mentor']
+
+function Ticket({ onTear }) {
   return (
     <TearTicket
       width={520}
@@ -21,11 +22,11 @@ function Ticket({ cta, onTear }) {
       borderColor="rgb(0 163 175 / 0.6)"
       rotate={-3}
       onTear={onTear}
-      ariaLabel={`Tear off the stub: ${cta.label}`}
+      ariaLabel="Tear off the stub to join the interest list"
       stub={
         <div className="ticket__stub">
           <Icon name="scissors" size={22} />
-          <span className="display">{cta.label}</span>
+          <span className="display">Join</span>
           <span className="label">Tear here</span>
         </div>
       }
@@ -34,6 +35,8 @@ function Ticket({ cta, onTear }) {
         <span className="label ticket__admit">Admit one builder</span>
         <span className="display ticket__name">
           <span className="hl-teal">Build Forward</span>
+          <br />
+          Season one
         </span>
         <span className="label ticket__meta">Opens Feb 6, 2027 · Build for 7 weeks</span>
       </div>
@@ -41,83 +44,121 @@ function Ticket({ cta, onTear }) {
   )
 }
 
+// Contact form: no backend, so it opens the visitor's email app with everything filled in.
+function ContactForm() {
+  const [topic, setTopic] = useState(TOPICS[0])
+  const [sent, setSent] = useState(false)
+  const ref = useRef(null)
+  useEffect(() => {
+    const on = (e) => {
+      if (TOPICS.includes(e.detail)) setTopic(e.detail)
+      setTimeout(() => ref.current?.querySelector('input')?.focus({ preventScroll: true }), 500)
+    }
+    window.addEventListener('contact:topic', on)
+    return () => window.removeEventListener('contact:topic', on)
+  }, [])
+  const submit = (e) => {
+    e.preventDefault()
+    const f = new FormData(e.currentTarget)
+    const body = `${f.get('message')}\n\n${f.get('name')}${f.get('org') ? ` · ${f.get('org')}` : ''}\n${f.get('email')}`
+    window.location.href = `mailto:${event.links.contactEmails.join(',')}?subject=${encodeURIComponent(`[Build Forward] ${topic}`)}&body=${encodeURIComponent(body)}`
+    setSent(true)
+  }
+  return (
+    <form ref={ref} id="contact" className="cform" onSubmit={submit}>
+      <h3 className="cform__title">Get in touch</h3>
+      <div className="cform__topics" role="radiogroup" aria-label="Topic">
+        {TOPICS.map((t) => (
+          <button key={t} type="button" role="radio" aria-checked={t === topic} className={t === topic ? 'is-on' : ''} onClick={() => setTopic(t)}>{t}</button>
+        ))}
+      </div>
+      <div className="cform__row">
+        <label><span>Name</span><input name="name" required autoComplete="name" /></label>
+        <label><span>Email</span><input name="email" type="email" required autoComplete="email" /></label>
+      </div>
+      <label><span>School or organization <i>(optional)</i></span><input name="org" autoComplete="organization" /></label>
+      <label><span>Message</span><textarea name="message" rows="4" required /></label>
+      <div className="cform__foot">
+        <button type="submit" className="cform__send">Send <Icon name="arrowRight" size={16} /></button>
+        <p>{sent ? 'Your email app should open with the message ready to send.' : <>Or email {event.links.contactEmails.map((m, i) => <span key={m}>{i ? ' or ' : ''}<a href={`mailto:${m}`}>{m}</a></span>)}</>}</p>
+      </div>
+    </form>
+  )
+}
+
 export default function Footer() {
   const cta = primaryCta()
   const [torn, setTorn] = useState(false)
+  const joinRef = useRef(null)
   const onTear = () => {
     setTorn(true)
-    if (cta.href) window.open(cta.href, '_blank', 'noopener')
+    setTimeout(() => joinRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350)
   }
   return (
-    <>
     <footer id="footer" className="site-footer">
+      {/* follow the build */}
+      <div className="section__inner follow">
+        <div className="follow__head">
+          <h2 className="section-title follow__title">Follow the <em className="accent">build</em></h2>
+          <p>Announcements, behind-the-scenes and teammates, as they happen.</p>
+        </div>
+        <ul className="follow__list">
+          {event.socials.map((s) => (
+            <li key={s.id}>
+              <a className="follow__card" href={s.url} target="_blank" rel="noopener noreferrer" style={{ '--c': s.color }}>
+                <span className="follow__icon"><BrandIcon name={s.id} size={26} color="#fff" /></span>
+                <span className="follow__text"><strong>{s.name}</strong><span>{s.handle}</span></span>
+                <Icon name="arrowUpRight" size={18} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <div id="join" className="section__inner join">
         <div className="join__copy">
           <h2 className="section-title join__title">
             Bring an idea. Find your team. <em className="accent accent--yellow">Build Forward.</em>
           </h2>
-          <p className="lede">
-            Tear the stub to get updates: kickoff dates, the official rules and how to register.
-          </p>
-          <p className="label join__status" aria-live="polite">
-            {torn
-              ? cta.href
-                ? 'Opened the form in a new tab.'
-                : 'Torn! The sign-up form isn’t open yet, so check back here soon.'
-              : cta.href
-                ? ''
-                : 'Sign-up link coming soon'}
-          </p>
+          <p className="lede">Tear the stub to claim your spot on the interest list.</p>
           <WhenNear className="join__ticket" fallback={<div className="join__ticket-ph" />}>
-            <Ticket cta={cta} onTear={onTear} />
+            <Ticket onTear={onTear} />
           </WhenNear>
-        </div>
-
-        <CountdownCalendar />
-
-
-      </div>
-
-      <div className="section__inner site-footer__grid">
-        <div className="site-footer__brand">
-          <img src="/brand/bf-logo-t.png" alt="Build Forward" width="1309" height="441" loading="lazy" className="site-footer__bf" />
-        </div>
-        <nav aria-label="Footer">
-          <p className="label site-footer__h">Explore</p>
-          <ul>
-            {NAV.map((n) => (
-              <li key={n.id}>
-                <a href={`#${n.id}`}>{n.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <p className="label site-footer__h">Contact</p>
-          {event.links.contactEmails.length ? (
-            <ul>
-              {event.links.contactEmails.map((m) => (
-                <li key={m}><a href={`mailto:${m}`}>{m}</a></li>
-              ))}
-            </ul>
-          ) : (
-            <p className="site-footer__muted">Contact details coming soon.</p>
+          {torn && (
+            <div ref={joinRef} className="reveal-form">
+              <div className="reveal-form__head">
+                <span className="reveal-form__icon"><BrandIcon name="googleforms" size={24} color="#fff" /></span>
+                <div>
+                  <strong>You&rsquo;re in. One last step.</strong>
+                  <span>Fill this in and we&rsquo;ll email you when registration opens.</span>
+                </div>
+                <a href={cta.href} target="_blank" rel="noopener noreferrer">Open in new tab <Icon name="arrowUpRight" size={14} /></a>
+              </div>
+              <iframe title="Build Forward interest list" src={event.links.updatesEmbed} loading="lazy" />
+            </div>
           )}
         </div>
-        <div>
-          <p className="label site-footer__h">Follow</p>
-          <ul>
-            {[...(event.links.devpost ? [{ name: 'Devpost', url: event.links.devpost }] : []), ...event.socials].map((x) => (
-              <li key={x.name}>
-                <a href={x.url} target="_blank" rel="noopener noreferrer">
-                  {x.name}
-                </a>
-              </li>
-            ))}
-          </ul>
+
+        <div className="join__side">
+          <ContactForm />
         </div>
       </div>
+
+      <div className="section__inner footbar">
+        <img src="/brand/bf-logo-t.png" alt="Build Forward" width="1309" height="441" loading="lazy" className="footbar__logo" />
+        <nav className="footbar__nav" aria-label="Footer">
+          {HEADER_NAV.map((n) => <a key={n.id} href={`#${n.id}`}>{n.label}</a>)}
+        </nav>
+        <div className="footbar__social">
+          {event.socials.map((x) => (
+            <a key={x.id} href={x.url} target="_blank" rel="noopener noreferrer" aria-label={x.name}><BrandIcon name={x.id} size={18} color="currentColor" /></a>
+          ))}
+        </div>
+      </div>
+      <div className="section__inner footbar__fine">
+        <span>&copy; {new Date().getFullYear()} Build Forward</span>
+        <span>{event.links.contactEmails.map((m, i) => <span key={m}>{i ? ' · ' : ''}<a href={`mailto:${m}`}>{m}</a></span>)}</span>
+      </div>
     </footer>
-    </>
   )
 }

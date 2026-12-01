@@ -5,6 +5,8 @@ import {
   ArrowUpRight,
   Bell,
   Camera,
+  Check,
+  Mail,
   CalendarDays,
   ChartColumn,
   Code,
@@ -63,6 +65,8 @@ const ICONS = {
   scissors: Scissors,
   bell: Bell,
   camera: Camera,
+  check: Check,
+  mail: Mail,
 }
 
 export default function Icon({ name, size = 24, className = '', title, strokeWidth = 1.75 }) {

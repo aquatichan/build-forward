@@ -112,8 +112,7 @@ const emptyCard = (n) => `<div id="card" style="width:630px;height:880px;positio
 
 // ---------- people placeholders (no faces: a labeled frame per role) ----------
 const PEOPLE = [
-  ['organizers', 'District organizer', 'teal'],
-  ['leads', 'School lead', 'yellow'],
+  ['judges', 'Judge', 'yellow'],
   ['founders', 'Founding team', 'coral'],
 ]
 const person = (role, tone, n) => `<div id="card" style="width:600px;height:750px;position:relative;overflow:hidden;color:#fff;
@@ -272,6 +271,12 @@ async function render(html, file) {
   console.log('wrote', file)
 }
 
+// ONLY=people renders just the people cards
+if (process.env.ONLY === 'people') {
+  for (const [slug, role, tone] of PEOPLE) for (let n = 1; n <= 5; n++) await render(person(role, tone, n), `people-${slug}-${n}.jpg`)
+  ws.close()
+  process.exit(0)
+}
 for (const [i, [t, tone]] of PHOTOS.entries()) await render(photo(t, tone, i + 1), `photo-${String(i + 1).padStart(2, '0')}.jpg`)
 for (const [i, c] of SCHOOLS.entries()) await render(schoolCard(c, i), `school-${c.name.split(' ')[0].toLowerCase()}.jpg`)
 await render(duskScene(), 'houston-dusk.jpg')

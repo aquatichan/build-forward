@@ -1,25 +1,26 @@
 // Awards. Prizes are TBD; fill in `prize` strings as sponsors confirm them.
-// Track sponsors: set `sponsor` to a name once a track has one ('' shows 'Track sponsor TBA').
 
-// Everyone who submits gets recognized; track finalists and winners move up from there.
+// Everyone who submits gets recognized; challenge finalists and winners move up from there.
 export const tiers = [
   { icon: 'ticket', name: 'Every participant', text: 'A certificate of participation, plus the sponsor perks listed under Resources.' },
-  { icon: 'flag', name: 'Track finalist', text: 'The top projects in each track, chosen to present to the judges.' },
-  { icon: 'exhibit', name: 'Track winner', text: 'The best project in each track. Track winners compete for the Grand Awards.' },
+  { icon: 'flag', name: 'Challenge finalist', text: 'The top projects in each challenge, chosen to present to the judges.' },
+  { icon: 'exhibit', name: 'Challenge winner', text: 'The best project in each challenge. Challenge winners compete for the Grand Awards.' },
 ]
 
+// Challenges come from our nonprofit partners. Until a partnership is confirmed, a slot shows as a placeholder.
+// Fill in as confirmed: { partner: 'Nonprofit name', name: 'Challenge title', text: 'One line on the problem', icon, color, sponsor: '' }
 export const tracks = [
-  { icon: 'heart', name: 'AI + Medtech', color: '#ff5a7a', text: 'Health, care and wellbeing.', ideas: ['symptom triage', 'clinic wait times', 'med reminders'], sponsor: '' },
-  { icon: 'leaf', name: 'AI + Agtech', color: '#2fb36b', text: 'Food, farming and the land.', ideas: ['crop disease ID', 'smart irrigation', 'food waste'], sponsor: '' },
-  { icon: 'school', name: 'AI + Edtech', color: '#2563ff', text: 'Learning and teaching.', ideas: ['AI tutors', 'study planners', 'accessibility tools'], sponsor: '' },
-  { icon: 'chart', name: 'AI + Fintech', color: '#f0a400', text: 'Money, banking and access.', ideas: ['budget coaches', 'fraud alerts', 'micro-savings'], sponsor: '' },
+  { partner: '', name: '', text: '', icon: 'partners', color: '#2563ff', sponsor: '' },
+  { partner: '', name: '', text: '', icon: 'partners', color: '#7a1cff', sponsor: '' },
+  { partner: '', name: '', text: '', icon: 'partners', color: '#00a3af', sponsor: '' },
+  { partner: '', name: '', text: '', icon: 'partners', color: '#f0a400', sponsor: '' },
 ]
 
-// Grand Awards: the top three projects from among the track winners.
-export const grandNote = 'The top three projects from among the track winners.'
+// Grand Awards: the top three projects from among the challenge winners.
+export const grandNote = 'The top three projects from among the challenge winners.'
 
 export const special = {
-  note: 'Bonus awards from our sponsors, judged across all four tracks. More open as sponsors join.',
+  note: 'Bonus awards from our sponsors, open to every challenge. More open as sponsors join.',
   // { name, sponsor, logo, color, text (what wins it), prize, link }. Company details live on the sponsor sticker.
   awards: [
     {

@@ -36,13 +36,13 @@ export default function Resources() {
         <p className="lib__eyebrow reveal">Sponsor perks for every builder</p>
         <ul className="perks">
           {perks.map((p) => (
-            <li key={p.sponsor} className="perk reveal" style={{ '--c': p.color }}>
-              <img src={p.logo} alt="" width="44" height="44" loading="lazy" />
-              <div>
-                <strong>{p.what}</strong>
-                <span>{p.how}</span>
-              </div>
-              <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.sponsor} website`}>
+            <li key={p.sponsor} className="reveal">
+              <a className="perk" style={{ '--c': p.color }} href={p.url} target="_blank" rel="noopener noreferrer">
+                <img src={p.logo} alt="" width="44" height="44" loading="lazy" />
+                <div>
+                  <strong>{p.what}</strong>
+                  <span>{p.how}</span>
+                </div>
                 <Icon name="arrowUpRight" size={18} />
               </a>
             </li>
@@ -76,21 +76,21 @@ export default function Resources() {
         <p className="lib__count" aria-live="polite">{shown.length} {shown.length === 1 ? 'resource' : 'resources'}</p>
         <ul className="lib__grid">
           {visible.map((r) => (
-            <li key={r.url} className={`lib-card is-${r.access}`}>
+            <li key={r.url}>
+              <a className={`lib-card is-${r.access}`} href={r.url} target="_blank" rel="noopener noreferrer">
               <div className="lib-card__top">
                 <span className="lib-card__cat">{catLabel[r.cat]}</span>
                 {r.beginner && <span className="lib-card__beg">Beginner</span>}
               </div>
               <h3 className="lib-card__name">
-                <a href={r.url} target="_blank" rel="noopener noreferrer">
-                  {r.name} <Icon name="arrowUpRight" size={14} />
-                </a>
+                {r.name} <Icon name="arrowUpRight" size={14} />
               </h3>
               <p className="lib-card__for">{r.for}</p>
               <p className="lib-card__access">
                 <span className="lib-card__badge">{ACCESS[r.access]}</span>
                 <span className="lib-card__note">{r.note}</span>
               </p>
+              </a>
             </li>
           ))}
         </ul>
@@ -101,13 +101,6 @@ export default function Resources() {
           </button>
         )}
 
-        <aside className="lib__note">
-          <Icon name="heart" size={18} />
-          <p>
-            <strong>Building with real people?</strong> Ask permission before collecting personal information, use public or simulated data when you can,
-            and check with your community partner before testing with real users.
-          </p>
-        </aside>
       </div>
     </section>
   )

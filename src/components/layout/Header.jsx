@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { primaryCta } from '../../content/event.js'
-import { NAV } from '../../content/nav.js'
+import { NAV, HEADER_NAV } from '../../content/nav.js'
 import Icon from '../ui/Icon.jsx'
 import LiquidGlass from './LiquidGlass.jsx'
+import Countdown from '../fx/Countdown.jsx'
 import './header.css'
 
 export default function Header() {
@@ -70,13 +71,14 @@ export default function Header() {
         </a>
 
         <nav className="site-header__nav" aria-label="Sections">
-          {NAV.map((n) => (
+          {HEADER_NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`} aria-current={active === n.id ? 'true' : undefined}>
               {n.label}
             </a>
           ))}
         </nav>
 
+        <Countdown compact className="site-header__cd" />
         <a className="site-header__cta" href={cta.href || '#join'}>
           {cta.label}
         </a>

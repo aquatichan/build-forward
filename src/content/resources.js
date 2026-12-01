@@ -24,7 +24,7 @@ export const programs = [
     status: 'now',
     name: 'Build Forward Challenge 2026–27',
     when: 'Feb 6 – Apr 11, 2027',
-    text: 'Our first challenge: build an AI project in one of four tracks over seven weeks, then pitch the finalists live.',
+    text: 'Our first challenge: build a solution to a nonprofit partner’s challenge over seven weeks, then pitch the finalists live.',
     href: '#how',
     cta: 'How it works',
   },
