@@ -62,7 +62,8 @@ export const event = {
 }
 
 export function primaryCta() {
-  const registering = event.phase === 'register'
+  // Stay on the interest list until a registration link exists, so the button is never empty.
+  const registering = event.phase === 'register' && Boolean(event.links.register)
   return {
     label: registering ? 'Register' : 'Join the interest list',
     href: registering ? event.links.register : event.links.updates,

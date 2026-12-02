@@ -3,7 +3,6 @@ import { primaryCta } from '../../content/event.js'
 import { NAV, HEADER_NAV } from '../../content/nav.js'
 import Icon from '../ui/Icon.jsx'
 import LiquidGlass from './LiquidGlass.jsx'
-import Countdown from '../fx/Countdown.jsx'
 import './header.css'
 
 export default function Header() {
@@ -78,7 +77,6 @@ export default function Header() {
           ))}
         </nav>
 
-        <Countdown compact className="site-header__cd" />
         <a className="site-header__cta" href={cta.href || '#join'}>
           {cta.label}
         </a>

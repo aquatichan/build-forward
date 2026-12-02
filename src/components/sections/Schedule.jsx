@@ -3,11 +3,9 @@ import { speakers } from '../../content/resources.js'
 import { CT, date, time, when } from '../../content/time.js'
 import BigCalendar from '../fx/BigCalendar.jsx'
 import Icon from '../ui/Icon.jsx'
+import { askContact } from '../ui/askContact.js'
 
 const initials = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2)
-
-// Opens the contact form in the footer with a topic picked (the form listens for this event).
-export const askContact = (topic) => () => window.dispatchEvent(new CustomEvent('contact:topic', { detail: topic }))
 
 // Schedule: the opening ceremony + keynote speakers up top, then the whole season on a calendar.
 export default function Schedule() {

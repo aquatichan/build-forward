@@ -72,7 +72,8 @@ body { background: #f5f8ff !important; color: #0a1330; }
 }
 
 /* ---- fixes round 2 ---- */
-.site-header__logo { height: 38px; }
+.site-header__brand { flex: none; }
+.site-header__logo { height: 38px; max-width: none; }
 .site-header__bar { background: rgb(255 255 255 / 0.72) !important; border: 1px solid rgb(37 99 255 / 0.14); box-shadow: 0 8px 30px rgb(37 99 255 / 0.08); backdrop-filter: blur(14px) saturate(1.4); }
 .site-header__nav a { color: #2b3a66; }
 .site-header__nav a[aria-current='true'] { color: #0a1330; background: rgb(37 99 255 / 0.08); }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { tracks } from '../../content/awards.js'
 import Icon from '../ui/Icon.jsx'
+import { askContact } from '../ui/askContact.js'
 
 // Challenges: each one written with a nonprofit partner. Slots show as placeholders until a partnership is confirmed.
 export default function Challenges() {
@@ -85,7 +86,7 @@ export default function Challenges() {
           </div>,
           document.body)}
           <p className="track__cta reveal">
-            Are you a nonprofit with a problem students could build for? <a href="#join">Partner with us</a>
+            Are you a nonprofit with a problem students could build for? <a href="#contact" onClick={askContact('Partner as a nonprofit')}>Partner with us</a>
           </p>
 
       </div>
