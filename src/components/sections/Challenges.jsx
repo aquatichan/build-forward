@@ -1,8 +1,21 @@
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { tracks } from '../../content/awards.js'
 import Icon from '../ui/Icon.jsx'
 
 // Challenges: each one written with a nonprofit partner. Slots show as placeholders until a partnership is confirmed.
 export default function Challenges() {
+  const [open, setOpen] = useState(null)
+  const openPrompt = (t) => setOpen(t)
+  const closePrompt = () => setOpen(null)
+  // Overlay (not a native modal) so the custom cursor stays visible above it; lock page scroll and close on Esc.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(null)
+    document.addEventListener('keydown', onKey)
+    document.documentElement.classList.add('is-locked')
+    return () => { document.removeEventListener('keydown', onKey); document.documentElement.classList.remove('is-locked') }
+  }, [open])
   return (
     <section id="challenges" className="section challenges">
       <div className="section__inner">
@@ -27,6 +40,11 @@ export default function Challenges() {
                     <h4 className="track__name">{t.name}</h4>
                     <p className="track__text">{t.text}</p>
                     {t.note && <p className="track__pending">{t.note}</p>}
+                    {t.prompt && (
+                      <button type="button" className="track__read" onClick={() => openPrompt(t)}>
+                        Read the full prompt <Icon name="arrowUpRight" size={14} />
+                      </button>
+                    )}
                     <p className="track__by">
                       With {t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer"><strong>{t.partner}</strong></a> : <strong>{t.partner}</strong>}
                       {t.sponsor && <> · Sponsored by <strong>{t.sponsor}</strong></>}
@@ -42,6 +60,30 @@ export default function Challenges() {
               </li>
             ))}
           </ul>
+          {open && createPortal(
+          <div className="prompt" role="dialog" aria-modal="true" aria-label={open.name} style={{ '--c': open.color }} onClick={(e) => e.target === e.currentTarget && closePrompt()}>
+            <div className="prompt__card">
+              <div className="prompt__body">
+                <button type="button" className="prompt__x" onClick={closePrompt} aria-label="Close">×</button>
+                <header className="prompt__head">
+                  {open.logo && <img src={open.logo} alt="" width="56" height="56" />}
+                  <div>
+                    <p className="prompt__kicker">Challenge prompt · with {open.partner}</p>
+                    <h3>{open.name}</h3>
+                  </div>
+                </header>
+                <h4>The problem</h4>
+                <p>{open.prompt.problem}</p>
+                <h4>The challenge</h4>
+                <p>{open.prompt.ask}</p>
+                {open.prompt.needs && (<><h4>What it needs to do</h4><ul>{open.prompt.needs.map((n) => <li key={n}>{n}</li>)}</ul></>)}
+                <h4>Things to think about</h4>
+                <ul>{open.prompt.think.map((n) => <li key={n}>{n}</li>)}</ul>
+                <p className="prompt__foot">Submission rules, judging and the full brief are posted when the build period opens on Jan 25, 2027.</p>
+              </div>
+            </div>
+          </div>,
+          document.body)}
           <p className="track__cta reveal">
             Are you a nonprofit with a problem students could build for? <a href="#join">Partner with us</a>
           </p>
