@@ -10,6 +10,7 @@ export const NAV = [
   { id: 'details', label: 'Details' },
   { id: 'programs', label: 'Programs' },
   { id: 'projects', label: 'Ideas' },
+  { id: 'faq', label: 'FAQ' },
 ]
 
 // The header shows a shorter set so it fits on one line next to the countdown and the CTA.
