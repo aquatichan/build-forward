@@ -31,7 +31,8 @@ export const event = {
   tz: 'America/Chicago',
   timeline: [
     { id: 'register', label: 'Registration opens', type: 'open', at: '2027-01-04T09:00:00-06:00', key: true },
-    { id: 'opening', label: 'Virtual opening ceremony & Momen session', type: 'live', at: '2027-01-24T18:00:00-06:00', until: '2027-01-24T19:30:00-06:00', key: true },
+    { id: 'opening', label: 'Virtual opening ceremony', type: 'live', at: '2027-01-24T17:30:00-06:00', until: '2027-01-24T18:00:00-06:00', key: true },
+    { id: 'momen', label: 'Momen workshop & founder talk', type: 'live', at: '2027-01-24T18:00:00-06:00', until: '2027-01-24T19:30:00-06:00' },
     { id: 'buildopen', label: 'Build period opens: challenges released', type: 'open', at: '2027-01-25T09:00:00-06:00', key: true },
     { id: 'teams', label: 'Team-building & Q&A', type: 'optional', at: '2027-02-20T11:00:00-06:00', until: '2027-02-20T12:00:00-06:00' },
     { id: 'checkin', label: 'Progress check-in', type: 'optional', at: '2027-03-06T11:00:00-06:00', until: '2027-03-06T12:00:00-06:00' },

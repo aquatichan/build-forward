@@ -1,6 +1,6 @@
 import { event } from '../../content/event.js'
 import { speakers } from '../../content/resources.js'
-import { CT, date, when } from '../../content/time.js'
+import { CT, date, time, when } from '../../content/time.js'
 import BigCalendar from '../fx/BigCalendar.jsx'
 import Icon from '../ui/Icon.jsx'
 
@@ -12,6 +12,7 @@ export const askContact = (topic) => () => window.dispatchEvent(new CustomEvent(
 // Schedule: the opening ceremony + keynote speakers up top, then the whole season on a calendar.
 export default function Schedule() {
   const opening = event.timeline.find((m) => m.id === 'opening')
+  const workshop = event.timeline.find((m) => m.id === 'momen')
   return (
     <section id="schedule" className="section schedule">
       <div className="section__inner">
@@ -30,9 +31,9 @@ export default function Schedule() {
             <p className="opening__kicker">Opening ceremony</p>
             <h3 className="opening__title">Let’s get building.</h3>
             <p className="opening__meta">
-              {date(opening.at, CT, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} · {when(opening, CT)} CT · Online
+              {date(opening.at, CT, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} · {time(opening.at, CT)} CT · Online
             </p>
-            <p className="opening__text">An introduction to Build Forward and the challenge, followed by Momen’s workshop and founder talk on building with AI + no-code. The build period opens the next morning.</p>
+            <p className="opening__text">An introduction to Build Forward and the challenges, then Momen’s workshop and founder talk on building with AI + no-code ({when(workshop, CT)} CT). The build period opens the next morning.</p>
             {event.links.devpost && (
               <a className="btn opening__cta" href={event.links.devpost} target="_blank" rel="noopener noreferrer">
                 Join on Devpost <Icon name="arrowUpRight" size={16} />
