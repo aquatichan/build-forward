@@ -19,7 +19,15 @@ export const tracks = [
     note: 'Prompt TBD',
     icon: 'partners', color: '#1d7fd1', sponsor: '',
   },
-  { partner: '', name: '', text: '', icon: 'partners', color: '#7a1cff', sponsor: '' },
+  {
+    partner: 'Second Servings of Houston',
+    logo: '/sponsors/secondservings.png',
+    url: 'https://www.secondservingshouston.org',
+    name: 'Donor impact reports',
+    text: 'Turn food pickup and delivery data into a clear, shareable monthly impact report for the donors who keep Houston fed.',
+    note: 'Prompt TBD',
+    icon: 'partners', color: '#1f9d55', sponsor: '',
+  },
   { partner: '', name: '', text: '', icon: 'partners', color: '#00a3af', sponsor: '' },
   { partner: '', name: '', text: '', icon: 'partners', color: '#f0a400', sponsor: '' },
 ]

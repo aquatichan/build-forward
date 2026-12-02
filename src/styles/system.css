@@ -1325,3 +1325,19 @@ a.lib-card:hover .lib-card__name { color: #5b2bff; }
 /* future program card: thick dashed border, like the "your talk here" card */
 .prog.is-later { border: 3px dashed rgb(91 43 255 / 0.4); background: rgb(91 43 255 / 0.03); transition: translate 300ms var(--ease), border-color 250ms, background 250ms; }
 .prog.is-later:hover { border-color: #5b2bff; background: rgb(91 43 255 / 0.06); }
+
+/* sponsor cards: hover preview stays reachable; click pins a draggable copy */
+.sloop__card { bottom: auto; top: auto; bottom: var(--b, 100%); left: clamp(160px, var(--x), calc(100% - 160px)); translate: -50% -22px; animation: none; }
+.sloop__card::before { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 36px; } /* bridge the gap to the ribbon */
+.sloop__card.is-pinned { translate: calc(-50% + var(--dx, 0px)) calc(-22px + var(--dy, 0px)); cursor: grab; touch-action: none; user-select: none; box-shadow: 0 34px 64px -24px rgb(10 19 48 / 0.6); }
+.sloop__card.is-pinned::before { display: none; }
+.sloop__card.is-pinned:active { cursor: grabbing; }
+.sloop__card-head { position: relative; }
+.sloop__pin, .sloop__x { margin-left: auto; flex: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.sloop__pin { padding: 5px 12px; border-radius: 999px; font-size: 0.75rem; color: var(--c); background: color-mix(in srgb, var(--c) 12%, #fff); }
+.sloop__pin:hover { background: color-mix(in srgb, var(--c) 22%, #fff); }
+.sloop__x { width: 28px; height: 28px; border-radius: 50%; font-size: 1.2rem; line-height: 1; color: #55627f; background: #eef1fb; }
+.sloop__x:hover { background: #dfe5f8; color: #0a1330; }
+.sloop__hint { font-size: 0.75rem !important; color: #8a94b0 !important; }
+.sloop__item.is-pinned { background: rgb(255 255 255 / 0.28); }
+.sloop__card a, .sloop__card button { pointer-events: auto; }
