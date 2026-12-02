@@ -2,7 +2,7 @@
 export const facts = [
   { icon: 'calendar', title: 'The competition', text: 'A student-led build challenge where teams tackle real problems from nonprofit partners.' },
   { icon: 'users', title: 'Who can participate', text: 'High school students anywhere in the world. Full eligibility and team-size rules posting soon.' },
-  { icon: 'flag', title: 'The format', text: 'Online and team-based. Seven weeks to build, from Feb 6 to Mar 27, 2027.' },
+  { icon: 'flag', title: 'The format', text: 'Online and team-based. The build period runs from Jan 25 to Mar 27, 2027.' },
 ]
 
 // Rules: topics shown as a rulebook preview. Set `text` on each as the official wording is finalized.

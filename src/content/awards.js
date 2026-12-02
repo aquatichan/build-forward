@@ -10,7 +10,15 @@ export const tiers = [
 // Challenges come from our nonprofit partners. Until a partnership is confirmed, a slot shows as a placeholder.
 // Fill in as confirmed: { partner: 'Nonprofit name', name: 'Challenge title', text: 'One line on the problem', icon, color, sponsor: '' }
 export const tracks = [
-  { partner: '', name: '', text: '', icon: 'partners', color: '#2563ff', sponsor: '' },
+  {
+    partner: 'Compudopt',
+    logo: '/sponsors/compudopt.png',
+    url: 'https://www.compudopt.org/',
+    name: 'Navigating digital access',
+    text: 'Help Houston families find their way to devices, digital literacy programs and ongoing technology support.',
+    note: 'Prompt TBD',
+    icon: 'partners', color: '#1d7fd1', sponsor: '',
+  },
   { partner: '', name: '', text: '', icon: 'partners', color: '#7a1cff', sponsor: '' },
   { partner: '', name: '', text: '', icon: 'partners', color: '#00a3af', sponsor: '' },
   { partner: '', name: '', text: '', icon: 'partners', color: '#f0a400', sponsor: '' },

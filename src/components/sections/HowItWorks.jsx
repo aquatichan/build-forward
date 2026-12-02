@@ -7,17 +7,17 @@ const PhotonKnot = lazy(() => import('../fx/PhotonKnot.jsx'))
 // 05 How it works: four phases, each broken into the concrete things a team does, with when it happens.
 const PHASES = [
   {
-    icon: 'ideate', title: 'Ideate', when: 'Feb 6 – 20', color: '#f0a400',
+    icon: 'ideate', title: 'Ideate', when: 'Jan 24 – Feb 20', color: '#f0a400',
     lead: 'Understand a real problem before you touch code.',
     steps: [
-      { t: 'Get your challenge', d: 'Nonprofit partners present their problems at the opening ceremony.', href: '#challenges' },
+      { t: 'Get your challenge', d: 'Nonprofit partners present their problems at the Jan 24 opening ceremony; prompts are released Jan 25.', href: '#challenges' },
       { t: 'Form a team', d: 'Bring friends or meet teammates at the Feb 20 team-building session and on Discord.' },
       { t: 'Talk to real users', d: 'Ask the people who have the problem what actually gets in their way.' },
-      { t: 'Pick one thing to fix', d: 'Narrow it to a single, specific need you can solve in seven weeks.' },
+      { t: 'Pick one thing to fix', d: 'Narrow it to a single, specific need you can solve before Mar 27.' },
     ],
   },
   {
-    icon: 'build', title: 'Build', when: 'Feb 20 – Mar 27', color: '#2563ff',
+    icon: 'build', title: 'Build', when: 'Jan 25 – Mar 27', color: '#2563ff',
     lead: 'Prototype fast, test early, and get help when you are stuck.',
     steps: [
       { t: 'Ship a first version', d: 'Get something working end to end, then make it better.' },
@@ -42,7 +42,7 @@ const PHASES = [
     steps: [
       { t: 'Finalists pitch live', d: 'Finalists are announced Apr 8 and pitch to judges on Apr 10.' },
       { t: 'Winners announced', d: 'Grand and special awards on Apr 11.', href: '#awards' },
-      { t: 'Summer fellowship', d: 'Top teams keep building with weekly mentor meetings, Jun 12 – Aug 14.', href: '#programs' },
+      { t: 'Launch Fellowship', d: 'Winning teams keep building with weekly mentor meetings, Jun 12 – Aug 14.', href: '#programs' },
       { t: 'Impact Showcase', d: 'Fellowship teams present real-world results on Aug 14.' },
     ],
   },

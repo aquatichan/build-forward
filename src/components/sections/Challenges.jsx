@@ -17,14 +17,20 @@ export default function Challenges() {
               <li key={i} className={`track reveal${t.partner ? '' : ' is-pending'}`} style={{ '--c': t.color, '--d': `${i * 70}ms` }}>
                 <span className="track__bigicon" aria-hidden="true"><Icon name={t.icon} size={150} strokeWidth={1} /></span>
                 <div className="track__top">
-                  <span className="track__badge"><Icon name={t.icon} size={22} strokeWidth={1.75} /></span>
+                  {t.partner && t.logo
+                    ? <img className="track__logo" src={t.logo} alt={`${t.partner} logo`} width="64" height="64" loading="lazy" />
+                    : <span className="track__badge"><Icon name={t.icon} size={22} strokeWidth={1.75} /></span>}
                   <span className="track__n">{String(i + 1).padStart(2, '0')}</span>
                 </div>
                 {t.partner ? (
                   <>
                     <h4 className="track__name">{t.name}</h4>
                     <p className="track__text">{t.text}</p>
-                    <p className="track__by">With <strong>{t.partner}</strong>{t.sponsor && <> · Sponsored by <strong>{t.sponsor}</strong></>}</p>
+                    {t.note && <p className="track__pending">{t.note}</p>}
+                    <p className="track__by">
+                      With {t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer"><strong>{t.partner}</strong></a> : <strong>{t.partner}</strong>}
+                      {t.sponsor && <> · Sponsored by <strong>{t.sponsor}</strong></>}
+                    </p>
                   </>
                 ) : (
                   <>

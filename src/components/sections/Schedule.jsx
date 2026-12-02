@@ -28,11 +28,11 @@ export default function Schedule() {
           </div>
           <div className="opening__body">
             <p className="opening__kicker">Opening ceremony</p>
-            <h3 className="opening__title">The build begins.</h3>
+            <h3 className="opening__title">Let’s get building.</h3>
             <p className="opening__meta">
               {date(opening.at, CT, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} · {when(opening, CT)} CT · Online
             </p>
-            <p className="opening__text">Meet the organizers, judges and sponsors, hear the keynote, get the challenges from our nonprofit partners, and start building.</p>
+            <p className="opening__text">An introduction to Build Forward and the challenge, followed by Momen’s workshop and founder talk on building with AI + no-code. The build period opens the next morning.</p>
             {event.links.devpost && (
               <a className="btn opening__cta" href={event.links.devpost} target="_blank" rel="noopener noreferrer">
                 Join on Devpost <Icon name="arrowUpRight" size={16} />

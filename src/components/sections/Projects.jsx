@@ -19,7 +19,7 @@ export default function Projects() {
             Need an <em className="accent">idea?</em>
           </h2>
           <p className="lede">
-            Example projects to get you started. They are not submissions, just a feel for the size of thing a team can build in seven weeks.
+            Example projects to get you started. They are not submissions, just a feel for the size of thing a team can build in about two months.
           </p>
         </div>
 
