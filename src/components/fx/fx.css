@@ -89,32 +89,6 @@
   .prize-particles { position: absolute; inset: 0; pointer-events: none; }
 
   /* ============ Tear ticket content ============ */
-  .ticket__body {
-    display: grid;
-    align-content: center;
-    gap: 10px;
-    height: 100%;
-    padding: 26px 28px;
-    background:
-      repeating-linear-gradient(-45deg, rgb(0 163 175 / 0.07) 0 1px, transparent 1px 10px);
-  }
-
-  .ticket__admit { color: var(--yellow); font-size: 0.6875rem; }
-  .ticket__name { font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 0.95; }
-  .ticket__meta { color: var(--bp-ink); font-size: 0.625rem; }
-
-  .ticket__stub {
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 8px;
-    height: 100%;
-    color: var(--ink);
-    text-align: center;
-  }
-
-  .ticket__stub .display { font-size: 1.2rem; }
-  .ticket__stub .label { font-size: 0.625rem; }
 }
 
 /* ============ SealEmblem: the animated HISD seal in the hero ============ */

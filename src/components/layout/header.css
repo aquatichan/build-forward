@@ -108,6 +108,10 @@
     padding: 18px;
     display: grid;
     gap: 18px;
+    /* page scroll is locked while open, so the menu must scroll itself */
+    max-height: calc(100dvh - var(--header-h) - 38px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .site-menu[hidden] { display: none; }

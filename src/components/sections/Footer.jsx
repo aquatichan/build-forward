@@ -1,48 +1,10 @@
-import { lazy, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { event, primaryCta } from '../../content/event.js'
-import { HEADER_NAV } from '../../content/nav.js'
-import WhenNear from '../ui/WhenNear.jsx'
+import { NAV } from '../../content/nav.js'
 import Icon from '../ui/Icon.jsx'
 import BrandIcon from '../ui/BrandIcon.jsx'
 
-const TearTicket = lazy(() => import('../bits/TearTicket.jsx'))
-
 const TOPICS = ['General question', 'Join as a student', 'Partner as a nonprofit', 'Sponsor Build Forward', 'Speak or host a workshop', 'Judge or mentor']
-
-function Ticket({ onTear }) {
-  return (
-    <TearTicket
-      width={520}
-      height={230}
-      stubSize={150}
-      radius={14}
-      background="#ffffff"
-      stubBackground="#5b2bff"
-      color="#ffffff"
-      borderColor="rgb(0 163 175 / 0.6)"
-      rotate={-3}
-      onTear={onTear}
-      ariaLabel="Tear off the stub to join the interest list"
-      stub={
-        <div className="ticket__stub">
-          <Icon name="scissors" size={22} />
-          <span className="display">Join</span>
-          <span className="label">Tear here</span>
-        </div>
-      }
-    >
-      <div className="ticket__body">
-        <span className="label ticket__admit">Admit one builder</span>
-        <span className="display ticket__name">
-          <span className="hl-teal">Build Forward</span>
-          <br />
-          Season one
-        </span>
-        <span className="label ticket__meta">Opens Jan 24, 2027 · Build until Mar 27</span>
-      </div>
-    </TearTicket>
-  )
-}
 
 // Contact form: no backend, so it opens the visitor's email app with everything filled in.
 function ContactForm() {
@@ -88,55 +50,17 @@ function ContactForm() {
 
 export default function Footer() {
   const cta = primaryCta()
-  const [torn, setTorn] = useState(false)
-  const joinRef = useRef(null)
-  const onTear = () => {
-    setTorn(true)
-    setTimeout(() => joinRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350)
-  }
   return (
     <footer id="footer" className="site-footer">
-      {/* follow the build */}
-      <div className="section__inner follow">
-        <div className="follow__head">
-          <h2 className="section-title follow__title">Follow the <em className="accent">build</em></h2>
-          <p>Announcements, behind-the-scenes and teammates, as they happen.</p>
-        </div>
-        <ul className="follow__list">
-          {event.socials.map((s) => (
-            <li key={s.id}>
-              <a className="follow__card" href={s.url} target="_blank" rel="noopener noreferrer" style={{ '--c': s.color }}>
-                <span className="follow__icon"><BrandIcon name={s.id} size={26} color="#fff" /></span>
-                <span className="follow__text"><strong>{s.name}</strong><span>{s.handle}</span></span>
-                <Icon name="arrowUpRight" size={18} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
       <div id="join" className="section__inner join">
         <div className="join__copy">
           <h2 className="section-title join__title">
             Bring an idea. Find your team. <em className="accent accent--yellow">Build Forward.</em>
           </h2>
-          <p className="lede">Tear the stub to claim your spot on the interest list.</p>
-          <WhenNear className="join__ticket" fallback={<div className="join__ticket-ph" />}>
-            <Ticket onTear={onTear} />
-          </WhenNear>
-          {torn && (
-            <div ref={joinRef} className="reveal-form">
-              <div className="reveal-form__head">
-                <span className="reveal-form__icon"><BrandIcon name="googleforms" size={24} color="#fff" /></span>
-                <div>
-                  <strong>You&rsquo;re in. One last step.</strong>
-                  <span>Fill this in and we&rsquo;ll email you when registration opens.</span>
-                </div>
-                <a href={cta.href} target="_blank" rel="noopener noreferrer">Open in new tab <Icon name="arrowUpRight" size={14} /></a>
-              </div>
-              <iframe title="Build Forward interest list" src={event.links.updatesEmbed} loading="lazy" />
-            </div>
-          )}
+          <p className="lede">Join the interest list and we&rsquo;ll email you when registration opens.</p>
+          <a className="btn join__cta" href={cta.href} target="_blank" rel="noopener noreferrer">
+            {cta.label} <Icon name="arrowUpRight" size={18} />
+          </a>
         </div>
 
         <div className="join__side">
@@ -147,7 +71,7 @@ export default function Footer() {
       <div className="section__inner footbar">
         <img src="/brand/bf-logo-t.png" alt="Build Forward" width="1309" height="441" loading="lazy" className="footbar__logo" />
         <nav className="footbar__nav" aria-label="Footer">
-          {HEADER_NAV.map((n) => <a key={n.id} href={`#${n.id}`}>{n.label}</a>)}
+          {NAV.map((n) => <a key={n.id} href={`#${n.id}`}>{n.label}</a>)}
         </nav>
         <div className="footbar__social">
           {event.socials.map((x) => (
@@ -157,7 +81,6 @@ export default function Footer() {
       </div>
       <div className="section__inner footbar__fine">
         <span>&copy; {new Date().getFullYear()} Build Forward</span>
-        <span>{event.links.contactEmails.map((m, i) => <span key={m}>{i ? ' · ' : ''}<a href={`mailto:${m}`}>{m}</a></span>)}</span>
       </div>
     </footer>
   )

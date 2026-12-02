@@ -1,16 +1,14 @@
 import { useEffect } from 'react'
 import Header from './components/layout/Header.jsx'
 import Hero from './components/sections/Hero.jsx'
-import Stories from './components/sections/Stories.jsx'
-import Projects from './components/sections/Projects.jsx'
-import Challenges from './components/sections/Challenges.jsx'
-import Awards from './components/sections/Awards.jsx'
+import Sponsors from './components/sections/Sponsors.jsx'
 import HowItWorks from './components/sections/HowItWorks.jsx'
+import Challenges from './components/sections/Challenges.jsx'
+import Projects from './components/sections/Projects.jsx'
 import Schedule from './components/sections/Schedule.jsx'
-import Resources from './components/sections/Resources.jsx'
-import Programs from './components/sections/Programs.jsx'
 import Judging from './components/sections/Judging.jsx'
-import Details from './components/sections/Details.jsx'
+import Awards from './components/sections/Awards.jsx'
+import People from './components/sections/People.jsx'
 import FAQ from './components/sections/FAQ.jsx'
 import Footer from './components/sections/Footer.jsx'
 import GyroscopeCursor from './components/GyroscopeCursor.jsx';
@@ -54,7 +52,7 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#stories">
+      <a className="skip-link" href="#how">
         Skip to content
       </a>
       <div className="bp-grid" aria-hidden="true" />
@@ -63,16 +61,14 @@ export default function App() {
       <GyroscopeCursor />
       <main className="page">
         <Hero />
-        <Stories />
+        <Sponsors />
         <HowItWorks />
         <Challenges />
+        <Projects />
         <Schedule />
         <Judging />
         <Awards />
-        <Resources />
-        <Details />
-        <Programs />
-        <Projects />
+        <People />
         <FAQ />
       </main>
       <div className="page">
