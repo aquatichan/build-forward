@@ -164,12 +164,9 @@ export default function Judging() {
             <LaunchChecklist />
           </article>
         </div>
-        <p className="judging__meta"><Icon name="spark" size={15} /> The submission form also asks which AI tools you used and what for.</p>
-
         <h3 className="subsection-title judging__rubric-title reveal">
           What judges <em className="accent">look for</em>
         </h3>
-        {judging.status === 'draft' && <p className="judging__draft">{judging.note}</p>}
         <CriteriaDial />
       </div>
     </section>

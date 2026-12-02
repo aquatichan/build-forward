@@ -14,7 +14,7 @@ export const event = {
     register: '', // Registration URL (not yet available)
     devpost: '', // Devpost hackathon page (paste the URL once it is created)
     bringSchool: '', // "Bring your school" form (user to provide)
-    contactEmails: ['aaronhanqin@gmail.com', 'miheerparasnis@gmail.com'],
+    contactEmails: ['aaronhanqin@gmail.com', 'miheerparasnis@gmail.com', 'sprinklesjaxson@gmail.com'],
   },
 
   socials: [

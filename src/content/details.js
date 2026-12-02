@@ -25,8 +25,9 @@ export const rules = {
 // `slug` picks the placeholder art (public/placeholders/people-<slug>-1..5.jpg).
 export const people = [
   { group: 'Founding team', slug: 'founders', members: [
-    { name: 'Miheer Parasnis', role: 'Co-founder', photo: '' },
-    { name: 'Aaron Qin', role: 'Co-founder', photo: '' },
+    { name: 'Aaron Qin', role: 'Co-founder & Executive Lead', photo: '' },
+    { name: 'Miheer Parasnis', role: 'Co-founder & Technical Operations Lead', photo: '' },
+    { name: 'Jaxson Sprinkles', role: 'Chief of Growth', photo: '' },
   ] },
   { group: 'Judges', slug: 'judges', members: [] },
 ]

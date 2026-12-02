@@ -55,11 +55,13 @@ export default function SponsorLoop({ sponsors }) {
               <span>{s.note}</span>
             </div>
           </div>
-          <p>{s.pitch}</p>
+          <p>{s.pitch || 'Details coming soon.'}</p>
           {s.provides && <p className="sloop__gives"><Icon name="gift" size={15} /> {s.provides}</p>}
-          <a href={s.url} target="_blank" rel="noopener noreferrer">
-            Visit {s.name} <Icon name="arrowUpRight" size={14} />
-          </a>
+          {s.url && (
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              Visit {s.name} <Icon name="arrowUpRight" size={14} />
+            </a>
+          )}
           <span className="sloop__wire" aria-hidden="true"><i /></span>
         </div>
       )}

@@ -37,13 +37,13 @@ export default function Resources() {
         <ul className="perks">
           {perks.map((p) => (
             <li key={p.sponsor} className="reveal">
-              <a className="perk" style={{ '--c': p.color }} href={p.url} target="_blank" rel="noopener noreferrer">
+              <a className="perk" style={{ '--c': p.color }} {...(p.url ? { href: p.url, target: '_blank', rel: 'noopener noreferrer' } : {})}>
                 <img src={p.logo} alt="" width="44" height="44" loading="lazy" />
                 <div>
                   <strong>{p.what}</strong>
                   <span>{p.how}</span>
                 </div>
-                <Icon name="arrowUpRight" size={18} />
+                {p.url && <Icon name="arrowUpRight" size={18} />}
               </a>
             </li>
           ))}

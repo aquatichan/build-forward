@@ -1,7 +1,6 @@
 // Judging: deliverables + criteria. Set `status` to 'final' once the wording is confirmed.
 export const judging = {
   status: 'draft', // 'draft' | 'final'
-  note: 'Draft. The final judging criteria are announced at kickoff.',
   deadlineId: 'submit', // timeline id of the submission deadline
 
   // Pitch videos for the carousel. Paste YouTube links; the thumbnail comes from YouTube automatically.
