@@ -80,8 +80,6 @@ body { background: #f5f8ff !important; color: #0a1330; }
 .hero__aurora { height: 70%; opacity: 0.55; -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }
 .hero__grad { font-style: normal; background: var(--bf-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.08em; }
 .hero__tag { color: #3b4a75; }
-.hero .hero__endorse { background: rgb(255 255 255 / 0.85); color: #0a1330; border: 1px solid rgb(37 99 255 / 0.2); border-radius: 999px; box-shadow: 0 6px 20px rgb(37 99 255 / 0.1); }
-.hero .hero__endorse-url { color: #2563ff; border-left-color: rgb(37 99 255 / 0.2); }
 .loop-band { position: relative; z-index: 1; background: #fff; border-block: 1px solid rgb(37 99 255 / 0.12); overflow: hidden; }
 .hero__loop { height: clamp(110px, 12vw, 190px); margin: 0; }
 /* placeholder photo tiles are dark graphics: flip them to the light theme until real photos land */
@@ -119,7 +117,7 @@ body { background: #f5f8ff !important; color: #0a1330; }
 /* ---- round 5 ---- */
 /* less dead space after the globe */
 .reach { height: 150svh; }
-.reach + .section, #projects { padding-top: clamp(24px, 4vw, 56px); }
+.reach + .section { padding-top: clamp(24px, 4vw, 56px); }
 .hero__sky { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
 
 /* globe section: a real two-column grid on the page container, both columns vertically centred.
@@ -139,31 +137,14 @@ body { background: #f5f8ff !important; color: #0a1330; }
 /* ---- round 6: contrast pass (WCAG AA on the light surfaces) ---- */
 html { background: #f5f8ff; }
 :root { --teal: #0a6fb0; }                       /* 5.4:1 on white (was 3.4:1) */
-.code-morph, .code-morph pre, .code-morph code { color: #1d2a4d; }  /* identifiers (were #cfe9ee, 1.3:1) */
-.tk-c { color: #5f6f8f; }                        /* comments 5.0:1 */
-.tk-f { color: #0a6f7a; }                        /* functions 5.6:1 */
-.tk-n { color: #b4383a; }
-.tk-s { color: #5b2bff; }
-.code-morph__ln { color: #7a87a6; }              /* line numbers, decorative but legible */
-.code-morph__tab { color: #2b3a66; }
-.code-morph__tab[aria-selected='true'], .code-morph__tab.is-on { color: #fff; }
 .cal__label { color: #0a1330; }                  /* month label sat on a light gradient in near-white */
-.hero .hero__endorse-url { color: #1d4fd8; }
 
 /* globe panel: column 2 lines up with the Project-in-focus card below, panel centred in it */
 .reach__sticky { column-gap: 30px; }
 .reach__panel { justify-self: center; width: min(460px, 100%); }
 /* gradient's cyan end darkened so white text on it, and gradient text on white, pass AA-large (3:1+) */
 :root { --bf-grad: linear-gradient(100deg, #0b8fd6, #2563ff 50%, #7a1cff); }
-.code-morph__ln { color: #66728f; }
 
-/* how it works: everything on one centre line. Heading centred above the centred steps, knot as a halo behind it */
-@media (min-width: 761px) {
-  .how__head { position: relative; display: grid; grid-template-columns: 1fr; place-items: center; justify-content: center; text-align: center; min-height: clamp(420px, 46vw, 640px); }
-  .how__head > .reveal { position: relative; z-index: 1; }
-  .how__knot { position: absolute; left: 50%; top: 50%; width: clamp(560px, 62vw, 880px); margin: 0; transform: translate(-50%, -50%); opacity: 0.85; pointer-events: none; }
-}
 /* ticket stub: light text on the violet stub */
 .ticket__stub, .ticket__stub .display, .ticket__stub .label { color: #fff; }
 .ticket__stub .label { opacity: 0.85; }
-.how__head .how__title, .how__head .how__sub { text-shadow: 0 0 10px #f5f8ff, 0 0 22px #f5f8ff, 0 0 4px #f5f8ff; }

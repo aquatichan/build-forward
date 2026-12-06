@@ -19,15 +19,14 @@ export const rules = {
   ],
 }
 
-// People: three groups, each a carousel in the people section. `members` fills in as people are confirmed:
-//   { name: 'Full Name', role: 'Title / school', photo: '/people/full-name.jpg' }
-// While a group is empty its carousel shows labeled placeholder frames (no faces).
-// `slug` picks the placeholder art (public/placeholders/people-<slug>-1..5.jpg).
+// People: the founding team (holo cards) and the judges. `photo` is a rectangle image (about 4:5) in public/people/;
+// until it is set, a "photo soon" placeholder card shows. Judges fill in the same way.
 export const people = [
   { group: 'Founding team', slug: 'founders', members: [
-    { name: 'Aaron Qin', role: 'Co-founder & Executive Lead', photo: '' },
-    { name: 'Miheer Parasnis', role: 'Co-founder & Technical Operations Lead', photo: '' },
-    { name: 'Jaxson Sprinkles', role: 'Chief of Growth', photo: '' },
+    
+    { name: 'Aaron Qin', role: 'Co-founder & Technical Operations Lead', photo: '', placeholder: '/placeholders/team-aaron-qin.png' },
+    { name: 'Miheer Parasnis', role: 'Co-founder & Executive Lead', photo: '', placeholder: '/placeholders/team-miheer-parasnis.png' },
+    { name: 'Jaxson Sprinkles', role: 'Chief of Growth', photo: '', placeholder: '/placeholders/team-jaxson-sprinkles.png' },
   ] },
   { group: 'Judges', slug: 'judges', members: [] },
 ]

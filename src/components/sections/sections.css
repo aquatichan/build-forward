@@ -2,7 +2,7 @@
   /* ================= 01 EDITORIAL OPENING ================= */
   .hero {
     position: relative;
-    padding: calc(var(--header-h) + 64px) 0 0;
+    padding: calc(var(--header-h) + var(--news-h) + 64px) 0 0;
     overflow: hidden;
   }
 
@@ -39,10 +39,6 @@
   .hero__meter-next { color: var(--teal); }
   .hero__meter-bar, .schools__meter { display: block; height: 6px; border-radius: var(--r); background: rgb(37 99 255 / 0.1); overflow: hidden; }
   .hero__meter-bar i, .schools__meter i { display: block; height: 100%; border-radius: inherit; background: var(--yellow); }
-
-  /* the HISD seal in neon, large; it may spill a little past its column */
-  .hero__seal { position: relative; justify-self: center; width: min(132%, 700px); aspect-ratio: 1; margin: -40px -3% -40px 0; }
-  .hero__seal-still { width: 90%; margin: 5%; opacity: 0.6; }
 
   /* Houston at dusk: its own centered band below the headline, nothing on top of it */
   .hero__city { position: relative; margin-top: clamp(32px, 5vw, 72px); }
@@ -401,8 +397,6 @@
   /* ================= 05 HOW IT WORKS ================= */
   .how { overflow: hidden; padding-bottom: calc(16.7vw + 48px); }
 
-  .how__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .how__knot { position: relative; flex: none; width: clamp(380px, 46vw, 700px); aspect-ratio: 1.25; margin: -90px -2% -110px 0; }
   .how__title { position: relative; display: inline-block; font-size: clamp(2.6rem, 5.6vw, 5rem); }
 
   /* three yellow "spark" dashes off the top-right corner */
@@ -631,7 +625,6 @@
   }
 
   .site-footer__brand { display: flex; gap: 18px; align-items: center; }
-  .site-footer__seal { width: 84px; height: 84px; }
   .site-footer__wordmark { height: 30px; width: auto; margin-bottom: 10px; }
   .site-footer__bc { height: 18px; width: auto; }
   .site-footer__h { color: var(--teal); margin-bottom: 12px; }
@@ -655,7 +648,6 @@
   /* ================= RESPONSIVE ================= */
   @media (max-width: 1099px) {
     .hero__inner { grid-template-columns: 1fr; }
-    .hero__seal { width: min(80vw, 460px); margin-right: 0; }
     .focus__card { grid-template-columns: 1fr; grid-template-areas: 'head' 'mock' 'code' 'body'; }
     .focus__mock { border-bottom: 1px solid var(--bp-line-strong); border-radius: var(--r); }
     .focus__code { border-right: 1px solid var(--bp-line-strong); border-radius: var(--r); min-height: 0; }
@@ -672,11 +664,9 @@
   }
 
   @media (max-width: 767px) {
-    .hero { min-height: 0; padding-top: calc(var(--header-h) + 52px); }
+    .hero { min-height: 0; padding-top: calc(var(--header-h) + var(--news-h) + 52px); }
     .hero__title { font-size: clamp(2.7rem, 13vw, 4.2rem); }
-    .hero__seal { margin-top: 12px; width: min(88vw, 360px); }
     .stories__scrim { background: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.82) 60%, rgb(255 255 255 / 0.5)), linear-gradient(var(--ink), transparent 10%, transparent 90%, var(--ink)); }
-    .how__knot { display: none; }
     .prizes__stage { gap: 8px; }
     .prizes__form, .prizes__slot.is-top .prizes__form { height: 150px; }
     .prizes__slot.is-top .prizes__form { height: 180px; }

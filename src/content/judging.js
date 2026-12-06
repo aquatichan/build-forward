@@ -3,16 +3,8 @@ export const judging = {
   status: 'draft', // 'draft' | 'final'
   deadlineId: 'submit', // timeline id of the submission deadline
 
-  // Pitch videos for the carousel. Paste YouTube links; the thumbnail comes from YouTube automatically.
-  //   { title: 'Project', sub: 'one-line description', url: 'https://www.youtube.com/watch?v=VIDEO_ID' }
-  pitchVideos: [
-    { title: 'Thermyx', sub: 'Congressional App Challenge 2026', url: 'https://www.youtube.com/watch?v=C0UxrPtbHs4' },
-    { title: 'Septris', sub: 'A safety-aware sepsis review queue', url: 'https://www.youtube.com/watch?v=ciKFnPILQAw' },
-    { title: 'TerraGauge', sub: 'Mapping Houston’s sinking ground with NASA NISAR', url: 'https://www.youtube.com/watch?v=_k-bUWfgEVw' },
-    { title: 'Upright', sub: 'Smartphone-native fall-risk screening for elders', url: 'https://www.youtube.com/watch?v=iE62D6TavqY' },
-    { title: 'flŭd', sub: 'When the road home floods', url: 'https://www.youtube.com/watch?v=z2CMZzrwJE4' },
-    { title: 'BayouBridge', sub: 'Houston’s disaster-recovery autopilot', url: 'https://www.youtube.com/watch?v=E8nzSnValsY' },
-  ],
+  // The example pitch video shown in the deliverables. Paste a YouTube link.
+  pitchVideo: { title: 'DoorDash’s application video for YC S13', url: 'https://www.youtube.com/watch?v=Rzlr2tNSl0U' },
 
   // Path to launch: what a team checks off when it plans how its project would really be used.
   launchNeeds: [

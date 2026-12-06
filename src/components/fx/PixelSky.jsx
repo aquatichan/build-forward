@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-// Pixel-art night sky over Houston: dithered navy bands, twinkling stars, drifting clouds,
-// and the HISD seal as the moon. Drawn at 1/PX resolution on a 2D canvas, scaled up with hard edges.
+// Pixel-art night sky over Houston: dithered navy bands, twinkling stars, and drifting clouds.
+// Drawn at 1/PX resolution on a 2D canvas, scaled up with hard edges.
 // Redraws at a low frame rate on purpose (pixel art moves in whole pixels).
 
 const PX = 4
@@ -44,31 +44,6 @@ function makeCloud(r, w, h) {
       out.data[i + 3] = 255
     }
   g.putImageData(out, 0, 0)
-  return c
-}
-
-// the seal, pixelated and reduced to a 4-colour moon palette
-function makeMoon(img, size) {
-  const c = document.createElement('canvas')
-  c.width = size
-  c.height = size
-  const g = c.getContext('2d', { willReadFrequently: true })
-  g.imageSmoothingEnabled = true
-  g.drawImage(img, 0, 0, size, size)
-  const d = g.getImageData(0, 0, size, size)
-  for (let i = 0; i < d.data.length; i += 4) {
-    if (d.data[i + 3] < 100) {
-      d.data[i + 3] = 0
-      continue
-    }
-    const lum = (d.data[i] + d.data[i + 1] + d.data[i + 2]) / 3
-    const [R, G, B] = lum > 200 ? [236, 252, 255] : lum > 150 ? [160, 232, 238] : lum > 90 ? [0, 163, 175] : [0, 96, 106]
-    d.data[i] = R
-    d.data[i + 1] = G
-    d.data[i + 2] = B
-    d.data[i + 3] = 255
-  }
-  g.putImageData(d, 0, 0)
   return c
 }
 

@@ -2,7 +2,7 @@ import { programs } from '../../content/resources.js'
 import { primaryCta } from '../../content/event.js'
 import Icon from '../ui/Icon.jsx'
 
-const STATUS = { now: 'Happening now', next: 'Coming up', later: 'Future' }
+const STATUS = { now: 'This season', next: 'Coming up', later: 'Future' }
 
 // Programs & future events: each one has its own anchor (#program-<id>) so it can be linked directly.
 export default function Programs() {

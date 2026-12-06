@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import Header from './components/layout/Header.jsx'
 import Hero from './components/sections/Hero.jsx'
 import Stories from './components/sections/Stories.jsx'
-import Projects from './components/sections/Projects.jsx'
 import Challenges from './components/sections/Challenges.jsx'
 import Awards from './components/sections/Awards.jsx'
 import HowItWorks from './components/sections/HowItWorks.jsx'
@@ -11,6 +10,7 @@ import Resources from './components/sections/Resources.jsx'
 import Programs from './components/sections/Programs.jsx'
 import Judging from './components/sections/Judging.jsx'
 import Details from './components/sections/Details.jsx'
+import People from './components/sections/People.jsx'
 import FAQ from './components/sections/FAQ.jsx'
 import Footer from './components/sections/Footer.jsx'
 import GyroscopeCursor from './components/GyroscopeCursor.jsx';
@@ -19,6 +19,7 @@ import './components/sections/polish.css'
 import './components/fx/fx.css'
 import './styles/system.css'
 import './styles/light.css'
+import './styles/ui-pass.css'
 
 // Reveal-on-scroll. Content is visible without JS; the .js class opts into the effect.
 function useReveal() {
@@ -65,14 +66,14 @@ export default function App() {
         <Hero />
         <Stories />
         <HowItWorks />
+        <Details />
         <Challenges />
         <Schedule />
         <Judging />
         <Awards />
         <Resources />
-        <Details />
         <Programs />
-        <Projects />
+        <People />
         <FAQ />
       </main>
       <div className="page">
