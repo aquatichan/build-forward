@@ -25,6 +25,7 @@ export default function Details() {
         {/* rulebook preview */}
         <div className="rulebook reveal">
           <div className="rulebook__cover">
+            <img className="rulebook__mark" src="/brand/bf-mark-t.png" alt="" width="994" height="656" loading="lazy" />
             <span className="rulebook__tag">{rules.status}</span>
             <h3 className="rulebook__title">
               The <em>rulebook</em>

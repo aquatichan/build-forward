@@ -51,8 +51,38 @@ export const tracks = [
     },
     icon: 'partners', color: '#1f9d55', sponsor: '',
   },
-  { partner: '', name: '', text: '', icon: 'partners', color: '#00a3af', sponsor: '' },
-  { partner: '', name: '', text: '', icon: 'partners', color: '#f0a400', sponsor: '' },
+  {
+    partner: 'Houston Food Bank',
+    logo: '/sponsors/houstonfoodbank.png',
+    url: 'https://www.houstonfoodbank.org',
+    name: 'Challenge to be announced',
+    text: 'The largest food bank in the country serves 18 counties. Its team is choosing the problem students will tackle.',
+    note: 'Challenge to be announced',
+    icon: 'partners', color: '#6aa81f', sponsor: '',
+  },
+  {
+    partner: '6AI',
+    logo: '/sponsors/6ai.png',
+    url: 'https://6aiatx.com/',
+    name: 'Cheaper AI-agent research',
+    text: 'Claude agents that search the web through a browser burn through credits. Find a way to get the same research for a fraction of the cost.',
+    prompt: {
+      problem: '6AI uses Claude agents to do search-engine and AI-search (SEO and GEO) research. The agents drive a real browser through Chrome MCP and run searches manually, one page at a time. It works, but every search spends a lot of credits, and the bill grows with every site and every query.',
+      ask: 'Design and build a way for these agents to do the same research for much less. It can be a tool, a wrapper, a caching layer or a different workflow, as long as the answers stay as good as before and the cost per task clearly drops.',
+      needs: [
+        'Measurably cheaper: show the cost of a task before and after.',
+        'Just as accurate: the research results should not get worse.',
+        'Works with Claude agents and the tools 6AI already uses.',
+      ],
+      think: [
+        'Where the credits actually go: page snapshots, screenshots, repeated visits to the same page, or long outputs fed back to the model.',
+        'Which steps need a browser at all, and which could use a cheaper way to fetch the same information.',
+        'What can be cached or reused between searches, and what must stay fresh.',
+        'How to prove a cheaper run is still correct, so “cheaper” never quietly means “worse”.',
+      ],
+    },
+    icon: 'partners', color: '#3d5bd9', sponsor: '',
+  },
 ]
 
 // Grand Awards: the top three projects from among the challenge winners.

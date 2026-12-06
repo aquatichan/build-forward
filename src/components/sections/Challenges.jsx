@@ -23,7 +23,7 @@ export default function Challenges() {
           The <em className="accent">challenges</em>
         </h2>
         <p className="lede challenges__lede reveal">
-          Every challenge is written with a nonprofit partner, around a real problem they face. Each one names its own finalists and a winner.
+          Every challenge is written with a partner, mostly nonprofits, around a real problem they face. Each one names its own finalists and a winner.
         </p>
           <ul className="tracks">
             {tracks.map((t, i) => (
