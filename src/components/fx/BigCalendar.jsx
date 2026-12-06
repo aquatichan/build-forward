@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { event } from '../../content/event.js'
+import { speakers } from '../../content/resources.js'
 import { CT, dayKey, date, when, zoneName } from '../../content/time.js'
 import Icon from '../ui/Icon.jsx'
 
@@ -22,6 +23,8 @@ const addDays = (k, n) => {
   const t = new Date(Date.UTC(y, m - 1, d + n))
   return key(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())
 }
+
+const speakersFor = (m) => (m.speakers || []).map((n) => speakers.find((s) => s.name === n)).filter(Boolean)
 
 export default function BigCalendar() {
   const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -48,6 +51,12 @@ export default function BigCalendar() {
   const [ym, setYm] = useState(() => startKey.slice(0, 7))
   const [sel, setSel] = useState(startKey)
   const [y, mo] = ym.split('-').map(Number)
+  // the news bar (and anything else) can jump the calendar to a day
+  useEffect(() => {
+    const onGoto = (e) => { const k = e.detail; if (typeof k === 'string') { setYm(k.slice(0, 7)); setSel(k) } }
+    window.addEventListener('cal:goto', onGoto)
+    return () => window.removeEventListener('cal:goto', onGoto)
+  }, [])
   const minYm = dayKey(first, CT).slice(0, 7), maxYm = dayKey(last, CT).slice(0, 7)
   const go = (d) => {
     const t = new Date(Date.UTC(y, mo - 1 + d, 1))
@@ -98,6 +107,9 @@ export default function BigCalendar() {
               data-heat={Math.ceil(heat)}
               onClick={() => setSel(k)}
               aria-label={`${k}${list.length ? `, ${list.map((m) => m.label).join(', ')}` : ', nothing scheduled'}`}
+              data-col={i % 7}
+              data-row={Math.floor(i / 7)}
+              data-rows={rows.length / 7}
             >
               <span className="bcal__num">{Number(k.slice(8))}</span>
               {list.map((m) =>
@@ -110,6 +122,25 @@ export default function BigCalendar() {
                     <b>{when(m, tz).split(' – ')[0]}</b> {m.label}
                   </span>
                 ),
+              )}
+              {list.length > 0 && (
+                <span className="bcal__tip" role="tooltip">
+                  <span className="bcal__tip-date">{new Date(k + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })}</span>
+                  {list.map((m) => (
+                    <span key={m.id} className="bcal__tip-item" style={{ '--c': TYPES[m.type].color }}>
+                      <span className="bcal__tip-type">{TYPES[m.type].label}</span>
+                      <b>{m.label}</b>
+                      <span className="bcal__tip-time">{when(m, tz)}{m.type !== 'phase' && <> {local ? zoneName(localTz) : 'CT'}</>}</span>
+                      {m.note && <span className="bcal__tip-note">{m.note}</span>}
+                      {speakersFor(m).map((sp) => (
+                        <span key={sp.name} className="bcal__tip-sp">
+                          {sp.photo ? <img src={sp.photo} alt="" width="36" height="36" /> : <i aria-hidden="true">{sp.name[0]}</i>}
+                          <span><b>{sp.name}</b><span>{sp.role}</span><span>{sp.talk}</span></span>
+                        </span>
+                      ))}
+                    </span>
+                  ))}
+                </span>
               )}
             </button>
           )
@@ -125,7 +156,19 @@ export default function BigCalendar() {
                 <li key={m.id} style={{ '--c': TYPES[m.type].color }}>
                   <span className="bcal__detail-type">{TYPES[m.type].label}</span>
                   <strong>{m.label}</strong>
-                  <span>{when(m, tz)} {local ? zoneName(localTz) : 'CT'}</span>
+                  <span>{when(m, tz)}{m.type !== 'phase' && <> {local ? zoneName(localTz) : 'CT'}</>}</span>
+                  {m.note && <p className="bcal__detail-note">{m.note}</p>}
+                  {speakersFor(m).map((sp) => (
+                    <div key={sp.name} className="bcal__detail-sp">
+                      {sp.photo ? <img src={sp.photo} alt="" width="44" height="44" /> : <i aria-hidden="true">{sp.name[0]}</i>}
+                      <div>
+                        <strong>{sp.name}</strong>
+                        <span>{sp.role}</span>
+                        <p>{sp.talk}</p>
+                        {sp.url && <a href={sp.url} target="_blank" rel="noopener noreferrer">LinkedIn <Icon name="arrowUpRight" size={12} /></a>}
+                      </div>
+                    </div>
+                  ))}
                 </li>
               ))}
             </ul>
@@ -147,6 +190,8 @@ export default function BigCalendar() {
             <span className="bcal__agenda-date">{m.type === 'phase' ? `${date(m.at, tz)} – ${date(m.until, tz)}` : date(m.at, tz, { weekday: 'short', month: 'short', day: 'numeric' })}</span>
             <strong>{m.label}</strong>
             {m.type !== 'phase' && <span>{when(m, tz)}</span>}
+            {m.note && <span>{m.note}</span>}
+            {speakersFor(m).map((sp) => <span key={sp.name}>Keynote: {sp.name}, {sp.role}</span>)}
           </li>
         ))}
         {!monthEvents.length && <li className="bcal__empty">Nothing this month.</li>}

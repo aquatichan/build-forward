@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { primaryCta } from '../../content/event.js'
 import { NAV, HEADER_NAV } from '../../content/nav.js'
 import Icon from '../ui/Icon.jsx'
-import LiquidGlass from './LiquidGlass.jsx'
 import Countdown from '../fx/Countdown.jsx'
+import NewsBar from './NewsBar.jsx'
 import './header.css'
 
 export default function Header() {
@@ -64,7 +64,7 @@ export default function Header() {
 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
-      <LiquidGlass id="lg-header" targetRef={barRef} />
+      <NewsBar />
       <div ref={barRef} className="site-header__bar">
         <a className="site-header__brand" href="#top" aria-label="Build Forward, back to top">
           <img className="site-header__logo" src="/brand/bf-logo-t.png" alt="Build Forward" width="1309" height="441" />

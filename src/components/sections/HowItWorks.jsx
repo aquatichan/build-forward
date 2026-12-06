@@ -1,8 +1,4 @@
-import { lazy } from 'react'
 import Icon from '../ui/Icon.jsx'
-import WhenNear from '../ui/WhenNear.jsx'
-
-const PhotonKnot = lazy(() => import('../fx/PhotonKnot.jsx'))
 
 // 05 How it works: four phases, each broken into the concrete things a team does, with when it happens.
 const PHASES = [
@@ -52,17 +48,10 @@ export default function HowItWorks() {
   return (
     <section id="how" className="section how">
       <div className="section__inner">
-        <div className="how__head">
-          <div className="reveal">
-            <h2 className="section-title how__title">
-              How it <em className="accent">works</em>
-            </h2>
-            <p className="lede how__sub">From a nonprofit&rsquo;s real problem to something people use, in four phases.</p>
-          </div>
-          <WhenNear className="how__knot">
-            <PhotonKnot />
-          </WhenNear>
-        </div>
+        <h2 className="section-title reveal">
+          How it <em className="accent">works</em>
+        </h2>
+        <p className="lede how__sub reveal">From a nonprofit&rsquo;s real problem to something people use, in four phases.</p>
 
         <ol className="phases">
           {PHASES.map((p, i) => (

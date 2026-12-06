@@ -15,30 +15,22 @@ const HOSTS = [
 ]
 
 function PitchPlayer() {
-  const vids = judging.pitchVideos.map((v) => ({ ...v, id: ytId(v.url) })).filter((v) => v.id)
-  const [i, setI] = useState(0)
-  if (!vids.length)
+  const v = judging.pitchVideo
+  const id = v && ytId(v.url)
+  if (!id)
     return (
       <div className="pitch__empty">
         <BrandIcon name="youtube" size={44} />
-        <p>Example pitch videos coming soon.</p>
+        <p>Example pitch video coming soon.</p>
       </div>
     )
-  const v = vids[i]
   return (
     <div className="pitch">
-      <label className="pitch__select">
-        <span>Example pitch</span>
-        <select value={i} onChange={(e) => setI(Number(e.target.value))}>
-          {vids.map((x, k) => <option key={x.id} value={k}>{x.title}{x.sub ? ` · ${x.sub}` : ''}</option>)}
-        </select>
-        <Icon name="arrowRight" size={14} />
-      </label>
+      <p className="pitch__label">Example pitch · {v.title}</p>
       <div className="pitch__frame">
         <iframe
-          key={v.id}
-          src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1`}
-          title={`${v.title} pitch video`}
+          src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`}
+          title={`${v.title}, example pitch video`}
           allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
           loading="lazy"

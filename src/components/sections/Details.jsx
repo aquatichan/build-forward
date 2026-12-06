@@ -1,9 +1,10 @@
 import { facts, rules } from '../../content/details.js'
-import PeopleSpotlight from '../fx/PeopleSpotlight.jsx'
+import { event } from '../../content/event.js'
 import Icon from '../ui/Icon.jsx'
 
-// Details: the key facts, a rulebook preview, and the people behind it.
+// Details: the key facts and a rulebook preview (the rulebook link goes live in event.links.rulebook).
 export default function Details() {
+  const rulebook = event.links.rulebook
   return (
     <section id="details" className="section details">
       <div className="section__inner">
@@ -29,13 +30,21 @@ export default function Details() {
               The <em>rulebook</em>
             </h3>
             <p className="rulebook__note">{rules.note}</p>
+            <a
+              className={`rulebook__link${rulebook ? '' : ' is-soon'}`}
+              href={rulebook || '#rulebook'}
+              {...(rulebook ? { target: '_blank', rel: 'noopener noreferrer' } : { onClick: (e) => e.preventDefault(), 'aria-disabled': 'true' })}
+            >
+              Read the full rulebook <Icon name="arrowUpRight" size={15} />
+              {!rulebook && <small>Link coming soon</small>}
+            </a>
           </div>
           <ol className="rulebook__toc">
             {rules.topics.map((r, i) => (
               <li key={r.title} className={r.text ? 'is-set' : ''}>
-                <span className="rulebook__n">§{i + 1}</span>
-                <Icon name={r.icon} size={20} strokeWidth={1.75} />
+                <span className="rulebook__icon"><Icon name={r.icon} size={20} strokeWidth={1.75} /></span>
                 <div>
+                  <span className="rulebook__n">§{i + 1}</span>
                   <strong>{r.title}</strong>
                   <p>{r.text || 'Wording being finalized'}</p>
                 </div>
@@ -43,11 +52,6 @@ export default function Details() {
             ))}
           </ol>
         </div>
-
-        <h2 className="section-title details__title details__title--people reveal">
-          The people <em className="accent">behind it</em>
-        </h2>
-        <PeopleSpotlight />
       </div>
     </section>
   )

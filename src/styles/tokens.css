@@ -2,7 +2,7 @@
 
 @layer tokens {
   :root {
-    /* HISD palette (source of truth) */
+    /* Brand palette (source of truth) */
     --teal: #00a3af;
     --deep-green: #006f5b;
     --blue: #4975bd;
@@ -16,7 +16,7 @@
     --white: #ffffff;
 
     /* Blueprint navy, sampled from the Build Challenge logo background so the logo blends seamlessly.
-       Off the HISD palette by decision (blueprint theme + logo match). */
+       Off the original palette by decision (blueprint theme + logo match). */
     --ink: #010e2b;
 
     /* Blueprint linework and annotation ink */
@@ -54,6 +54,7 @@
     --section-pad: clamp(64px, 7.5vw, 120px);
     --gutter: clamp(20px, 5vw, 64px);
     --header-h: 64px;
+    --news-h: 36px;
     --radius-glass: 18px;
     --tilt-strips: -5deg;
     --w-wide: 1280px;

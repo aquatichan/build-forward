@@ -13,13 +13,6 @@ export const photos = [
   { src: '/photos/first-computer.jpg', alt: '', title: 'First computer' },
 ]
 
-// Collectible cards for participating schools (front art per school). Keyed by NCES name.
-export const schoolCards = {
-  'Westside High School': '/placeholders/school-westside.jpg',
-  'Carnegie Vanguard High School': '/placeholders/school-carnegie.jpg',
-  'Bellaire High School': '/placeholders/school-bellaire.jpg',
-}
-
 // Sponsors & partners: shown in the ribbon under the Stories photos (hover a logo for its card).
 // name: company name · pitch: one sentence on what the company does · provides: what they give the challenge.
 // Leave pitch/provides empty ('') until the sponsor confirms the wording; the card shows "Details coming soon".
