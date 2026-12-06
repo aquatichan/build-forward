@@ -24,10 +24,10 @@ export default function Projects() {
         </div>
 
         <div className="ideas reveal">
-          <ol className="ideas__list" role="tablist" aria-label="Example ideas">
+          <ol className="ideas__list" aria-label="Example ideas">
             {ideas.map((d, k) => (
               <li key={d.title}>
-                <button type="button" role="tab" aria-selected={k === i} className={k === i ? 'is-on' : ''} onClick={() => { setI(k); setView('mockup') }}>
+                <button type="button" aria-pressed={k === i} className={k === i ? 'is-on' : ''} onClick={() => { setI(k); setView('mockup') }}>
                   <span className="ideas__n">{String(k + 1).padStart(2, '0')}</span>
                   <span className="ideas__t">
                     <strong>{d.title}</strong>
@@ -39,7 +39,7 @@ export default function Projects() {
             ))}
           </ol>
 
-          <article key={idea.title} className="ideas__show" role="tabpanel">
+          <article key={idea.title} className="ideas__show">
             <div className="ideas__stage">
               <div className="ideas__switch" role="tablist" aria-label="View">
                 <button type="button" role="tab" aria-selected={view === 'mockup'} className={view === 'mockup' ? 'is-on' : ''} onClick={() => setView('mockup')}>Blueprint</button>
