@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useNow } from '../../hooks/useNow.js'
 import { event } from '../../content/event.js'
 import { CT, date, when } from '../../content/time.js'
 
@@ -8,11 +8,7 @@ export function nextMilestone(now = Date.now()) {
 }
 
 export default function Countdown({ compact = false, className = '' }) {
-  const [now, setNow] = useState(() => Date.now())
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000)
-    return () => clearInterval(id)
-  }, [])
+  const now = useNow(1000)
   const m = nextMilestone(now)
   if (!m) return null
   const left = new Date(m.at) - now

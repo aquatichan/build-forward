@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 // Fonts (Parkinsans, Instrument Serif, Space Mono) load from Google Fonts in index.html for now;
 // switch to self-hosted @fontsource packages once they can be installed.
 import './styles/tokens.css'
@@ -10,8 +10,12 @@ import './styles/blueprint.css'
 import './firebase.js'
 import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
+// The built page is prerendered to static HTML, so the browser hydrates it; in `vite dev` the root is empty and it renders fresh.
+const root = document.getElementById('root')
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 )
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)

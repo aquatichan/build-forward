@@ -81,7 +81,7 @@ function CriteriaDial() {
         {judging.criteria.map((x, i) => {
           const a = ((i + 0.5) / n) * 2 * Math.PI - Math.PI / 2
           return (
-            <button key={x.name} type="button" role="tab" aria-selected={i === on} className={`dial__label${i === on ? ' is-on' : ''}`} style={{ left: `${50 + 37.5 * Math.cos(a)}%`, top: `${50 + 37.5 * Math.sin(a)}%` }} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}>
+            <button key={x.name} type="button" role="tab" aria-label={x.name} aria-selected={i === on} className={`dial__label${i === on ? ' is-on' : ''}`} style={{ left: `${50 + 37.5 * Math.cos(a)}%`, top: `${50 + 37.5 * Math.sin(a)}%` }} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}>
               <Icon name={x.icon} size={20} strokeWidth={1.75} />
             </button>
           )

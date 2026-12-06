@@ -3,6 +3,7 @@ import { event } from '../../content/event.js'
 import { speakers } from '../../content/resources.js'
 import { CT, dayKey, date, when, zoneName } from '../../content/time.js'
 import Icon from '../ui/Icon.jsx'
+import { useLocalTz, useNow } from '../../hooks/useNow.js'
 
 // Notion-style month calendar for the season. Every event sits on its day as a pill (time + name);
 // multi-day phases run as one bar across the days they cover. Days tint darker the more happens on them.
@@ -27,10 +28,10 @@ const addDays = (k, n) => {
 const speakersFor = (m) => (m.speakers || []).map((n) => speakers.find((s) => s.name === n)).filter(Boolean)
 
 export default function BigCalendar() {
-  const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone
+  const localTz = useLocalTz()
   const [local, setLocal] = useState(false)
   const tz = local ? undefined : CT
-  const now = Date.now()
+  const now = useNow(60000)
 
   // which events land on which day (in the chosen zone)
   const byDay = useMemo(() => {
@@ -51,6 +52,12 @@ export default function BigCalendar() {
   const [ym, setYm] = useState(() => startKey.slice(0, 7))
   const [sel, setSel] = useState(startKey)
   const [y, mo] = ym.split('-').map(Number)
+  // the prerendered page uses a fixed "now"; once live, jump to the real next event
+  useEffect(() => {
+    const k = dayKey(event.timeline.find((m) => new Date(m.until || m.at) > Date.now())?.at || first, CT)
+    setYm(k.slice(0, 7))
+    setSel(k)
+  }, [first])
   // the news bar (and anything else) can jump the calendar to a day
   useEffect(() => {
     const onGoto = (e) => { const k = e.detail; if (typeof k === 'string') { setYm(k.slice(0, 7)); setSel(k) } }
@@ -69,7 +76,7 @@ export default function BigCalendar() {
   const firstKey = key(y, mo - 1, 1)
   const cells = Array.from({ length: 42 }, (_, i) => addDays(firstKey, i - lead))
   const rows = cells.slice(35).every((k) => k.slice(0, 7) !== ym) ? cells.slice(0, 35) : cells
-  const today = dayKey(new Date().toISOString(), tz)
+  const today = dayKey(new Date(now).toISOString(), tz)
   const label = new Date(Date.UTC(y, mo - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
   const selEvents = (byDay[sel] || [])
   const monthEvents = event.timeline.filter((m) => dayKey(m.at, tz).slice(0, 7) === ym || (m.until && dayKey(m.until, tz).slice(0, 7) === ym))
@@ -79,20 +86,20 @@ export default function BigCalendar() {
       <div className="bcal__bar">
         <div className="bcal__nav">
           <button type="button" onClick={() => go(-1)} disabled={ym <= minYm} aria-label="Previous month"><Icon name="arrowLeft" size={16} /></button>
-          <h4 className="bcal__month" aria-live="polite">{label}</h4>
+          <h3 className="bcal__month" aria-live="polite">{label}</h3>
           <button type="button" onClick={() => go(1)} disabled={ym >= maxYm} aria-label="Next month"><Icon name="arrowRight" size={16} /></button>
           <button type="button" className="bcal__today" onClick={() => { setYm(startKey.slice(0, 7)); setSel(startKey) }}>Up next</button>
         </div>
         <label className="bcal__tz">
-          <span className={!local ? 'is-on' : ''}>Central ({zoneName(CT)})</span>
+          <span className={!local ? 'is-on' : ''}>Central ({zoneName(CT, now)})</span>
           <input type="checkbox" role="switch" checked={local} onChange={(e) => setLocal(e.target.checked)} aria-label="Show times in my local time zone" />
           <i aria-hidden="true" />
-          <span className={local ? 'is-on' : ''}>My time ({zoneName(localTz)})</span>
+          <span className={local ? 'is-on' : ''}>My time ({zoneName(localTz, now)})</span>
         </label>
       </div>
 
-      <div className="bcal__grid" role="grid" aria-label={label}>
-        {WD.map((w) => <span key={w} className="bcal__wd" role="columnheader">{w}</span>)}
+      <div className="bcal__grid" role="group" aria-label={label}>
+        {WD.map((w) => <span key={w} className="bcal__wd">{w}</span>)}
         {rows.map((k, i) => {
           const list = byDay[k] || []
           const heat = Math.min(3, list.filter((m) => m.type !== 'phase').length + (list.some((m) => m.type === 'phase') ? 0.5 : 0))
@@ -102,7 +109,6 @@ export default function BigCalendar() {
             <button
               key={k}
               type="button"
-              role="gridcell"
               className={`bcal__day${out ? ' is-out' : ''}${k === today ? ' is-today' : ''}${k === sel ? ' is-sel' : ''}${k < today ? ' is-past' : ''}`}
               data-heat={Math.ceil(heat)}
               onClick={() => setSel(k)}
@@ -130,7 +136,7 @@ export default function BigCalendar() {
                     <span key={m.id} className="bcal__tip-item" style={{ '--c': TYPES[m.type].color }}>
                       <span className="bcal__tip-type">{TYPES[m.type].label}</span>
                       <b>{m.label}</b>
-                      <span className="bcal__tip-time">{when(m, tz)}{m.type !== 'phase' && <> {local ? zoneName(localTz) : 'CT'}</>}</span>
+                      <span className="bcal__tip-time">{when(m, tz)}{m.type !== 'phase' && <> {local ? zoneName(localTz, now) : 'CT'}</>}</span>
                       {m.note && <span className="bcal__tip-note">{m.note}</span>}
                       {speakersFor(m).map((sp) => (
                         <span key={sp.name} className="bcal__tip-sp">
@@ -156,7 +162,7 @@ export default function BigCalendar() {
                 <li key={m.id} style={{ '--c': TYPES[m.type].color }}>
                   <span className="bcal__detail-type">{TYPES[m.type].label}</span>
                   <strong>{m.label}</strong>
-                  <span>{when(m, tz)}{m.type !== 'phase' && <> {local ? zoneName(localTz) : 'CT'}</>}</span>
+                  <span>{when(m, tz)}{m.type !== 'phase' && <> {local ? zoneName(localTz, now) : 'CT'}</>}</span>
                   {m.note && <p className="bcal__detail-note">{m.note}</p>}
                   {speakersFor(m).map((sp) => (
                     <div key={sp.name} className="bcal__detail-sp">

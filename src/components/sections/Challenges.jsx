@@ -37,7 +37,7 @@ export default function Challenges() {
                 </div>
                 {t.partner ? (
                   <>
-                    <h4 className="track__name">{t.name}</h4>
+                    <h3 className="track__name">{t.name}</h3>
                     <p className="track__text">{t.text}</p>
                     {t.note && <p className="track__pending">{t.note}</p>}
                     {t.prompt && (
@@ -52,7 +52,7 @@ export default function Challenges() {
                   </>
                 ) : (
                   <>
-                    <h4 className="track__name">Challenge {i + 1}</h4>
+                    <h3 className="track__name">Challenge {i + 1}</h3>
                     <p className="track__pending">Awaiting nonprofit partner</p>
                     <p className="track__text">Announced once the partnership is confirmed.</p>
                   </>

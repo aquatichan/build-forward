@@ -4,6 +4,7 @@ import { HEADER_NAV } from '../../content/nav.js'
 import WhenNear from '../ui/WhenNear.jsx'
 import Icon from '../ui/Icon.jsx'
 import BrandIcon from '../ui/BrandIcon.jsx'
+import { useNow } from '../../hooks/useNow.js'
 
 const TearTicket = lazy(() => import('../bits/TearTicket.jsx'))
 
@@ -87,6 +88,7 @@ function ContactForm() {
 }
 
 export default function Footer() {
+  const year = new Date(useNow(3600000)).getFullYear()
   const cta = primaryCta()
   const [torn, setTorn] = useState(false)
   const joinRef = useRef(null)
@@ -156,7 +158,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="section__inner footbar__fine">
-        <span>&copy; {new Date().getFullYear()} Build Forward</span>
+        <span>&copy; {year} Build Forward</span>
         <span>{event.links.contactEmails.map((m, i) => <span key={m}>{i ? ' · ' : ''}<a href={`mailto:${m}`}>{m}</a></span>)}</span>
       </div>
     </footer>

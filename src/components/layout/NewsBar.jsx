@@ -3,6 +3,7 @@ import { event } from '../../content/event.js'
 import { speakers } from '../../content/resources.js'
 import { CT, date, dayKey, time } from '../../content/time.js'
 import Icon from '../ui/Icon.jsx'
+import { useNow } from '../../hooks/useNow.js'
 
 // A thin strip across the very top: a news flash of what is next on the calendar, with the keynote speakers
 // attached to the session they speak at. Rotates on its own; pauses on hover or focus; arrows step through.
@@ -20,7 +21,7 @@ const rel = (iso, now) => {
 }
 
 export default function NewsBar() {
-  const [now, setNow] = useState(() => Date.now())
+  const now = useNow(30000)
   const [i, setI] = useState(0)
   const [hold, setHold] = useState(false)
 
@@ -38,10 +39,6 @@ export default function NewsBar() {
     [Math.floor(now / 6e4)],
   )
 
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 30000)
-    return () => clearInterval(t)
-  }, [])
   const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   useEffect(() => {
     if (hold || reduce || items.length < 2) return

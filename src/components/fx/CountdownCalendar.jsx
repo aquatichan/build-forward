@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { event } from '../../content/event.js'
 import Icon from '../ui/Icon.jsx'
+import { useNow } from '../../hooks/useNow.js'
 
 // Countdown calendar for the closing section.
 // Top: a live countdown to the next milestone in event.timeline (kickoff, build, submit, showcase).
@@ -23,7 +24,8 @@ function relative(d, now) {
 }
 
 export default function CountdownCalendar() {
-  const [now, setNow] = useState(() => new Date())
+  const nowMs = useNow(1000)
+  const now = useMemo(() => new Date(nowMs), [nowMs])
   const dated = useMemo(() => event.timeline.filter((m) => m.date).map((m) => ({ ...m, when: at(m) })), [])
   const next = dated.find((m) => m.when > now)
   const [month, setMonth] = useState(() => {
@@ -34,12 +36,13 @@ export default function CountdownCalendar() {
   const [spot, setSpot] = useState(null) // milestone id highlighted from the list
   const holoRef = useRef(null)
 
-  // tick once a second only while a countdown is running
+  // the prerendered page uses a fixed "now"; once live, jump to the real upcoming month
   useEffect(() => {
-    if (!next) return
-    const id = setInterval(() => setNow(new Date()), 1000)
-    return () => clearInterval(id)
-  }, [next])
+    const t = new Date()
+    const n = dated.find((m) => m.when > t)
+    const d = n ? n.when : t
+    setMonth(new Date(d.getFullYear(), d.getMonth(), 1))
+  }, [dated])
 
   // holo header: foil angle follows the pointer across it
   const onHolo = (e) => {

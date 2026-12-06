@@ -56,7 +56,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--news-h) + 24px); }
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 14px 34px -16px rgb(20 30 90 / 0.32);
 }
 .site-header.is-scrolled .site-header__bar { background: rgb(255 255 255 / 0.92) !important; box-shadow: 0 1px 0 #fff inset, 0 18px 40px -16px rgb(20 30 90 / 0.4); }
-.site-header__logo { height: 38px; }
+.site-header__logo { height: 38px; width: auto; object-fit: contain; }
 .site-header__nav { gap: 2px; margin-inline: auto 0; }
 .site-header__nav a { padding: 9px 12px; border-radius: 10px; font-size: 0.875rem; font-weight: 600; color: #34406a; }
 .site-header__nav a:hover { color: #0a1330; background: rgb(60 70 180 / 0.08); }
@@ -65,7 +65,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--news-h) + 24px); }
 .site-header__cta { min-height: 42px; padding: 0 18px; border-radius: 12px; font-size: 0.9rem; }
 .site-header__toggle { border-radius: 12px; color: #0a1330; border-color: rgb(20 30 90 / 0.14); background: rgb(255 255 255 / 0.6); }
 .site-menu { border-radius: 18px; }
-@media (max-width: 559px) { .site-header { inset-block-start: calc(var(--news-h) + 8px); } .site-header__bar { height: 56px; padding-left: 14px; } .site-header__logo { height: 32px; } }
+@media (max-width: 559px) { .site-header { inset-block-start: calc(var(--news-h) + 8px); } .site-header__bar { height: 56px; padding-left: 14px; } .site-header__logo { height: 32px; width: auto; } }
 
 /* ---------- calendar: tooltips with every detail ---------- */
 .schedule__lede { margin-top: 8px; max-width: 60ch; }
@@ -184,5 +184,10 @@ html { scroll-padding-top: calc(var(--header-h) + var(--news-h) + 24px); }
 @media (max-width: 540px) { .perks > li { flex-basis: 100%; } }
 
 /* rulebook cover: Build Forward mark sitting in the cyan glow */
-.rulebook__cover > .rulebook__mark { position: absolute; top: 22px; right: 28px; width: 123px; height: auto; pointer-events: none; filter: brightness(1.3) saturate(1.15) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px rgb(255 255 255 / 0.7)) drop-shadow(0 0 26px rgb(120 220 255 / 0.6)); }
-@media (max-width: 860px) { .rulebook__cover > .rulebook__mark { position: absolute; top: 22px; right: 28px; width: 123px; height: auto; pointer-events: none; filter: brightness(1.3) saturate(1.15) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px rgb(255 255 255 / 0.7)) drop-shadow(0 0 26px rgb(120 220 255 / 0.6)); }
+.rulebook__cover > .rulebook__mark { position: absolute; top: 22px; right: 28px; width: 125px; height: auto; pointer-events: none; filter: brightness(1.3) saturate(1.15) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px rgb(255 255 255 / 0.7)) drop-shadow(0 0 26px rgb(120 220 255 / 0.6)); }
+@media (max-width: 860px) { .rulebook__cover > .rulebook__mark { width: 110px; } }
+
+/* hero: plain-language subline + where-it-is line (for readers and search/AI crawlers), on a frosted card so it reads over the city */
+.hero__intro { grid-column: 1; max-width: 520px; margin-top: 18px; padding: 16px 20px; border-radius: 18px; background: rgb(255 255 255 / 0.74); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgb(91 43 255 / 0.14); box-shadow: 0 20px 44px -30px #5b2bff; }
+.hero__sub { margin: 0; font-size: clamp(0.98rem, 1.2vw, 1.1rem); line-height: 1.5; font-weight: 600; color: #0a1330; }
+.hero__where { margin: 8px 0 0; font-size: 0.88rem; line-height: 1.5; color: #3b4a75; }

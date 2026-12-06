@@ -16,6 +16,6 @@ export function when(m, tz) {
   return m.until ? `${time(m.at, tz)} – ${time(m.until, tz)}` : time(m.at, tz)
 }
 
-export function zoneName(tz) {
-  return new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'short' }).formatToParts(new Date()).find((x) => x.type === 'timeZoneName')?.value || ''
+export function zoneName(tz, at = Date.now()) {
+  return new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'short' }).formatToParts(new Date(at)).find((x) => x.type === 'timeZoneName')?.value || ''
 }

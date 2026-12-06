@@ -849,11 +849,11 @@ a.lib-card:hover .lib-card__name { color: #5b2bff; }
 .bcal__day[data-heat='3'] { --heat: 13; }
 .bcal__day:hover { background: color-mix(in srgb, #5b2bff calc(var(--heat) * 1% + 4%), #fff); }
 .bcal__day.is-out { background: #fafbff; }
-.bcal__day.is-out .bcal__num { color: rgb(85 98 127 / 0.45); }
+.bcal__day.is-out .bcal__num { color: #5a6580; }
 .bcal__day.is-sel { box-shadow: inset 0 0 0 2px #5b2bff; z-index: 1; }
 .bcal__num { align-self: flex-start; margin: 0 8px 2px; display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; color: var(--white); }
 .bcal__day.is-today .bcal__num { background: #e0445a; color: #fff; }
-.bcal__pill { margin: 0 6px; padding: 3px 7px; border-radius: 7px; font-size: 0.7rem; line-height: 1.3; color: color-mix(in srgb, var(--c) 80%, #0a1330); background: color-mix(in srgb, var(--c) 13%, #fff); border-left: 3px solid var(--c); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.bcal__pill { margin: 0 6px; padding: 3px 7px; border-radius: 7px; font-size: 0.7rem; line-height: 1.3; color: color-mix(in srgb, var(--c) 65%, #0a1330); background: color-mix(in srgb, var(--c) 13%, #fff); border-left: 3px solid var(--c); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .bcal__pill b { font-weight: 800; }
 .bcal__bar-pill { height: 20px; display: flex; align-items: center; padding: 0 8px; font-size: 0.68rem; font-weight: 700; color: #fff; background: var(--c); white-space: nowrap; overflow: hidden; margin: 0 -1px; }
 .bcal__bar-pill.is-start { margin-left: 6px; border-radius: 7px 0 0 7px; }
