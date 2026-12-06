@@ -1,4 +1,5 @@
 import { faq } from '../../content/faq.js'
+import Icon from '../ui/Icon.jsx'
 
 // FAQ: native <details> accordion, so it works without JS and is keyboard accessible.
 export default function FAQ() {

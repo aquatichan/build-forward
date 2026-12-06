@@ -1,7 +1,7 @@
-import { siDiscord, siInstagram, siTiktok, siLinkedin } from 'simple-icons'
+import { siDiscord, siInstagram, siTiktok, siLinkedin, siGithub, siVercel, siNetlify, siFirebase, siRender, siYoutube, siGoogleforms, siGmail, siDevpost } from 'simple-icons'
 
 // Brand logos (simple-icons). `color` overrides the brand's own hex.
-const ICONS = { discord: siDiscord, instagram: siInstagram, tiktok: siTiktok, linkedin: siLinkedin }
+const ICONS = { discord: siDiscord, instagram: siInstagram, tiktok: siTiktok, linkedin: siLinkedin, github: siGithub, vercel: siVercel, netlify: siNetlify, firebase: siFirebase, render: siRender, youtube: siYoutube, googleforms: siGoogleforms, gmail: siGmail, devpost: siDevpost }
 
 export default function BrandIcon({ name, size = 20, color, className = '' }) {
   const i = ICONS[name]

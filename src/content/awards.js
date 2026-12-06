@@ -1,3 +1,12 @@
+// Awards. Prizes are TBD; fill in `prize` strings as sponsors confirm them.
+
+// Everyone who submits gets recognized; challenge finalists and winners move up from there.
+export const tiers = [
+  { icon: 'ticket', name: 'Every participant', text: 'A certificate of participation, plus the sponsor perks listed under Resources.' },
+  { icon: 'flag', name: 'Challenge finalist', text: 'The top projects in each challenge, chosen to present to the judges.' },
+  { icon: 'exhibit', name: 'Challenge winner', text: 'The best project in each challenge. Challenge winners compete for the Grand Awards.' },
+]
+
 // Challenges come from our nonprofit partners. Until a partnership is confirmed, a slot shows as a placeholder.
 // Fill in as confirmed: { partner: 'Nonprofit name', name: 'Challenge title', text: 'One line on the problem', icon, color, sponsor: '' }
 export const tracks = [
@@ -45,6 +54,9 @@ export const tracks = [
   { partner: '', name: '', text: '', icon: 'partners', color: '#00a3af', sponsor: '' },
   { partner: '', name: '', text: '', icon: 'partners', color: '#f0a400', sponsor: '' },
 ]
+
+// Grand Awards: the top three projects from among the challenge winners.
+export const grandNote = 'The top three projects from among the challenge winners.'
 
 export const special = {
   note: 'Bonus awards from our sponsors, open to every challenge. More open as sponsors join.',

@@ -13,11 +13,5 @@ const firebaseConfig = {
   measurementId: "G-3D6WLX9BHX",
 };
 
-// Analytics is optional: without a key (or where the browser blocks it) the site must still load.
-if (firebaseConfig.apiKey) {
-  try {
-    getAnalytics(initializeApp(firebaseConfig));
-  } catch (error) {
-    console.warn("analytics unavailable:", error);
-  }
-}
+export const app = initializeApp(firebaseConfig);
+export const analytics = getAnalytics(app);

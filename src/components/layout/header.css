@@ -43,10 +43,7 @@
     margin-right: auto;
     color: var(--white);
     text-decoration: none;
-  }
-
-  .site-header__seal { width: 36px; height: 36px; }
-  .site-header__wm { height: 22px; width: auto; }
+  }  .site-header__wm { height: 22px; width: auto; }
 
   .site-header__nav {
     display: flex;
@@ -104,14 +101,10 @@
   .site-menu {
     pointer-events: auto;
     position: fixed;
-    inset: calc(var(--header-h) + 26px) 12px auto 12px;
+    inset: calc(var(--header-h) + var(--news-h) + 26px) 12px auto 12px;
     padding: 18px;
     display: grid;
     gap: 18px;
-    /* page scroll is locked while open, so the menu must scroll itself */
-    max-height: calc(100dvh - var(--header-h) - 38px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
   }
 
   .site-menu[hidden] { display: none; }
@@ -141,9 +134,7 @@
 
   @media (max-width: 559px) {
     .site-header { inset-block-start: 10px; }
-    .site-header__bar { padding-left: 16px; gap: 10px; }
-    .site-header__seal { width: 30px; height: 30px; }
-    .site-header__wm { height: 16px; }
+    .site-header__bar { padding-left: 16px; gap: 10px; }    .site-header__wm { height: 16px; }
     .site-header__cta { padding: 0 14px; font-size: 0.875rem; }
   }
 }

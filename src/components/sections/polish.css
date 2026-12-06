@@ -1,7 +1,7 @@
 /* Visual polish for the opening sections (hero, stories, project in focus). Loaded after sections.css. */
 @layer components {
   /* ---------- HERO ---------- */
-  .hero { padding-top: calc(var(--header-h) + 72px); }
+  .hero { padding-top: calc(var(--header-h) + var(--news-h) + 72px); }
 
   .hero__kicker {
     display: inline-flex;
@@ -126,6 +126,7 @@
   .hero__plate-coord { color: var(--teal); }
 
   /* ---------- SECTION RHYTHM ---------- */
+  .stories { min-height: max(78svh, 600px); }
   .schools__stage { min-height: max(84svh, 680px); }
   .schools__deck { margin-top: 0; }
   .prizes { margin-top: clamp(56px, 6vw, 88px); }
@@ -133,6 +134,18 @@
   .join { padding-bottom: 48px; margin-bottom: 40px; }
 
   /* ---------- STORIES ---------- */
+  .stories__title { font-size: clamp(3.2rem, 6.4vw, 6.2rem); }
+  .stories .lede { font-size: clamp(1.1rem, 0.6vw + 0.95rem, 1.3rem); }
+
+  .stories__copy::before {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-bottom: 28px;
+    border-radius: 2px;
+    background: var(--teal);
+  }
 
   /* ---------- PROJECT IN FOCUS ---------- */
   .focus { grid-template-columns: minmax(0, 1fr); }

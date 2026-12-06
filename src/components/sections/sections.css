@@ -2,7 +2,7 @@
   /* ================= 01 EDITORIAL OPENING ================= */
   .hero {
     position: relative;
-    padding: calc(var(--header-h) + 64px) 0 0;
+    padding: calc(var(--header-h) + var(--news-h) + 64px) 0 0;
     overflow: hidden;
   }
 
@@ -40,10 +40,6 @@
   .hero__meter-bar, .schools__meter { display: block; height: 6px; border-radius: var(--r); background: rgb(37 99 255 / 0.1); overflow: hidden; }
   .hero__meter-bar i, .schools__meter i { display: block; height: 100%; border-radius: inherit; background: var(--yellow); }
 
-  /* the HISD seal in neon, large; it may spill a little past its column */
-  .hero__seal { position: relative; justify-self: center; width: min(132%, 700px); aspect-ratio: 1; margin: -40px -3% -40px 0; }
-  .hero__seal-still { width: 90%; margin: 5%; opacity: 0.6; }
-
   /* Houston at dusk: its own centered band below the headline, nothing on top of it */
   .hero__city { position: relative; margin-top: clamp(32px, 5vw, 72px); }
 
@@ -74,10 +70,34 @@
   @media (hover: none) { .hero__hint { display: none; } }
 
   /* ================= 02 STUDENT STORIES ================= */
+  .stories {
+    position: relative;
+    min-height: max(92svh, 680px);
+    display: flex;
+    align-items: center;
+    overflow: clip;
+    isolation: isolate;
+  }
 
   /* the photo wall runs edge to edge behind the copy */
+  .stories__wall { position: absolute; inset: 0; z-index: -2; }
 
   /* scrim: solid behind the words, clearing to the right; soft top/bottom edges into the page */
+  .stories__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgb(255 255 255 / 0.96) 0%, rgb(255 255 255 / 0.9) 30%, rgb(255 255 255 / 0.35) 58%, rgb(255 255 255 / 0.1) 100%),
+      linear-gradient(var(--ink), transparent 14%, transparent 86%, var(--ink));
+  }
+
+  .stories__copy { max-width: 520px; }
+  .stories__eyebrow { color: var(--white); font-size: 0.8125rem; margin-bottom: 18px; opacity: 0.85; }
+  .stories__title { display: grid; font-size: clamp(3rem, 5.6vw, 5.4rem); line-height: 0.88; }
+  .stories .lede { max-width: 34ch; color: var(--white); }
+  .stories__note { margin-top: 18px; font-family: var(--font-serif); font-style: italic; font-size: 1.35rem; color: var(--cream); }
 
   /* ================= 03 PROJECT IN FOCUS ================= */
   .focus {
@@ -376,6 +396,7 @@
 
   /* ================= 05 HOW IT WORKS ================= */
   .how { overflow: hidden; padding-bottom: calc(16.7vw + 48px); }
+
   .how__title { position: relative; display: inline-block; font-size: clamp(2.6rem, 5.6vw, 5rem); }
 
   /* three yellow "spark" dashes off the top-right corner */
@@ -455,6 +476,18 @@
   /* ================= 06 DETAILS AND PEOPLE ================= */
   .details { overflow: hidden; }
 
+  .details__skyline {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    opacity: 0.22;
+    mask-image: linear-gradient(90deg, transparent, #000 45%);
+  }
+
+  .details__title { position: relative; font-size: clamp(2.1rem, 4.2vw, 3.6rem); margin-bottom: 28px; }
+  .details__title--people { margin-top: clamp(64px, 8vw, 96px); }
+
   .cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -480,8 +513,50 @@
   .outline-card ul { margin: 0; padding: 0; list-style: none; color: var(--white); }
   .outline-card__tbd { color: var(--yellow) !important; font-family: var(--font-serif); font-style: italic; font-size: 1.3rem !important; }
 
+  .details__rules {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    color: var(--bp-ink);
+    font-size: 0.6875rem;
+  }
+
   /* prizes: particle trophy + medals on a podium */
   .prizes { margin-top: clamp(72px, 9vw, 110px); }
+  .prizes__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; }
+  .prizes__note { font-family: var(--font-serif); font-style: italic; font-size: 1.3rem; color: var(--cream); max-width: 34ch; }
+
+  .prizes__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: clamp(12px, 2vw, 28px);
+    margin-top: 12px;
+  }
+
+  .prizes__gl { position: absolute; inset: -40px -20px 0; pointer-events: none; }
+  .prizes__slot { position: relative; display: grid; }
+  .prizes__form { height: clamp(220px, 24vw, 320px); cursor: grab; }
+  .prizes__slot.is-top .prizes__form { height: clamp(260px, 30vw, 380px); }
+
+  .prizes__plinth {
+    display: grid;
+    gap: 4px;
+    padding: 18px 20px;
+    border-top: 1px solid var(--plinth, var(--gray));
+    border-radius: var(--r);
+    background: linear-gradient(rgb(37 99 255 / 0.06), rgb(37 99 255 / 0.01));
+  }
+
+  .prizes__slot:nth-child(2) { --plinth: var(--gray); }
+  .prizes__slot.is-top { --plinth: var(--yellow); }
+  .prizes__slot:nth-child(4) { --plinth: var(--coral); }
+  .prizes__plinth .display { font-size: clamp(1.1rem, 1.6vw, 1.5rem); color: var(--white); }
+  .prizes__plinth .label { color: var(--bp-ink); font-size: 0.625rem; }
+  .prizes__slot.is-top .prizes__plinth { padding-block: 26px; }
 
   /* sponsor stickers */
   .stickers {
@@ -550,7 +625,6 @@
   }
 
   .site-footer__brand { display: flex; gap: 18px; align-items: center; }
-  .site-footer__seal { width: 84px; height: 84px; }
   .site-footer__wordmark { height: 30px; width: auto; margin-bottom: 10px; }
   .site-footer__bc { height: 18px; width: auto; }
   .site-footer__h { color: var(--teal); margin-bottom: 12px; }
@@ -574,12 +648,12 @@
   /* ================= RESPONSIVE ================= */
   @media (max-width: 1099px) {
     .hero__inner { grid-template-columns: 1fr; }
-    .hero__seal { width: min(80vw, 460px); margin-right: 0; }
     .focus__card { grid-template-columns: 1fr; grid-template-areas: 'head' 'mock' 'code' 'body'; }
     .focus__mock { border-bottom: 1px solid var(--bp-line-strong); border-radius: var(--r); }
     .focus__code { border-right: 1px solid var(--bp-line-strong); border-radius: var(--r); min-height: 0; }
     .focus__body { border-left: 1px solid var(--bp-line-strong); border-top: 0; border-radius: var(--r); min-height: 0; }
     .focus__arrow { margin-bottom: 0; }
+    .stories__inner { grid-template-columns: 1fr; }
     .join__badge { margin-top: 0; min-height: 480px; }
     .schools__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .join { grid-template-columns: 1fr; }
@@ -590,9 +664,13 @@
   }
 
   @media (max-width: 767px) {
-    .hero { min-height: 0; padding-top: calc(var(--header-h) + 52px); }
+    .hero { min-height: 0; padding-top: calc(var(--header-h) + var(--news-h) + 52px); }
     .hero__title { font-size: clamp(2.7rem, 13vw, 4.2rem); }
-    .hero__seal { margin-top: 12px; width: min(88vw, 360px); }
+    .stories__scrim { background: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.82) 60%, rgb(255 255 255 / 0.5)), linear-gradient(var(--ink), transparent 10%, transparent 90%, var(--ink)); }
+    .prizes__stage { gap: 8px; }
+    .prizes__form, .prizes__slot.is-top .prizes__form { height: 150px; }
+    .prizes__slot.is-top .prizes__form { height: 180px; }
+    .prizes__plinth { padding: 12px 10px; }
     .join__ticket { justify-items: center; }
 
     .focus { grid-template-columns: 1fr 1fr; }

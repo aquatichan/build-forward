@@ -1,6 +1,6 @@
-// Sponsor perks and keynote speakers.
+// Student resources, keynote speakers, and programs.
 
-// Sponsor perks every participant can claim. (Winner prizes live in awards.js.)
+// Sponsor perks every participant can claim. (Winner prizes live in awards.js; public tools in library.js.)
 export const perks = [
   { sponsor: 'Momen', logo: '/sponsors/momen.png', color: '#1f8bff', what: '$100 in Momen credit', how: 'Issued to every participant during the hackathon.', url: 'https://momen.app/' },
   { sponsor: 'Graphify', logo: '/sponsors/graphify.png', color: '#2f9e5b', what: 'Graphify Free plan', how: 'Index up to 3 repos for your AI coding agent. Need more? Ask us.', url: 'https://app.graphify.com' },
@@ -17,5 +17,39 @@ export const speakers = [
     talk: 'Opening keynote + workshop: building AI-powered apps with AI + no-code',
     url: 'https://www.linkedin.com/in/yaokai-jiang-21894924',
     photo: '/people/yaokai-jiang.png',
+  },
+]
+
+// Programs & future events. `status`: 'now' | 'next' | 'later'. Each gets its own card (and #anchor).
+export const programs = [
+  {
+    id: 'challenge',
+    status: 'now',
+    name: 'Build Forward Challenge 2026–27',
+    when: 'Jan 24 – Apr 11, 2027',
+    text: 'Our first challenge: build a solution to a nonprofit partner’s challenge in about two months, then pitch the finalists live.',
+    href: '#how',
+    cta: 'How it works',
+  },
+  {
+    id: 'fellowship',
+    status: 'next',
+    name: 'Launch Fellowship',
+    when: 'Jun 12 – Aug 14, 2027',
+    text: 'Winning teams are invited to keep building over the summer with weekly mentor meetings, from prototype to something real.',
+  },
+  {
+    id: 'showcase',
+    status: 'next',
+    name: 'Impact Showcase',
+    when: 'Aug 14, 2027',
+    text: 'Fellowship teams present what they built and the impact it had. Open to everyone to watch.',
+  },
+  {
+    id: 'global',
+    status: 'later',
+    name: 'Build Forward Global',
+    when: 'Date TBA',
+    text: 'Our first worldwide event, with students building on every continent. Sign up for updates to hear first.',
   },
 ]

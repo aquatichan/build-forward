@@ -1,61 +1,66 @@
-import { special } from '../../content/awards.js'
-import { perks } from '../../content/resources.js'
+import { lazy, useRef } from 'react'
+import { grandNote, special } from '../../content/awards.js'
+import WhenNear from '../ui/WhenNear.jsx'
 import Icon from '../ui/Icon.jsx'
 
-// Prizes: Grand Awards, sponsor special awards, and the perks every participant gets.
+const PrizeParticles = lazy(() => import('../fx/PrizeParticles.jsx'))
+
+// Grand Awards podium, on screen: 2nd, 1st, 3rd. Prizes are TBD.
+const PODIUM = [
+  { form: 'silver', place: '2nd place' },
+  { form: 'trophy', place: '1st place', top: true },
+  { form: 'bronze', place: '3rd place' },
+]
+
+// Awards: Grand Awards (top three of the challenge winners) and sponsor special awards.
 export default function Awards() {
+  const stageRef = useRef(null)
   return (
     <section id="awards" className="section awards">
       <div className="section__inner">
-        <h2 className="section-title reveal">
-          The <em className="accent">prizes</em>
-        </h2>
-        <p className="awards__lede reveal">
-          Every participant gets a certificate. The top three projects from among the challenge winners receive Grand Awards, with prizes still to be announced.
-        </p>
-
-        <h3 className="subsection-title awards__sub reveal">
-          Special <em className="accent">awards</em>
-        </h3>
-        <p className="awards__lede reveal">{special.note}</p>
-        <ul className="specials">
-          {special.awards.map((a, i) => (
-            <li key={a.name} className="special is-open reveal" style={{ '--c': a.color, '--d': `${i * 80}ms` }}>
-              <div className="special__head">
-                <img className="special__logo" src={a.logo} alt="" width="56" height="56" loading="lazy" />
-                <div>
-                  <span className="special__n">Special award · {a.sponsor}</span>
-                  <h4 className="special__name">{a.name}</h4>
+          <h2 className="section-title reveal">
+            Grand <em className="accent">Awards</em>
+          </h2>
+          <p className="awards__lede reveal">{grandNote}</p>
+          <div ref={stageRef} className="prizes__stage">
+            <WhenNear className="prizes__gl" keep={false} margin="40% 0px">
+              <PrizeParticles stageRef={stageRef} />
+            </WhenNear>
+            {PODIUM.map((p) => (
+              <div key={p.place} className={`prizes__slot${p.top ? ' is-top' : ''}`}>
+                <div className="prizes__form" data-prize={p.form} />
+                <div className="prizes__plinth">
+                  <span className="display">{p.place}</span>
+                  <span className="label">Prize TBD</span>
                 </div>
               </div>
-              <p className="special__text">{a.text}</p>
-              <p className="special__prize">
-                <Icon name="gift" size={18} /> {a.prize}
-              </p>
-              <a className="special__link" href={a.link.url} target="_blank" rel="noopener noreferrer">
-                {a.link.label} <Icon name="arrowUpRight" size={13} />
-              </a>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
 
-        <h3 id="perks" className="subsection-title awards__sub reveal">
-          Perks for <em className="accent">every builder</em>
-        </h3>
-        <ul className="perks">
-          {perks.map((p) => (
-            <li key={p.sponsor} className="reveal">
-              <a className="perk" style={{ '--c': p.color }} href={p.url} target="_blank" rel="noopener noreferrer">
-                <img src={p.logo} alt="" width="44" height="44" loading="lazy" />
-                <div>
-                  <strong>{p.what}</strong>
-                  <span>{p.how}</span>
+          <h3 className="subsection-title awards__sub reveal">
+            Special <em className="accent">awards</em>
+          </h3>
+          <p className="awards__lede reveal">{special.note}</p>
+          <ul className="specials">
+            {special.awards.map((a, i) => (
+              <li key={i} className="special is-open reveal" style={{ '--c': a.color, '--d': `${i * 80}ms` }}>
+                <div className="special__head">
+                  <img className="special__logo" src={a.logo} alt="" width="56" height="56" loading="lazy" />
+                  <div>
+                    <span className="special__n">Special award · {a.sponsor}</span>
+                    <h4 className="special__name">{a.name}</h4>
+                  </div>
                 </div>
-                <Icon name="arrowUpRight" size={18} />
-              </a>
-            </li>
-          ))}
-        </ul>
+                <p className="special__text">{a.text}</p>
+                <p className="special__prize">
+                  <Icon name="gift" size={18} /> {a.prize}
+                </p>
+                <a className="special__link" href={a.link.url} target="_blank" rel="noopener noreferrer">
+                  {a.link.label} <Icon name="arrowUpRight" size={13} />
+                </a>
+              </li>
+            ))}
+          </ul>
       </div>
     </section>
   )

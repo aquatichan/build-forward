@@ -1,4 +1,19 @@
-// Sponsors & partners: shown in the ribbon under the hero (hover a logo for its card).
+// To swap in real photos: drop files into public/photos/ (only with signed photo releases) and change `src`.
+
+// PLACEHOLDER photos found online, until real Build Forward event photos (with releases) arrive.
+export const photos = [
+  { src: '/photos/hackathon-table.jpg', alt: '', title: 'Hackathon table' },
+  { src: '/photos/team-celebration.jpg', alt: '', title: 'Team celebration' },
+  { src: '/photos/hack-night.jpg', alt: '', title: 'Hack night' },
+  { src: '/photos/fireside-chat.jpg', alt: '', title: 'Fireside chat' },
+  { src: '/photos/first-startup.jpg', alt: '', title: 'First startup' },
+  { src: '/photos/keynote-stage.jpg', alt: '', title: 'Keynote' },
+  { src: '/photos/dorm-build.jpg', alt: '', title: 'Dorm-room build' },
+  { src: '/photos/internship.jpg', alt: '', title: 'Internship' },
+  { src: '/photos/first-computer.jpg', alt: '', title: 'First computer' },
+]
+
+// Sponsors & partners: shown in the ribbon under the Stories photos (hover a logo for its card).
 // name: company name · pitch: one sentence on what the company does · provides: what they give the challenge.
 // Leave pitch/provides empty ('') until the sponsor confirms the wording; the card shows "Details coming soon".
 export const sponsors = [
