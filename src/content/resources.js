@@ -6,7 +6,7 @@ export const perks = [
   { sponsor: 'Graphify', logo: '/sponsors/graphify.png', color: '#2f9e5b', what: 'Graphify Free plan', how: 'Index up to 3 repos for your AI coding agent. Need more? Ask us.', url: 'https://app.graphify.com' },
   { sponsor: 'Fulminare', logo: '/sponsors/fulminare.png', color: '#3a342e', what: 'Free Fulminare access', how: 'Free during the hackathon. Sign-up link and code are shared at the kickoff.', url: 'https://fulmina.re/' },
   { sponsor: 'Interview Cake', logo: '/sponsors/interviewcake.png', color: '#3fa9d4', what: '7 days of full course access', how: 'Coding interview prep, about $50 in value. Licenses for up to 50 participants.', url: 'https://www.interviewcake.com' },
-  { sponsor: 'Tin Computer', logo: '/sponsors/tin.png', color: '#8a7f6a', what: '$299 Tin Growth credit', how: 'One month of Tin Growth for each eligible team, up to 100 teams.', url: 'https://tin.computer' },
+  { sponsor: 'Tin Computer', logo: '/sponsors/tin.png', color: '#8a7f6a', what: '$299 Tin Growth credit', how: 'One month of Tin Growth for each eligible team, up to 100 teams. Claims open after the event, and eligible teams are emailed.', url: 'https://tin.computer' },
   { sponsor: 'Boot.dev', logo: '/sponsors/bootdev.png', color: '#1f5fae', what: 'Monthly Boot.dev codes', how: 'Codes for participants to learn backend development. Details are shared at the kickoff.', url: 'https://www.boot.dev' },
 ]
 
