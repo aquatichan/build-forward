@@ -191,3 +191,10 @@ html { scroll-padding-top: calc(var(--header-h) + var(--news-h) + 24px); }
 .hero__intro { grid-column: 1; max-width: 520px; margin-top: 18px; padding: 16px 20px; border-radius: 18px; background: rgb(255 255 255 / 0.74); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgb(91 43 255 / 0.14); box-shadow: 0 20px 44px -30px #5b2bff; }
 .hero__sub { margin: 0; font-size: clamp(0.98rem, 1.2vw, 1.1rem); line-height: 1.5; font-weight: 600; color: #0a1330; }
 .hero__where { margin: 8px 0 0; font-size: 0.88rem; line-height: 1.5; color: #3b4a75; }
+
+/* five challenge cards: three on the first row, two centred below (wide screens only; smaller screens keep their own grid) */
+@media (min-width: 1100px) {
+  .tracks:has(> .track:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tracks:has(> .track:nth-child(5):last-child) > .track { grid-column: span 2; }
+  .tracks:has(> .track:nth-child(5):last-child) > .track:nth-child(4) { grid-column: 2 / span 2; }
+}

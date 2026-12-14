@@ -26,7 +26,7 @@ export const people = [
     
     { name: 'Aaron Qin', role: 'Co-founder & Technical Operations Lead', photo: '', placeholder: '/placeholders/team-aaron-qin.png' },
     { name: 'Miheer Parasnis', role: 'Co-founder & Executive Lead', photo: '', placeholder: '/placeholders/team-miheer-parasnis.png' },
-    { name: 'Jaxson Sprinkles', role: 'Chief of Growth', photo: '', placeholder: '/placeholders/team-jaxson-sprinkles.png' },
+    { name: 'Jaxson Sprinkles', role: 'Chief of Growth', photo: '/people/jaxson-sprinkles.jpg', placeholder: '/placeholders/team-jaxson-sprinkles.png' },
   ] },
   { group: 'Judges', slug: 'judges', members: [] },
 ]

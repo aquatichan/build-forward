@@ -83,6 +83,29 @@ export const tracks = [
     },
     icon: 'partners', color: '#3d5bd9', sponsor: '',
   },
+  {
+    partner: 'Bayou City Waterkeeper',
+    logo: '/sponsors/bayoucitywaterkeeper.png',
+    url: 'https://bayoucitywaterkeeper.org',
+    name: 'Water justice for Houston neighbors',
+    text: 'Help neighbors see what is happening to the water around them, from sewage overflows to the land and drainage projects in their community.',
+    prompt: {
+      problem: 'Bayou City Waterkeeper works to protect and restore the waterways of the Lower Galveston Bay watershed through advocacy, education and community action. Two problems keep coming up. The City of Houston reports sewage overflow data, but it is hard for neighbors to read and see what happened near them. And when neighbors want to turn an idea, such as green space or a drainage project, into something real, it is hard to know where to start.',
+      ask: 'Choose one of these two directions and build a working prototype for it.',
+      needs: [
+        'Option A, a quarterly “Poo Report”: a short, shareable report built from City of Houston sewage overflow data. It shows how much sewage the city reported spilling each quarter, where overflows occurred, and which locations had repeat spills. Use maps and simple visuals so neighbors can see what happened in their area and how patterns change from quarter to quarter.',
+        'Option B, a neighbor’s guide to green space and drainage: pick a possible green space site or a proposed drainage project in Northeast or East Houston, and prototype a practical guide for neighbors. It could explain the roles of the City of Houston, Harris County and the Harris County Flood Control District, who makes which decisions and when, and when neighbors can weigh in early enough to shape a project.',
+      ],
+      think: [
+        'Who will use it: neighbors with no technical background who want a clear answer quickly.',
+        'For Option A: how the report can be refreshed each quarter from new data without starting over.',
+        'For Option B: how neighbors can find who owns a property, what it takes to buy it or secure long-term access, and which local resources can help.',
+        'For Option B: how neighbors can learn a site’s past uses, find out whether soil or water testing is needed, and understand what the results mean for how the land can be used.',
+        'How neighbors can keep influence over how a space is used and cared for once a project is built.',
+      ],
+    },
+    icon: 'partners', color: '#1d4fa8', sponsor: '',
+  },
 ]
 
 // Grand Awards: the top three projects from among the challenge winners.
