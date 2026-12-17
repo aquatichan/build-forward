@@ -23,7 +23,7 @@ export default function People() {
             return (
               <li key={m.name} className="person reveal" style={{ '--d': `${i * 90}ms` }}>
                 <WhenNear className="person__card" margin="40% 0px" fallback={<img className="person__still" src={src} alt="" width="640" height="800" />}>
-                  <HoloCard image={src} alt={`${m.name}${m.photo ? '' : ' (photo coming soon)'}`} preset="cosmos" width={300} radius={18} intensity={m.photo ? 0.25 : 0.8} frame={3} shadow />
+                  <HoloCard image={src} alt={`${m.name}${m.photo ? '' : ' (photo coming soon)'}`} preset="cosmos" glare={0} width={300} radius={18} intensity={m.photo ? 0.1 : 0.6} frame={3} shadow />
                 </WhenNear>
                 <div className="person__meta">
                   <strong>{m.name}</strong>
@@ -40,7 +40,7 @@ export default function People() {
             {judges.members.map((m) => (
               <li key={m.name} className="person reveal">
                 <WhenNear className="person__card" margin="40% 0px" fallback={<img className="person__still" src={m.photo} alt="" />}>
-                  <HoloCard image={m.photo} alt={m.name} preset="cosmos" width={220} radius={16} intensity={0.25} />
+                  <HoloCard image={m.photo} alt={m.name} preset="cosmos" glare={0} width={220} radius={16} intensity={0.25} />
                 </WhenNear>
                 <div className="person__meta"><strong>{m.name}</strong><span>{m.role}</span></div>
               </li>
