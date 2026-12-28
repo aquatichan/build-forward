@@ -1,5 +1,6 @@
 // Runs after `vite build` and `vite build --ssr`. Turns the React page into static HTML (so search engines and
 // AI crawlers that don't run JavaScript can read it) and writes robots.txt, sitemap.xml and llms.txt into dist/.
+import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -20,11 +21,22 @@ html = html.replace(mount, () => `<div id="root">${render()}</div>`).replace('<!
 writeFileSync(dist('index.html'), html)
 
 // 2. crawler files
-const today = new Date().toISOString().slice(0, 10)
+// lastmod = the day the site's source last changed: the last commit that touched it, or today (Houston time) if there
+// are uncommitted changes or no git history. Rebuilding or redeploying the same source does not change it.
+function lastModified() {
+  const sources = ['index.html', 'site.config.js', 'src', 'public']
+  const git = (...args) => execFileSync('git', [...args, '--', ...sources], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+  try {
+    return git('status', '--porcelain') ? today : git('log', '-1', '--format=%cs') || today
+  } catch {
+    return today
+  }
+}
 writeFileSync(dist('robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 writeFileSync(
   dist('sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${lastModified()}</lastmod>\n  </url>\n</urlset>\n`,
 )
 const join = event.links.register || event.links.updates
 writeFileSync(

@@ -1,16 +1,21 @@
-# React + Vite
+# Build Forward
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The site at https://buildforwardhacks.xyz/. React and Vite, prerendered to static HTML, on Firebase Hosting.
 
-Currently, two official plugins are available:
+## Deploy
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The Firebase project `build-forward-nonprofit` has two Hosting sites:
 
-## React Compiler
+| Target | Site | Serves |
+| --- | --- | --- |
+| `content` | `buildforwardhacks-xyz` | The website (`dist/`) |
+| `redirect` | `build-forward-nonprofit` (the default site) | Only a 301 to https://buildforwardhacks.xyz/ |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Never deploy `dist/` to the default site. That replaces the 301 and puts a duplicate of the site back on web.app.
 
-## Expanding the Oxlint configuration
+1. Put `VITE_FIREBASE_API_KEY` in `.env.local` (see `.env.example`). Without it the build still succeeds, but the live page gets no Firebase key.
+2. Commit first. The sitemap's `lastmod` is the date of the last commit that touched the site's source.
+3. Run `npm run deploy`. It builds, then deploys the `content` target only.
+4. Run `npm run indexnow` to tell Bing and other IndexNow search engines that the homepage changed. For other pages, pass their paths: `npm run indexnow -- /some-page`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The IndexNow key is `7f538c80d089680560d51dd05a3acb82`, served from `public/7f538c80d089680560d51dd05a3acb82.txt`. It is public by design. If you replace it, change the file and `scripts/indexnow.mjs` together.

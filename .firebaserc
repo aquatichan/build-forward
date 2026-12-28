@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "build-forward-nonprofit"
+  },
+  "targets": {
+    "build-forward-nonprofit": {
+      "hosting": {
+        "content": [
+          "buildforwardhacks-xyz"
+        ],
+        "redirect": [
+          "build-forward-nonprofit"
+        ]
+      }
+    }
   }
 }
