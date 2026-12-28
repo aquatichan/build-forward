@@ -9,7 +9,7 @@ import Schedule from './components/sections/Schedule.jsx'
 import Resources from './components/sections/Resources.jsx'
 import Programs from './components/sections/Programs.jsx'
 import Judging from './components/sections/Judging.jsx'
-import Details from './components/sections/Details.jsx'
+import Rulebook from './components/sections/Rulebook.jsx'
 import People from './components/sections/People.jsx'
 import FAQ from './components/sections/FAQ.jsx'
 import Footer from './components/sections/Footer.jsx'
@@ -66,7 +66,7 @@ export default function App() {
         <Hero />
         <Stories />
         <HowItWorks />
-        <Details />
+        <Rulebook />
         <Challenges />
         <Schedule />
         <Judging />

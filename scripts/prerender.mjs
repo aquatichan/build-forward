@@ -43,13 +43,15 @@ writeFileSync(
   dist('llms.txt'),
   `# Build Forward
 
-> Build Forward is a free, online social impact hackathon where high school teams build tech for real nonprofits.
+> Build Forward is a free, online social impact hackathon where student teams build tech for real nonprofits.
 
-- Who can join: any high school student, anywhere in the world, including Houston and across Texas. No coding experience needed.
+- Who can join: any currently enrolled middle school, high school or college student, anywhere in the world, including Houston and across Texas. No coding experience needed.
 - Dates: registration opens Jan 4, 2027; opening ceremony Jan 24; build period Jan 25 to Mar 27, 2027.
 - Cost: free.
+- Team size: 1 to 6 students.
+- [Official rulebook (PDF)](${SITE_URL}/rulebook/Build-Forward-Rulebook.pdf)
 - Challenge partners: Houston nonprofits [Compudopt](https://www.compudopt.org/) and [Second Servings of Houston](https://www.secondservingshouston.org), with [Houston Food Bank](https://www.houstonfoodbank.org) and [6AI](https://6aiatx.com/) also joining.
-- Fellowship: the Build Forward Launch Fellowship is a free, online summer tech fellowship (June 12 to August 14, 2027) where winning high school teams meet weekly with a mentor to turn their project into a real product for a nonprofit.
+- Fellowship: the Build Forward Launch Fellowship is a free, online summer tech fellowship (June 12 to August 14, 2027) where winning teams meet weekly with a mentor to turn their project into a real product for a nonprofit.
 - [Join the interest list or register](${join})
 
 ## Links

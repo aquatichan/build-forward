@@ -79,7 +79,7 @@ export default function Challenges() {
                 {open.prompt.needs && (<><h4>What it needs to do</h4><ul>{open.prompt.needs.map((n) => <li key={n}>{n}</li>)}</ul></>)}
                 <h4>Things to think about</h4>
                 <ul>{open.prompt.think.map((n) => <li key={n}>{n}</li>)}</ul>
-                <p className="prompt__foot">Submission rules, judging and the full brief are posted when the build period opens on Jan 25, 2027.</p>
+                <p className="prompt__foot">The full brief is posted when the build period opens on Jan 25, 2027. Submission and judging rules are in the <a href="#rulebook">rulebook</a>.</p>
               </div>
             </div>
           </div>,

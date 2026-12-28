@@ -1,59 +1,45 @@
-// Judging: deliverables + criteria. Set `status` to 'final' once the wording is confirmed.
+// Judging: deliverables + criteria, as written in the official rulebook (§5 and §6).
 export const judging = {
-  status: 'draft', // 'draft' | 'final'
+  status: 'final', // 'draft' | 'final'
   deadlineId: 'submit', // timeline id of the submission deadline
 
   // The example pitch video shown in the deliverables. Paste a YouTube link.
   pitchVideo: { title: 'DoorDash’s application video for YC S13', url: 'https://www.youtube.com/watch?v=Rzlr2tNSl0U' },
 
-  // Path to launch: what a team checks off when it plans how its project would really be used.
-  launchNeeds: [
-    { id: 'money', label: 'Money', hint: 'Hosting, hardware, licenses: what it costs to run for a year' },
-    { id: 'devices', label: 'Devices & hardware', hint: 'Phones, laptops, sensors, kiosks' },
-    { id: 'people', label: 'People & training', hint: 'Who runs it day to day, and how they learn it' },
-    { id: 'data', label: 'Data & privacy', hint: 'What you collect, where it lives, who can see it' },
-    { id: 'permission', label: 'Permissions', hint: 'Approvals from the nonprofit, school or city' },
-    { id: 'upkeep', label: 'Maintenance', hint: 'Who fixes it when it breaks next year' },
-    { id: 'partners', label: 'Partners', hint: 'Organizations that would help it spread' },
+  // The rulebook's pre-submit checklist.
+  checklist: [
+    { id: 'demo', label: 'Demo link opens in a private browser window' },
+    { id: 'repo', label: 'Repo link works for people outside your team' },
+    { id: 'video', label: 'Video is 2 to 3 minutes and plays without a download' },
+    { id: 'summary', label: 'Summary names the nonprofit and the impact' },
+    { id: 'credits', label: 'AI tools and outside assets are listed' },
   ],
 
-  // What judges look for. No points: each project is judged on how well it does all of these together.
+  // What judges score: four equally weighted criteria.
   criteria: [
     {
-      icon: 'ideate', name: 'Solves the problem',
-      q: 'Does it actually fix the problem the nonprofit has?',
+      icon: 'heart', name: 'Impact for the nonprofit',
+      q: 'Does it solve the partner’s real problem, and could they use it?',
       strong: 'The team can point to the person with the problem and show how their day gets better.',
-      asks: ['Who did you talk to?', 'What changes for them on day one?', 'What did you leave out, and why?'],
+      asks: ['Who did you talk to?', 'What changes for them on day one?', 'What would the first pilot look like?'],
     },
     {
-      icon: 'code', name: 'Technical depth',
-      q: 'Is it really built, and does the team understand it?',
+      icon: 'code', name: 'Technical execution',
+      q: 'Does it work, and is it well built?',
       strong: 'The core flow works live, and anyone on the team can explain how the parts fit together.',
-      asks: ['What was the hardest part to build?', 'What happens if this input is wrong?', 'Where would it break at scale?'],
+      asks: ['What was the hardest part to build?', 'What happens if this input is wrong?', 'Which parts did AI tools help with?'],
     },
     {
-      icon: 'build', name: 'Practicality',
-      q: 'Would people use this in real life?',
-      strong: 'It fits how people already work, on devices they already have, without a manual.',
-      asks: ['Why would someone pick this over what they do now?', 'What does it need from users?'],
+      icon: 'ideate', name: 'Creativity and originality',
+      q: 'Is the approach fresh?',
+      strong: 'The team has its own take on the problem and can say why it chose it.',
+      asks: ['What did you try first?', 'What makes this different from what exists?'],
     },
     {
-      icon: 'flag', name: 'Implementability',
-      q: 'Is there a believable path from demo to launch?',
-      strong: 'A short, honest plan: cost, people, data and permissions, and who owns it next year.',
-      asks: ['What would it cost to run?', 'Who keeps it going after you?', 'What is the first real pilot?'],
-    },
-    {
-      icon: 'heart', name: 'Design & usability',
-      q: 'Can someone new use it without help?',
-      strong: 'Clear, readable and accessible: big targets, good contrast, plain words.',
+      icon: 'build', name: 'Usability and clarity',
+      q: 'Is it easy to use, and is the demo clearly explained?',
+      strong: 'Someone new can use it without help, and the demo makes the problem and solution obvious.',
       asks: ['Did you watch someone use it?', 'What did they get stuck on?'],
-    },
-    {
-      icon: 'share', name: 'Pitch',
-      q: 'Can you tell the story in two minutes?',
-      strong: 'Problem, solution, proof and impact, in that order, on time.',
-      asks: ['What is the one thing we should remember?', 'What would you build next?'],
     },
   ],
 }

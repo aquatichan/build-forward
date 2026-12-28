@@ -24,12 +24,12 @@ const PHASES = [
   },
   {
     icon: 'share', title: 'Share', when: 'Due Mar 27', color: '#7a1cff',
-    lead: 'Show judges what you built, why it matters, and how it would launch.',
+    lead: 'Show judges what you built, who it helps, and why it matters.',
     steps: [
-      { t: 'Public code repo', d: 'So judges can read how it works.', href: '#judging' },
+      { t: 'Code repository', d: 'Public, or shared with the judges.', href: '#judging' },
       { t: 'Working demo link', d: 'A live link, or a video of it in use.' },
-      { t: '2-minute pitch video', d: 'The problem, who it helps and how it works.' },
-      { t: 'Path to launch', d: 'What it would take to put it into real use.' },
+      { t: '2–3 minute demo video', d: 'The problem, your solution and who it helps.' },
+      { t: 'Written summary', d: 'One page on the problem and the impact you expect.' },
     ],
   },
   {

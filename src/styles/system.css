@@ -954,32 +954,6 @@ a.lib-card:hover .lib-card__name { color: #5b2bff; }
 .dial__steps button.is-on { background: #0a1330; border-color: #0a1330; color: #fff; }
 @media (max-width: 860px) { .dial { grid-template-columns: 1fr; } .dial__wheel { max-width: 340px; margin: 0 auto; width: 100%; } }
 
-/* ================= DETAILS: facts + rulebook ================= */
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.fact { position: relative; display: grid; align-content: start; gap: 10px; padding: 26px 24px; border-radius: 22px; background: linear-gradient(160deg, #fff, #f4f6ff); border: 1px solid var(--line); overflow: hidden; }
-.fact::after { content: ''; position: absolute; right: -40px; bottom: -40px; width: 140px; height: 140px; border-radius: 50%; border: 22px solid rgb(91 43 255 / 0.05); }
-.fact__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #2563ff, #7a1cff); }
-.fact__n { position: absolute; top: 20px; right: 22px; font-family: var(--font-serif); font-style: italic; font-size: 2.2rem; color: rgb(91 43 255 / 0.25); }
-.fact__title { margin: 6px 0 0; font-size: 1.3rem; font-weight: 800; color: var(--white); }
-.fact__text { margin: 0; color: var(--muted); line-height: 1.5; }
-.rulebook { display: grid; grid-template-columns: minmax(260px, 0.8fr) 1.2fr; margin-top: var(--s-5); border-radius: 26px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 40px 70px -50px rgb(10 19 48 / 0.6); }
-.rulebook__cover { position: relative; display: grid; align-content: end; gap: 12px; min-height: 340px; padding: 30px; color: #fff; overflow: hidden;
-  background: radial-gradient(circle at 80% 10%, rgb(56 225 255 / 0.35), transparent 40%), linear-gradient(160deg, #1b2a7a, #0a1330 60%, #3a1a8f); }
-.rulebook__cover::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px); background-size: 28px 28px; }
-.rulebook__cover > * { position: relative; }
-.rulebook__tag { justify-self: start; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; color: #0a1330; background: #38e1ff; }
-.rulebook__title { margin: 0; font-size: clamp(2.6rem, 4.6vw, 3.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; color: #fff; }
-.rulebook__title em { font-family: var(--font-serif); font-weight: 400; color: #38e1ff; }
-.rulebook__note { margin: 0; max-width: 32ch; color: rgb(255 255 255 / 0.75); line-height: 1.5; }
-.rulebook__toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; background: #fff; }
-.rulebook__toc li { position: relative; display: grid; grid-template-columns: auto auto 1fr; gap: 12px; align-items: start; padding: 22px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); color: #5b2bff; transition: background 250ms; }
-.rulebook__toc li:nth-child(2n) { border-right: 0; }
-.rulebook__toc li:hover { background: #fafbff; }
-.rulebook__n { font-family: var(--font-serif); font-style: italic; font-size: 1.2rem; color: var(--muted); }
-.rulebook__toc strong { display: block; color: var(--white); }
-.rulebook__toc p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
-.rulebook__toc li:not(.is-set) p { font-style: italic; }
-@media (max-width: 860px) { .facts, .rulebook, .rulebook__toc { grid-template-columns: 1fr; } .rulebook__toc li { border-right: 0; } }
 
 
 /* ================= FOOTER: follow, interest, contact ================= */

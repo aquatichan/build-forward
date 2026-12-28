@@ -40,25 +40,25 @@ function PitchPlayer() {
   )
 }
 
-function LaunchChecklist() {
+function SubmitChecklist() {
   const [done, setDone] = useState(() => new Set())
   const toggle = (id) => setDone((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
-  const pct = Math.round((done.size / judging.launchNeeds.length) * 100)
+  const pct = Math.round((done.size / judging.checklist.length) * 100)
   return (
     <div className="launch">
       <div className="launch__meter" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
       <ul className="launch__list">
-        {judging.launchNeeds.map((n) => (
+        {judging.checklist.map((n) => (
           <li key={n.id}>
             <label className={done.has(n.id) ? 'is-done' : ''}>
               <input type="checkbox" checked={done.has(n.id)} onChange={() => toggle(n.id)} />
               <span className="launch__box" aria-hidden="true"><Icon name="check" size={14} strokeWidth={3} /></span>
-              <span><strong>{n.label}</strong><small>{n.hint}</small></span>
+              <span><strong>{n.label}</strong></span>
             </label>
           </li>
         ))}
       </ul>
-      <p className="launch__note">{done.size ? `${done.size} of ${judging.launchNeeds.length} thought through` : 'Tick what your project would need. Judges want to see you have thought about each.'}</p>
+      <p className="launch__note">{done.size ? `${done.size} of ${judging.checklist.length} checked` : 'Run through this before you hit submit.'}</p>
     </div>
   )
 }
@@ -121,15 +121,15 @@ export default function Judging() {
           <article className="dlv__card dlv--repo reveal">
             <span className="dlv__n">01</span>
             <BrandIcon name="github" size={40} color="currentColor" className="dlv__logo" />
-            <h3>Public code repo</h3>
-            <p>Judges read the source, so the repository must be public.</p>
-            <div className="dlv__url"><span className="dlv__lock"><Icon name="code" size={14} /></span>github.com/<b>your-team</b>/<b>your-project</b><em>Public</em></div>
+            <h3>Code repository</h3>
+            <p>A link to your code. Public, or shared with the judges.</p>
+            <div className="dlv__url"><span className="dlv__lock"><Icon name="code" size={14} /></span>github.com/<b>your-team</b>/<b>your-project</b><em>Judges can open</em></div>
           </article>
 
           <article className="dlv__card dlv--demo reveal">
             <span className="dlv__n">02</span>
-            <h3>Working demo link</h3>
-            <p>Host it anywhere. For phone apps, link a video of someone using it.</p>
+            <h3>Working demo</h3>
+            <p>A live site, app, notebook or other prototype link the judges can open.</p>
             <ul className="dlv__hosts">
               {HOSTS.map((h) => (
                 <li key={h.id}><a href={h.url} target="_blank" rel="noopener noreferrer"><BrandIcon name={h.id} size={22} />{h.name}</a></li>
@@ -142,8 +142,8 @@ export default function Judging() {
             <div className="dlv__video-head">
               <BrandIcon name="youtube" size={34} />
               <div>
-                <h3>2-minute pitch video</h3>
-                <p>The problem, who it helps and how it works. Upload to YouTube and set it to public or unlisted.</p>
+                <h3>2–3 minute demo video</h3>
+                <p>Show the problem, your solution and who it helps. It should play without a download.</p>
               </div>
             </div>
             <PitchPlayer />
@@ -151,14 +151,15 @@ export default function Judging() {
 
           <article className="dlv__card dlv--launch reveal">
             <span className="dlv__n">04</span>
-            <h3>Path to launch</h3>
-            <p>What would it take to put this into real use?</p>
-            <LaunchChecklist />
+            <h3>Written summary</h3>
+            <p>One page on the nonprofit’s problem and the impact you expect. Also include your roster, chosen challenge, AI tool disclosure and credits for outside assets (<a href="#rulebook">rulebook §5</a>).</p>
+            <SubmitChecklist />
           </article>
         </div>
         <h3 className="subsection-title judging__rubric-title reveal">
           What judges <em className="accent">look for</em>
         </h3>
+        <p className="lede">Four criteria, weighted equally at 25% each.</p>
         <CriteriaDial />
       </div>
     </section>

@@ -12,7 +12,6 @@ export const event = {
     updates: 'https://forms.gle/Nx5rsk1n7c7dXwFP7',
     updatesEmbed: 'https://docs.google.com/forms/d/e/1FAIpQLSdLrt5_BAXIef4IEUM8WRrnkK8PxMyBxQ-gn8gVWSlKAJu9cw/viewform?embedded=true',
     register: '', // Registration URL (not yet available)
-    rulebook: '', // Rulebook link (PDF or page). Paste the URL once it is published; until then the button says "Link coming soon".
     devpost: '', // Devpost hackathon page (paste the URL once it is created)
     bringSchool: '', // "Bring your school" form (user to provide)
     contactEmails: ['aaronhanqin@gmail.com', 'miheerparasnis@gmail.com', 'sprinklesjaxson@gmail.com'],
@@ -38,7 +37,7 @@ export const event = {
     { id: 'teams', label: 'Team-building & Q&A', type: 'optional', at: '2027-02-20T11:00:00-06:00', until: '2027-02-20T12:00:00-06:00' },
     { id: 'checkin', label: 'Progress check-in', type: 'optional', at: '2027-03-06T11:00:00-06:00', until: '2027-03-06T12:00:00-06:00' },
     { id: 'subqa', label: 'Submission & project-feedback session', type: 'optional', at: '2027-03-20T11:00:00-05:00', until: '2027-03-20T12:00:00-05:00' },
-    { id: 'submit', label: 'Registration & submissions close', type: 'deadline', at: '2027-03-27T23:59:00-05:00', key: true, note: 'Submit your public code repo, working demo link, pitch video and path to launch.' },
+    { id: 'submit', label: 'Registration & submissions close', type: 'deadline', at: '2027-03-27T23:59:00-05:00', key: true, note: 'Submit your working demo, code repo, demo video and written summary.' },
     { id: 'judging', label: 'Judges review submissions', type: 'phase', at: '2027-03-28T00:00:00-05:00', until: '2027-04-07T23:59:00-05:00' },
     { id: 'finalists', label: 'Finalists notified', type: 'result', at: '2027-04-08T18:00:00-05:00' },
     { id: 'pitches', label: 'Virtual finalist pitches & judging', type: 'live', at: '2027-04-10T10:00:00-05:00', until: '2027-04-10T12:30:00-05:00', key: true },

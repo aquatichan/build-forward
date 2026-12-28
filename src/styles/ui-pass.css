@@ -109,37 +109,6 @@ html { scroll-padding-top: calc(var(--header-h) + var(--news-h) + 24px); }
 
 .pitch__label { margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
 
-/* ---------- details: facts + rulebook, aligned ---------- */
-.details .facts { align-items: stretch; }
-.fact { grid-template-rows: auto auto 1fr; align-content: start; }
-.rulebook { align-items: stretch; margin-top: 20px; }
-.rulebook__cover { align-content: end; gap: 14px; min-height: 0; padding: 32px; }
-.rulebook__link {
-  justify-self: start; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; padding: 11px 18px;
-  border-radius: 12px; font-weight: 700; font-size: 0.9rem; color: #0a1330; background: #fff; text-decoration: none;
-  transition: translate 160ms ease, box-shadow 160ms ease;
-}
-.rulebook__link:hover { translate: 0 -2px; box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.5); }
-.rulebook__link:focus-visible { outline: 2px solid #38e1ff; outline-offset: 3px; }
-.rulebook__link small { padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; background: #ffd75e; color: #3b2d00; }
-.rulebook__link.is-soon { cursor: default; }
-.rulebook__link.is-soon:hover { translate: none; box-shadow: none; }
-/* six parts: a 2 x 3 grid, each cell an icon tile beside a stacked label / title / text */
-.rulebook__toc { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
-.rulebook__toc li { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; padding: 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.rulebook__toc li:nth-child(2n) { border-right: 0; }
-.rulebook__toc li:nth-last-child(-n + 2) { border-bottom: 0; }
-.rulebook__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #5b2bff; background: rgb(91 43 255 / 0.08); }
-.rulebook__toc li > div { display: grid; gap: 2px; min-width: 0; }
-.rulebook__n { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: #8a94b0; }
-.rulebook__toc strong { font-size: 1rem; line-height: 1.25; }
-.rulebook__toc p { margin: 0; font-size: 0.84rem; line-height: 1.45; }
-@media (max-width: 860px) {
-  .rulebook__toc { grid-template-columns: 1fr; grid-auto-rows: auto; }
-  .rulebook__toc li { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
-  .rulebook__toc li:last-child { border-bottom: 0 !important; }
-}
-
 /* ---------- people: holo cards + judges ---------- */
 .people .section-title { margin-bottom: 8px; }
 .people__group { display: flex; align-items: center; gap: 14px; margin: clamp(28px, 4vw, 44px) 0 clamp(18px, 2.4vw, 28px); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em; color: #55627f; }
@@ -168,7 +137,6 @@ html { scroll-padding-top: calc(var(--header-h) + var(--news-h) + 24px); }
 .how__sub { max-width: 52ch; }
 .phases { margin-top: clamp(28px, 4vw, 48px); }
 .schedule__lede + .bcal { margin-top: 28px; }
-.rulebook__n { font-family: inherit; font-style: normal; }
 
 /* ---------- programs: fixed number column so every card lines up ---------- */
 .prog { grid-template-columns: 56px minmax(0, 1fr); align-items: start; }
@@ -183,10 +151,6 @@ html { scroll-padding-top: calc(var(--header-h) + var(--news-h) + 24px); }
 @media (max-width: 800px) { .perks > li { flex-basis: calc((100% - 14px) / 2); } }
 @media (max-width: 540px) { .perks > li { flex-basis: 100%; } }
 
-/* rulebook cover: Build Forward mark sitting in the cyan glow */
-.rulebook__cover > .rulebook__mark { position: absolute; top: 22px; right: 28px; width: 125px; height: auto; pointer-events: none; filter: brightness(1.3) saturate(1.15) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px rgb(255 255 255 / 0.7)) drop-shadow(0 0 26px rgb(120 220 255 / 0.6)); }
-@media (max-width: 860px) { .rulebook__cover > .rulebook__mark { width: 110px; } }
-
 /* hero: plain-language subline + where-it-is line (for readers and search/AI crawlers), on a frosted card so it reads over the city */
 .hero__intro { grid-column: 1; max-width: 520px; margin-top: 18px; padding: 16px 20px; border-radius: 18px; background: rgb(255 255 255 / 0.74); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgb(91 43 255 / 0.14); box-shadow: 0 20px 44px -30px #5b2bff; }
 .hero__sub { margin: 0; font-size: clamp(0.98rem, 1.2vw, 1.1rem); line-height: 1.5; font-weight: 600; color: #0a1330; }
@@ -198,3 +162,5 @@ html { scroll-padding-top: calc(var(--header-h) + var(--news-h) + 24px); }
   .tracks:has(> .track:nth-child(5):last-child) > .track { grid-column: span 2; }
   .tracks:has(> .track:nth-child(5):last-child) > .track:nth-child(4) { grid-column: 2 / span 2; }
 }
+
+.judging__rubric-title + .lede { margin: 8px 0 22px; }

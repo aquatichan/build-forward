@@ -37,7 +37,7 @@ export const programs = [
     status: 'next',
     name: 'Launch Fellowship',
     when: 'Jun 12 – Aug 14, 2027',
-    text: 'The Build Forward Launch Fellowship is a free, online summer tech fellowship (June 12 to August 14, 2027) where winning high school teams meet weekly with a mentor to turn their project into a real product for a nonprofit.',
+    text: 'The Build Forward Launch Fellowship is a free, online summer tech fellowship (June 12 to August 14, 2027) where winning teams meet weekly with a mentor to turn their project into a real product for a nonprofit.',
   },
   {
     id: 'showcase',
