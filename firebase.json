@@ -19,6 +19,11 @@
       ],
       "redirects": [
         {
+          "source": "/",
+          "destination": "https://buildforwardhacks.xyz/",
+          "type": 301
+        },
+        {
           "regex": "/(.*)",
           "destination": "https://buildforwardhacks.xyz/:1",
           "type": 301
