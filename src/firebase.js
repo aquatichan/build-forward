@@ -5,12 +5,12 @@ import { getAnalytics } from "firebase/analytics";
 // public identifiers; access is controlled by Firebase Security Rules.
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: "hisd-build-challenge.firebaseapp.com",
-  projectId: "hisd-build-challenge",
-  storageBucket: "hisd-build-challenge.firebasestorage.app",
-  messagingSenderId: "541711516022",
-  appId: "1:541711516022:web:f029563b882e94bedaba57",
-  measurementId: "G-3D6WLX9BHX",
+  authDomain: "build-forward-nonprofit.firebaseapp.com",
+  projectId: "build-forward-nonprofit",
+  storageBucket: "build-forward-nonprofit.firebasestorage.app",
+  messagingSenderId: "1083180185944",
+  appId: "1:1083180185944:web:970927833f12f151d10d2d",
+  measurementId: "G-3ZK8HBWF7F",
 };
 
 export const app = initializeApp(firebaseConfig);

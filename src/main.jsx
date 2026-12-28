@@ -7,7 +7,7 @@ import './styles/base.css'
 import './styles/typography.css'
 import './styles/ui.css'
 import './styles/blueprint.css'
-import './firebase.js'
+import { initAnalytics } from './analytics.js'
 import App from './App.jsx'
 
 // The built page is prerendered to static HTML, so the browser hydrates it; in `vite dev` the root is empty and it renders fresh.
@@ -19,3 +19,5 @@ const app = (
 )
 if (root.hasChildNodes()) hydrateRoot(root, app)
 else createRoot(root).render(app)
+
+initAnalytics()
