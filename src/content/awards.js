@@ -122,7 +122,8 @@ export const tracks = [
     icon: 'partners', color: '#1b4f9c', sponsor: '',
   },
   {
-    // Teaser only. The full prompt is held back until Winter approves it.
+    // Approved by Winter with edits. The hook CAD and fit-check files go to registered teams only:
+    // never put them, or a 3D view built from them, in public/ or in this repo.
     partner: 'Winter',
     yc: true,
     feature: true, // full-width card
@@ -131,7 +132,26 @@ export const tracks = [
     url: 'https://winterflightrescue.com/',
     name: 'A rescue package that hangs from a winch',
     text: 'Winter’s aircraft finds a missing person, hovers and lowers supplies on a hook. Design the package on the end of the line.',
-    note: 'Full prompt coming soon',
+    prompt: {
+      problem: 'Winter builds an autonomous search-and-rescue aircraft. It looks for a missing person with a thermal camera, then hovers and lowers supplies on a winch, without landing. Until a rescue team arrives, what comes down on that hook is all the help the person has.',
+      ask: 'Design and prototype a package that hangs from Winter’s winch hook and helps the person on the ground. What goes in it, and what it can do, is up to you, within reason.',
+      needs: [
+        'Weigh 5 lb (2.3 kg) or less, contents included.',
+        'Measure 12 x 8 x 8 in (30 x 20 x 20 cm) or less. The height limit is 8 in (20 cm), handle included, because there is little room under the hook when the drone is on the ground.',
+        'Hang from the hook by a soft handle, like a webbing strap. The hook is 40 mm (1.6 in) wide and 73 mm (2.9 in) front to back.',
+        'Have a handle that is 20 mm (0.79 in) or less, including folds and stitching. The tightest spot it passes through on the hook is 21.8 mm (0.86 in). Standard 3/4 in (19 mm) webbing works.',
+        'Have nothing loose. The package rides outside the aircraft, in the wind.',
+        'Fit Winter’s hook. Registered teams get the hook’s CAD file to design around, plus a file to 3D print for checking the fit at home. The print is only for checking fit. Never hang weight from it.',
+      ],
+      think: [
+        'Who opens it: someone who may be cold, hurt, frightened or alone in the dark.',
+        'What they need first, and how they know what to do without anyone there to explain.',
+        'How the package behaves on the way down: swinging, spinning, catching on branches, touching the ground.',
+        'How the handle stays on the hook in the air and comes off easily on the ground.',
+        'What every item weighs, and whether it earns its place in the 5 lb.',
+      ],
+      after: 'Winter will test the winning package with its drone. For safety reasons, it cannot promise the package will be used on real pilot missions.',
+    },
     icon: 'partners', color: '#d9480f', sponsor: '',
   },
 ]
