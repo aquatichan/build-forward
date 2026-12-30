@@ -39,7 +39,7 @@ function Ticket({ onTear }) {
           <br />
           Season one
         </span>
-        <span className="label ticket__meta">Opens Jan 24, 2027 · Build until Mar 27</span>
+        <span className="label ticket__meta">Build Jan 25 to Mar 27, 2027</span>
       </div>
     </TearTicket>
   )

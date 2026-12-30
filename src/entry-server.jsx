@@ -37,9 +37,9 @@ export function eventJsonLd() {
       },
       { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Build Forward', url: `${SITE_URL}/`, inLanguage: 'en', publisher: { '@id': org } },
       {
-        '@type': 'Event', '@id': `${SITE_URL}/#event`, name: 'Build Forward Houston Challenge 2027', url: `${SITE_URL}/`, image: `${SITE_URL}/og.png`, inLanguage: 'en',
+        '@type': 'Event', '@id': `${SITE_URL}/#event`, name: 'Build Forward Houston Challenge 2027', url: `${SITE_URL}/`, image: `${SITE_URL}/og.png?v=2`, inLanguage: 'en',
         description: 'A free, online, student-run hackathon where teams of 1 to 6 middle school, high school and college students from anywhere in the world build real tools for Houston nonprofits.',
-        startDate: at('opening'), endDate: at('submit'),
+        startDate: at('buildopen'), endDate: at('submit'),
         eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
         location: { '@type': 'VirtualLocation', url: `${SITE_URL}/` },
         isAccessibleForFree: true,

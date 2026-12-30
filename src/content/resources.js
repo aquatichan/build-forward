@@ -27,9 +27,9 @@ export const programs = [
     id: 'challenge',
     status: 'now',
     name: 'Build Forward Challenge 2026–27',
-    when: 'Jan 24 – Apr 11, 2027',
-    months: [0, 3], // first and last month of 2027 (0 = January), lit on the card's year strip
-    text: 'Our first challenge: build a solution to a nonprofit partner’s challenge in about two months, then pitch the finalists live.',
+    when: 'Jan 25 – Mar 27, 2027',
+    months: [0, 2], // first and last month of 2027 (0 = January), lit on the card's year strip
+    text: 'Our first challenge: build a solution to a nonprofit partner’s challenge in nine weeks. Finalists pitch live on Apr 10.',
     href: '#how',
     cta: 'How it works',
   },

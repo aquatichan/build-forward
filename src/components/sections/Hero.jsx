@@ -28,7 +28,7 @@ export default function Hero() {
         <p className="hero__tag">the international project incubator</p>
         <div className="hero__intro">
           <p className="hero__sub">
-            A free online hackathon where student teams build real tools for Houston nonprofits. Jan 24 to Mar 27, 2027.
+            A free online hackathon where student teams build real tools for Houston nonprofits. Jan 25 to Mar 27, 2027.
           </p>
           <p className="hero__where">
             Open to middle school, high school and college students worldwide. Enter solo or in a team of up to 6.

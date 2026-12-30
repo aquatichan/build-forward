@@ -4,7 +4,7 @@ import { BuildScene } from '../ui/Pixel.jsx'
 // 05 How it works: four phases, each broken into the concrete things a team does, with when it happens.
 const PHASES = [
   {
-    title: 'Ideate', when: 'Jan 24 – Feb 20', color: '#f0a400',
+    title: 'Ideate', when: 'Jan 25 – Feb 20', color: '#f0a400',
     lead: 'Understand a real problem before you touch code.',
     steps: [
       { t: 'Get your challenge', d: 'Nonprofit partners present their problems at the Jan 24 opening ceremony; prompts are released Jan 25.', href: '#challenges' },
