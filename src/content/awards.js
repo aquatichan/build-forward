@@ -124,6 +124,7 @@ export const tracks = [
   {
     // Teaser only. The full prompt is held back until Winter approves it.
     partner: 'Winter',
+    yc: true,
     feature: true, // full-width card
     art: 'drone',
     logo: '/sponsors/winter.png',
@@ -145,6 +146,7 @@ export const special = {
     {
       name: 'Best Use of Graphify',
       sponsor: 'Graphify Labs',
+      yc: true,
       logo: '/sponsors/graphify.png',
       color: '#2f9e5b',
       text: 'The project that makes the smartest use of a Graphify code knowledge graph with its AI coding agent.',

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from '../ui/Icon.jsx'
+import YCBadge, { YCMark } from '../ui/YC.jsx'
 
 // A ribbon of sponsor & partner logos that drifts sideways under the Stories wall.
 // Hover (or focus / tap) a logo: a preview card pops up above it. It stays while you move onto it, so its links are clickable.
@@ -36,6 +37,7 @@ export default function SponsorLoop({ sponsors }) {
           <span>{s.note}</span>
         </div>
       </div>
+      {s.yc && <YCBadge />}
       <p>{s.pitch || 'Details coming soon.'}</p>
       {s.provides && <p className="sloop__gives"><Icon name="gift" size={15} /> {s.provides}</p>}
       {s.url && (
@@ -65,10 +67,11 @@ export default function SponsorLoop({ sponsors }) {
                     onPointerEnter={show(i)}
                     onFocus={show(i)}
                     onClick={show(i)}
-                    aria-label={`${sp.name}: show details`}
+                    aria-label={`${sp.name}${sp.yc ? ', backed by Y Combinator' : ''}: show details`}
                   >
                     <img src={sp.src} alt="" width="40" height="40" />
                     <span>{sp.name}</span>
+                    {sp.yc && <YCMark size={24} />}
                     <i aria-hidden="true">✦</i>
                   </button>
                 ))}

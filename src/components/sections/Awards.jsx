@@ -2,6 +2,7 @@ import { lazy, useRef } from 'react'
 import { grandNote, special } from '../../content/awards.js'
 import WhenNear from '../ui/WhenNear.jsx'
 import Icon from '../ui/Icon.jsx'
+import YCBadge from '../ui/YC.jsx'
 
 const PrizeForms = lazy(() => import('../fx/PrizeForms.jsx'))
 
@@ -50,6 +51,7 @@ export default function Awards() {
                     <h4 className="special__name">{a.name}</h4>
                   </div>
                 </div>
+                {a.yc && <YCBadge />}
                 <p className="special__text">{a.text}</p>
                 <p className="special__prize">
                   <Icon name="gift" size={18} /> {a.prize}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { tracks } from '../../content/awards.js'
 import Icon from '../ui/Icon.jsx'
+import YCBadge from '../ui/YC.jsx'
 import { ChallengeArt } from '../ui/Pixel.jsx'
 
 // Challenges: each one written with a nonprofit partner. Slots show as placeholders until a partnership is confirmed.
@@ -49,6 +50,7 @@ export default function Challenges() {
                     <p className="track__by">
                       With {t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer"><strong>{t.partner}</strong></a> : <strong>{t.partner}</strong>}
                       {t.sponsor && <> · Sponsored by <strong>{t.sponsor}</strong></>}
+                      {t.yc && <YCBadge />}
                     </p>
                   </>
                 ) : (

@@ -309,3 +309,9 @@ a.perk:hover, a.lib-card:hover { translate: none; --edge: var(--c, #5b2bff); }
 }
 
 .track--feature .track__pending { justify-self: start; color: #ffd35c; background: #ffffff14; }
+
+/* Y Combinator badge on YC-backed partners */
+.yc { display: inline-flex; align-items: center; justify-self: start; align-self: start; gap: 8px; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; color: #0a1330; }
+.yc__mark { flex: none; }
+.track__by .yc { display: flex; margin-top: 10px; }
+.track--feature .yc { color: #fff; }
