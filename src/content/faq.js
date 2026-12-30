@@ -1,11 +1,21 @@
-// FAQ: short answers. Anything not final says so; update here as rules are confirmed.
+// FAQ: short answers that follow the official rulebook. Anything not final says so; update here as rules are confirmed.
+// These also feed the FAQ structured data and llms.txt, so each answer should make sense on its own.
 export const faq = [
-  { q: 'Who can join?', a: 'Any currently enrolled student: middle school, high school or college, including homeschool and GED programs, anywhere in the world. Under 13 needs a parent or guardian’s consent. The rulebook has the full eligibility rules.' },
-  { q: 'Does it cost anything?', a: 'No. Build Forward is free to enter, and Momen gives every participant building credit.' },
-  { q: 'How big can a team be?', a: '1 to 6 students, and solo entries are welcome. Each person can be on one team. If you need teammates, join the team-building session on Feb 20.' },
-  { q: 'Do I need coding experience?', a: 'No. Tools like Momen let you build real apps without code, and our workshops and playbook walk you through it. If you do code, you can use that too.' },
-  { q: 'Is it online?', a: 'Yes. Everything runs online, from the opening ceremony on Jan 24 to the finalist pitches and the Impact Showcase, so you can take part from anywhere. Times are shown in Central Time with a toggle for your own.' },
-  { q: 'What do we actually build?', a: 'A working solution to a real problem from one of our challenge partners, most of them Houston nonprofits. Challenges are released Jan 25, and you submit by Mar 27, 2027.' },
-  { q: 'What can we win?', a: 'Every participant gets a certificate. Finalists and winners are picked for each challenge, and sponsors add special awards. Prize details are still being finalized.' },
-  { q: 'How do I contact you?', a: 'Use the contact form in the footer or email us at the addresses listed there.' },
+  { q: 'What is Build Forward?', a: 'Build Forward is a free, online, student-run hackathon. In the Houston Challenge, teams of 1 to 6 students pick a real problem from a challenge partner, most of them Houston nonprofits, and spend nine weeks building a solution. The build period runs Jan 25 to Mar 27, 2027.' },
+  { q: 'Who can join?', a: 'Any currently enrolled student: middle school, high school or college, including homeschool and GED programs, anywhere in the world. Under 13 needs a parent or guardian’s consent to register. Organizers, judges and their immediate family, and the immediate family of sponsor and challenge partner employees can’t compete.' },
+  { q: 'When does registration open?', a: 'Monday, January 4, 2027 at 9:00 AM Central. Until then you can join the interest list. Registration and submissions close March 27, 2027 at 11:59 PM Central.' },
+  { q: 'Does it cost anything?', a: 'No. Build Forward is free to enter and no purchase is required.' },
+  { q: 'Do I get volunteer hours?', a: 'Yes. Time you put into a nonprofit challenge earns verified volunteer hours. Schools and honor societies set their own rules on what they accept, so check with yours. Details on logging hours and sign-off are being finalized.' },
+  { q: 'How big can a team be?', a: '1 to 6 students, and solo entries are welcome. Each person can be on one team, and you can mix ages, schools and countries. You can change your roster until the submission deadline. If you need teammates, join the team-building session on Feb 20.' },
+  { q: 'Do I need coding experience?', a: 'No. Pick a challenge that fits your skills. Tools like Momen let you build real apps without code, and our workshops and playbook walk you through it.' },
+  { q: 'Is it online?', a: 'Yes. Everything runs online, from the opening ceremony on Jan 24 to the finalist pitches and the Impact Showcase, so you can take part from anywhere.' },
+  { q: 'Can we use AI tools?', a: 'Yes. Chatbots, code assistants and image or video generators are all allowed. List the tools you used and what each one did in your submission. Everyone on the team should be able to explain how the project works, and failing to disclose AI use can lead to disqualification.' },
+  { q: 'Can we use a project we already started?', a: 'Yes, if you tailor it to your challenge and clearly explain what existed before and what changed. Judges score the changes.' },
+  { q: 'What do we submit?', a: 'Four things: a working demo link, a code repository, a 2 to 3 minute demo video and a one-page written summary. Add your roster, chosen challenge, AI tool disclosure and credits. You submit on Devpost, and the link is posted when registration opens on January 4.' },
+  { q: 'What if we miss the deadline?', a: 'March 27, 2027 at 11:59 PM Central is firm. Late submissions are not judged, except for documented emergencies reviewed by the organizers. You can update your submission until then, so submit early.' },
+  { q: 'How are projects judged?', a: 'At least two judges score every entry on four equal criteria: impact for the nonprofit, technical execution, creativity and originality, and usability and clarity. Finalists are notified April 8, pitch live online on April 10, and winners are announced April 11, 2027.' },
+  { q: 'Who owns what we build?', a: 'Your team does. By submitting, you give the challenge’s nonprofit partner a free, non-exclusive right to review and pilot it. Winners are invited to pilot their solution with the nonprofit, including through the Launch Fellowship from June 12 to August 14, 2027.' },
+  { q: 'What can we win?', a: 'Every participant gets a certificate. Finalists and winners are picked for each challenge, and sponsors add special awards. Grand prize details are still being finalized.' },
+  { q: 'Who runs Build Forward?', a: 'Students. Build Forward is fiscally sponsored by Hack Club, a 501(c)(3) nonprofit.' },
+  { q: 'How do I contact you?', a: 'Join the Build Forward Discord, use the contact form in the footer, or email us at the addresses listed there.' },
 ]

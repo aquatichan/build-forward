@@ -3,7 +3,7 @@ import { grandNote, special } from '../../content/awards.js'
 import WhenNear from '../ui/WhenNear.jsx'
 import Icon from '../ui/Icon.jsx'
 
-const PrizeParticles = lazy(() => import('../fx/PrizeParticles.jsx'))
+const PrizeForms = lazy(() => import('../fx/PrizeForms.jsx'))
 
 // Grand Awards podium, on screen: 2nd, 1st, 3rd. Prizes are TBD.
 const PODIUM = [
@@ -24,14 +24,13 @@ export default function Awards() {
           <p className="awards__lede reveal">{grandNote}</p>
           <div ref={stageRef} className="prizes__stage">
             <WhenNear className="prizes__gl" keep={false} margin="40% 0px">
-              <PrizeParticles stageRef={stageRef} />
+              <PrizeForms stageRef={stageRef} />
             </WhenNear>
             {PODIUM.map((p) => (
               <div key={p.place} className={`prizes__slot${p.top ? ' is-top' : ''}`}>
                 <div className="prizes__form" data-prize={p.form} />
-                <div className="prizes__plinth">
-                  <span className="display">{p.place}</span>
-                  <span className="label">Prize TBD</span>
+                <div className="tower">
+                  <p className="tower__sign"><strong>{p.place}</strong><span>Prize to be announced</span></p>
                 </div>
               </div>
             ))}
@@ -43,7 +42,7 @@ export default function Awards() {
           <p className="awards__lede reveal">{special.note}</p>
           <ul className="specials">
             {special.awards.map((a, i) => (
-              <li key={i} className="special is-open reveal" style={{ '--c': a.color, '--d': `${i * 80}ms` }}>
+              <li key={i} className="special is-open px reveal" style={{ '--c': a.color, '--d': `${i * 80}ms` }}>
                 <div className="special__head">
                   <img className="special__logo" src={a.logo} alt="" width="56" height="56" loading="lazy" />
                   <div>

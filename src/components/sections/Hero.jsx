@@ -28,11 +28,12 @@ export default function Hero() {
         <p className="hero__tag">the international project incubator</p>
         <div className="hero__intro">
           <p className="hero__sub">
-            A free, online social impact hackathon where student teams build tech for real nonprofits. Jan 24 to Mar 27, 2027.
+            A free online hackathon where student teams build real tools for Houston nonprofits. Jan 24 to Mar 27, 2027.
           </p>
           <p className="hero__where">
-            Open to middle school, high school and college students anywhere, including Houston and across Texas, with challenges from Houston nonprofits like Compudopt and Second Servings.
+            Open to middle school, high school and college students worldwide. Enter solo or in a team of up to 6.
           </p>
+          <p className="hero__hours"><Icon name="check" size={14} strokeWidth={3} /> <a href="#hours">Earn verified volunteer hours</a></p>
         </div>
         <div className="hero__ctas">
           <a className="hero__cta" href={primaryCta().href} target="_blank" rel="noopener noreferrer">

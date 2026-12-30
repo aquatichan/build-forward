@@ -12,6 +12,7 @@ export const tiers = [
 export const tracks = [
   {
     partner: 'Compudopt',
+    art: 'laptop',
     logo: '/sponsors/compudopt.png',
     url: 'https://www.compudopt.org/',
     name: 'Navigating digital access',
@@ -30,6 +31,7 @@ export const tracks = [
   },
   {
     partner: 'Second Servings of Houston',
+    art: 'truck',
     logo: '/sponsors/secondservings.png',
     url: 'https://www.secondservingshouston.org',
     name: 'Donor impact reports',
@@ -53,6 +55,7 @@ export const tracks = [
   },
   {
     partner: 'Houston Food Bank',
+    art: 'apple',
     logo: '/sponsors/houstonfoodbank.png',
     url: 'https://www.houstonfoodbank.org',
     name: 'Challenge to be announced',
@@ -62,6 +65,7 @@ export const tracks = [
   },
   {
     partner: '6AI',
+    art: 'browser',
     logo: '/sponsors/6ai.png',
     url: 'https://6aiatx.com/',
     name: 'Cheaper AI-agent research',
@@ -85,6 +89,7 @@ export const tracks = [
   },
   {
     partner: 'Bayou City Waterkeeper',
+    art: 'drop',
     logo: '/sponsors/bayoucitywaterkeeper.png',
     url: 'https://bayoucitywaterkeeper.org',
     name: 'Water justice for Houston neighbors',
@@ -105,6 +110,28 @@ export const tracks = [
       ],
     },
     icon: 'partners', color: '#1d4fa8', sponsor: '',
+  },
+  {
+    partner: 'City of Houston',
+    art: 'skyline',
+    logo: '/sponsors/houston.png',
+    url: 'https://www.houstontx.gov',
+    name: 'City challenge to be announced',
+    text: 'The City of Houston is a challenge partner. The problem students will tackle is still being chosen.',
+    note: 'Challenge to be announced',
+    icon: 'partners', color: '#1b4f9c', sponsor: '',
+  },
+  {
+    // Teaser only. The full prompt is held back until Winter approves it.
+    partner: 'Winter',
+    feature: true, // full-width card
+    art: 'drone',
+    logo: '/sponsors/winter.png',
+    url: 'https://winterflightrescue.com/',
+    name: 'A rescue package that hangs from a winch',
+    text: 'Winter’s aircraft finds a missing person, hovers and lowers supplies on a hook. Design the package on the end of the line.',
+    note: 'Full prompt coming soon',
+    icon: 'partners', color: '#d9480f', sponsor: '',
   },
 ]
 

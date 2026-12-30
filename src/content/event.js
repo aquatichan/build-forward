@@ -24,6 +24,13 @@ export const event = {
     { id: 'linkedin', name: 'LinkedIn', handle: 'company/buildforwardorg', url: 'https://www.linkedin.com/company/buildforwardorg/', color: '#0a66c2' },
   ],
 
+  // Live embeds in "Follow the build". Instagram shows the whole profile. LinkedIn only allows single posts:
+  // open a post, choose "Embed this post", and paste the urn from its link (urn:li:share:... or urn:li:activity:...).
+  embeds: {
+    instagram: 'build_forwardorg',
+    linkedinPost: 'urn:li:activity:7544105486464376832',
+  },
+
   // Official 2026–27 schedule. `at` / `until` are exact instants (Houston time, with UTC offset; CDT from Mar 14),
   // so the calendar can show them in Central or the viewer's local time.
   // type: 'open' | 'live' (a session) | 'optional' | 'deadline' | 'phase' (multi-day) | 'result'

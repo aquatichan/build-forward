@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { tracks } from '../../content/awards.js'
 import Icon from '../ui/Icon.jsx'
+import { ChallengeArt } from '../ui/Pixel.jsx'
 
 // Challenges: each one written with a nonprofit partner. Slots show as placeholders until a partnership is confirmed.
 export default function Challenges() {
@@ -27,13 +28,13 @@ export default function Challenges() {
         </p>
           <ul className="tracks">
             {tracks.map((t, i) => (
-              <li key={i} className={`track reveal${t.partner ? '' : ' is-pending'}`} style={{ '--c': t.color, '--d': `${i * 70}ms` }}>
-                <span className="track__bigicon" aria-hidden="true"><Icon name={t.icon} size={150} strokeWidth={1} /></span>
+              <li key={i} className={`track px reveal${t.partner ? '' : ' is-pending'}${t.feature ? ' track--feature' : ''}`} style={{ '--c': t.color, '--d': `${i * 70}ms` }}>
+                {t.feature && <div className="track__hook"><ChallengeArt name={t.art} color="#ff6b2c" /></div>}
                 <div className="track__top">
                   {t.partner && t.logo
                     ? <img className="track__logo" src={t.logo} alt={`${t.partner} logo`} width="64" height="64" loading="lazy" />
                     : <span className="track__badge"><Icon name={t.icon} size={22} strokeWidth={1.75} /></span>}
-                  <span className="track__n">{String(i + 1).padStart(2, '0')}</span>
+                  {!t.feature && <ChallengeArt name={t.art} color={t.color} className="track__art" />}
                 </div>
                 {t.partner ? (
                   <>

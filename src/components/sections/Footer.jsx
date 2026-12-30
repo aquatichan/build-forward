@@ -66,7 +66,7 @@ function ContactForm() {
     setSent(true)
   }
   return (
-    <form ref={ref} id="contact" className="cform" onSubmit={submit}>
+    <form ref={ref} id="contact" className="cform px" onSubmit={submit}>
       <h3 className="cform__title">Get in touch</h3>
       <div className="cform__topics" role="radiogroup" aria-label="Topic">
         {TOPICS.map((t) => (
@@ -87,6 +87,19 @@ function ContactForm() {
   )
 }
 
+// A live feed in our own frame. The header link still works if the network or a blocker stops the embed.
+function Embed({ id, src, title }) {
+  const s = event.socials.find((x) => x.id === id)
+  return (
+    <div className={`embed embed--${id} px`} style={{ '--c': s.color }}>
+      <a className="embed__bar" href={s.url} target="_blank" rel="noopener noreferrer">
+        <BrandIcon name={id} size={20} color="#fff" /> <strong>{s.name}</strong> <Icon name="arrowUpRight" size={16} />
+      </a>
+      <WhenNear className="embed__body" margin="50% 0px"><iframe src={src} title={title} loading="lazy" /></WhenNear>
+    </div>
+  )
+}
+
 export default function Footer() {
   const year = new Date(useNow(3600000)).getFullYear()
   const cta = primaryCta()
@@ -104,17 +117,21 @@ export default function Footer() {
           <h2 className="section-title follow__title">Follow the <em className="accent">build</em></h2>
           <p>Announcements, behind-the-scenes and teammates, as they happen.</p>
         </div>
-        <ul className="follow__list">
-          {event.socials.map((s) => (
-            <li key={s.id}>
-              <a className="follow__card" href={s.url} target="_blank" rel="noopener noreferrer" style={{ '--c': s.color }}>
-                <span className="follow__icon"><BrandIcon name={s.id} size={26} color="#fff" /></span>
-                <span className="follow__text"><strong>{s.name}</strong><span>{s.handle}</span></span>
-                <Icon name="arrowUpRight" size={18} />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="follow__wall">
+          <Embed id="instagram" src={`https://www.instagram.com/${event.embeds.instagram}/embed/`} title="Build Forward on Instagram" />
+          <Embed id="linkedin" src={`https://www.linkedin.com/embed/feed/update/${event.embeds.linkedinPost}`} title="Latest from Build Forward on LinkedIn" />
+          <ul className="follow__list">
+            {event.socials.filter((s) => s.id === 'discord' || s.id === 'tiktok').map((s) => (
+              <li key={s.id}>
+                <a className="follow__card px" href={s.url} target="_blank" rel="noopener noreferrer" style={{ '--c': s.color }}>
+                  <BrandIcon name={s.id} size={44} color="#fff" />
+                  <span className="follow__text"><strong>{s.name}</strong><span>{s.handle}</span></span>
+                  <Icon name="arrowUpRight" size={20} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div id="join" className="section__inner join">

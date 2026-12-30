@@ -28,6 +28,7 @@ export const programs = [
     status: 'now',
     name: 'Build Forward Challenge 2026–27',
     when: 'Jan 24 – Apr 11, 2027',
+    months: [0, 3], // first and last month of 2027 (0 = January), lit on the card's year strip
     text: 'Our first challenge: build a solution to a nonprofit partner’s challenge in about two months, then pitch the finalists live.',
     href: '#how',
     cta: 'How it works',
@@ -37,6 +38,7 @@ export const programs = [
     status: 'next',
     name: 'Launch Fellowship',
     when: 'Jun 12 – Aug 14, 2027',
+    months: [5, 7],
     text: 'The Build Forward Launch Fellowship is a free, online summer tech fellowship (June 12 to August 14, 2027) where winning teams meet weekly with a mentor to turn their project into a real product for a nonprofit.',
   },
   {
@@ -44,6 +46,7 @@ export const programs = [
     status: 'next',
     name: 'Impact Showcase',
     when: 'Aug 14, 2027',
+    months: [7, 7],
     text: 'Fellowship teams present what they built and the impact it had. Open to everyone to watch.',
   },
   {

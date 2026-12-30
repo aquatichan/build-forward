@@ -1,10 +1,13 @@
 import { lazy } from 'react'
 import { people } from '../../content/details.js'
 import WhenNear from '../ui/WhenNear.jsx'
+import { PixelText } from '../ui/Pixel.jsx'
 import Icon from '../ui/Icon.jsx'
 import { askContact } from '../ui/askContact.js'
 
 const HoloCard = lazy(() => import('../bits/HoloCard.jsx'))
+
+const JUDGE_HUES = ['#5b2bff', '#0b7fc4', '#2563ff', '#7a1cff', '#0a1330']
 
 // The people behind it: the founding team as holo cards, with the judges underneath.
 export default function People() {
@@ -35,27 +38,26 @@ export default function People() {
         </ul>
 
         <h3 className="people__group people__group--judges reveal">{judges.group}</h3>
-        {judges.members.length ? (
-          <ul className="people__cards people__cards--judges">
-            {judges.members.map((m) => (
-              <li key={m.name} className="person reveal">
-                <WhenNear className="person__card" margin="40% 0px" fallback={<img className="person__still" src={m.photo} alt="" />}>
-                  <HoloCard image={m.photo} alt={m.name} preset="cosmos" glare={0} width={220} radius={16} intensity={0.25} />
-                </WhenNear>
-                <div className="person__meta"><strong>{m.name}</strong><span>{m.role}</span></div>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="judges-soon reveal">
-            <ul aria-hidden="true">{[0, 1, 2, 3].map((i) => <li key={i}><span>?</span></li>)}</ul>
+        <ul className="judges">
+          {judges.members.map((m, i) => (
+            <li key={m.name} className="judge px reveal" style={{ '--c': JUDGE_HUES[i % JUDGE_HUES.length], '--d': `${i * 60}ms` }}>
+              <PixelText className="judge__initials" text={m.initials} />
+              <div>
+                <strong>{m.name}</strong>
+                {m.role && <span>{m.role}{m.org && `, ${m.org}`}</span>}
+                {m.url && <a href={m.url} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`}>LinkedIn <Icon name="arrowUpRight" size={13} /></a>}
+              </div>
+            </li>
+          ))}
+          <li className="judge judge--open px reveal">
+            <PixelText className="judge__initials" text="You" />
             <div>
-              <strong>Judges announced soon</strong>
-              <p>Industry builders, nonprofit leaders and educators will review every submission. Want to judge?</p>
-              <a href="#contact" onClick={askContact('Judge a challenge')}>Get in touch <Icon name="arrowRight" size={14} /></a>
+              <strong>Want to judge?</strong>
+              <span>Industry builders, nonprofit leaders and educators are welcome.</span>
+              <a href="#contact" onClick={askContact('Judge or mentor')}>Get in touch <Icon name="arrowRight" size={13} /></a>
             </div>
-          </div>
-        )}
+          </li>
+        </ul>
       </div>
     </section>
   )

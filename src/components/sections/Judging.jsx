@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { event } from '../../content/event.js'
 import { judging } from '../../content/judging.js'
 import { CT, date, when } from '../../content/time.js'
+import CriteriaDial from './CriteriaDial.jsx'
 import BrandIcon from '../ui/BrandIcon.jsx'
 import Icon from '../ui/Icon.jsx'
 
@@ -63,45 +64,6 @@ function SubmitChecklist() {
   )
 }
 
-function CriteriaDial() {
-  const [on, setOn] = useState(0)
-  const c = judging.criteria[on]
-  const n = judging.criteria.length
-  return (
-    <div className="dial">
-      <div className="dial__wheel" role="tablist" aria-label="Judging criteria">
-        <svg viewBox="-120 -120 240 240" aria-hidden="true">
-          {judging.criteria.map((_, i) => {
-            const a0 = (i / n) * 2 * Math.PI - Math.PI / 2 + 0.03, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2 - 0.03
-            const r0 = 70, r1 = i === on ? 116 : 108
-            const p = (r, a) => `${r * Math.cos(a)} ${r * Math.sin(a)}`
-            return <path key={i} className={`dial__seg${i === on ? ' is-on' : ''}`} d={`M${p(r0, a0)} L${p(r1, a0)} A${r1} ${r1} 0 0 1 ${p(r1, a1)} L${p(r0, a1)} A${r0} ${r0} 0 0 0 ${p(r0, a0)}Z`} onPointerEnter={() => setOn(i)} onClick={() => setOn(i)} />
-          })}
-        </svg>
-        {judging.criteria.map((x, i) => {
-          const a = ((i + 0.5) / n) * 2 * Math.PI - Math.PI / 2
-          return (
-            <button key={x.name} type="button" role="tab" aria-label={x.name} aria-selected={i === on} className={`dial__label${i === on ? ' is-on' : ''}`} style={{ left: `${50 + 37.5 * Math.cos(a)}%`, top: `${50 + 37.5 * Math.sin(a)}%` }} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}>
-              <Icon name={x.icon} size={20} strokeWidth={1.75} />
-            </button>
-          )
-        })}
-        <div className="dial__hub"><strong>{String(on + 1).padStart(2, '0')}</strong><span>of {String(n).padStart(2, '0')}</span></div>
-      </div>
-      <div key={c.name} className="dial__panel" role="tabpanel" aria-live="polite">
-        <span className="dial__eyebrow">Criterion {on + 1}</span>
-        <h4 className="dial__name">{c.name}</h4>
-        <p className="dial__q">{c.q}</p>
-        <div className="dial__strong"><span>Strong projects</span><p>{c.strong}</p></div>
-        <div className="dial__asks">
-          <span>Judges might ask</span>
-          <ul>{c.asks.map((a) => <li key={a}>&ldquo;{a}&rdquo;</li>)}</ul>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 // Judging: four deliverables due on one deadline, then what judges look for.
 export default function Judging() {
   const due = event.timeline.find((m) => m.id === judging.deadlineId)
@@ -118,16 +80,14 @@ export default function Judging() {
         </div>
 
         <div className="dlv">
-          <article className="dlv__card dlv--repo reveal">
-            <span className="dlv__n">01</span>
+          <article className="dlv__card px dlv--repo reveal">
             <BrandIcon name="github" size={40} color="currentColor" className="dlv__logo" />
             <h3>Code repository</h3>
             <p>A link to your code. Public, or shared with the judges.</p>
             <div className="dlv__url"><span className="dlv__lock"><Icon name="code" size={14} /></span>github.com/<b>your-team</b>/<b>your-project</b><em>Judges can open</em></div>
           </article>
 
-          <article className="dlv__card dlv--demo reveal">
-            <span className="dlv__n">02</span>
+          <article className="dlv__card px dlv--demo reveal">
             <h3>Working demo</h3>
             <p>A live site, app, notebook or other prototype link the judges can open.</p>
             <ul className="dlv__hosts">
@@ -137,8 +97,7 @@ export default function Judging() {
             </ul>
           </article>
 
-          <article className="dlv__card dlv--video reveal">
-            <span className="dlv__n">03</span>
+          <article className="dlv__card px dlv--video reveal">
             <div className="dlv__video-head">
               <BrandIcon name="youtube" size={34} />
               <div>
@@ -149,8 +108,7 @@ export default function Judging() {
             <PitchPlayer />
           </article>
 
-          <article className="dlv__card dlv--launch reveal">
-            <span className="dlv__n">04</span>
+          <article className="dlv__card px dlv--launch reveal">
             <h3>Written summary</h3>
             <p>One page on the nonprofit’s problem and the impact you expect. Also include your roster, chosen challenge, AI tool disclosure and credits for outside assets (<a href="#rulebook">rulebook §5</a>).</p>
             <SubmitChecklist />
@@ -159,7 +117,7 @@ export default function Judging() {
         <h3 className="subsection-title judging__rubric-title reveal">
           What judges <em className="accent">look for</em>
         </h3>
-        <p className="lede">Four criteria, weighted equally at 25% each.</p>
+        <p className="lede">At least two judges score every entry on four criteria, each worth a quarter. Turn the dial to see what a strong project does.</p>
         <CriteriaDial />
       </div>
     </section>

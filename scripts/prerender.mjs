@@ -10,14 +10,14 @@ import { event } from '../src/content/event.js'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = (f) => resolve(root, 'dist', f)
 
-const { render, faqJsonLd } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
+const { render, faqJsonLd, eventJsonLd, faq: questions, tracks } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
 
 // 1. the page
 let html = readFileSync(dist('index.html'), 'utf8')
 const mount = '<div id="root"></div>'
-if (!html.includes(mount) || !html.includes('<!--faq-jsonld-->')) throw new Error('prerender: index.html is missing the root div or the FAQ marker')
-const faq = JSON.stringify(faqJsonLd()).replaceAll('<', '\\u003c')
-html = html.replace(mount, () => `<div id="root">${render()}</div>`).replace('<!--faq-jsonld-->', () => `<script type="application/ld+json">${faq}</script>`)
+if (!html.includes(mount) || !html.includes('<!--faq-jsonld-->') || !html.includes('<!--event-jsonld-->')) throw new Error('prerender: index.html is missing the root div or a structured-data marker')
+const ld = (data) => `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`
+html = html.replace(mount, () => `<div id="root">${render()}</div>`).replace('<!--faq-jsonld-->', () => ld(faqJsonLd())).replace('<!--event-jsonld-->', () => ld(eventJsonLd()))
 writeFileSync(dist('index.html'), html)
 
 // 2. crawler files
@@ -43,16 +43,37 @@ writeFileSync(
   dist('llms.txt'),
   `# Build Forward
 
-> Build Forward is a free, online social impact hackathon where student teams build tech for real nonprofits.
+> Build Forward is a free, online, student-run hackathon. In the Houston Challenge 2027, teams of 1 to 6 students from anywhere in the world build real tools for Houston nonprofits.
 
-- Who can join: any currently enrolled middle school, high school or college student, anywhere in the world, including Houston and across Texas. No coding experience needed.
-- Dates: registration opens Jan 4, 2027; opening ceremony Jan 24; build period Jan 25 to Mar 27, 2027.
-- Cost: free.
-- Team size: 1 to 6 students.
+- Who can join: any currently enrolled middle school, high school or college student, including homeschool and GED programs, anywhere in the world. No coding experience needed.
+- Cost: free. No purchase required.
+- Team size: 1 to 6 students. Solo entries are welcome.
+- Volunteer hours: students earn verified volunteer hours for time spent on a nonprofit challenge.
+- Organizer: Build Forward, a student-run organization in Houston, Texas, fiscally sponsored by Hack Club, a 501(c)(3) nonprofit.
 - [Official rulebook (PDF)](${SITE_URL}/rulebook/Build-Forward-Rulebook.pdf)
-- Challenge partners: Houston nonprofits [Compudopt](https://www.compudopt.org/) and [Second Servings of Houston](https://www.secondservingshouston.org), with [Houston Food Bank](https://www.houstonfoodbank.org) and [6AI](https://6aiatx.com/) also joining.
-- Fellowship: the Build Forward Launch Fellowship is a free, online summer tech fellowship (June 12 to August 14, 2027) where winning teams meet weekly with a mentor to turn their project into a real product for a nonprofit.
 - [Join the interest list or register](${join})
+
+## Key dates (Central Time)
+
+- Registration opens: January 4, 2027, 9:00 AM
+- Opening ceremony: January 24, 2027, 5:30 PM
+- Build period: January 25 (challenges released, 9:00 AM) to March 27, 2027
+- Team-building session: February 20. Optional check-in: March 6. Submission Q&A: March 20
+- Submission deadline: March 27, 2027, 11:59 PM
+- Finalists notified: April 8. Live online pitches: April 10. Winners announced: April 11
+- Launch Fellowship: June 12 to August 14, 2027, a free online program where winning teams keep building with a mentor
+
+## Challenges
+
+${tracks.filter((t) => t.partner).map((t) => `- [${t.partner}](${t.url}): ${t.name}. ${t.text}`).join('\n')}
+
+## Judging
+
+Every entry is scored by at least two judges on four criteria worth 25% each: impact for the nonprofit, technical execution, creativity and originality, and usability and clarity.
+
+## Questions and answers
+
+${questions.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 
 ## Links
 

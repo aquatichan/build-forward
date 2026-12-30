@@ -33,3 +33,8 @@ assets-src/
 
 # Firebase deploy cache
 .firebase/
+
+# Partner material that is not public yet (this repo is public)
+drafts/
+/Hook.step
+/Hook_Fit_Check_Only.stl

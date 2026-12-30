@@ -37,7 +37,7 @@ export default function Resources() {
         <ul className="perks">
           {perks.map((p) => (
             <li key={p.sponsor} className="reveal">
-              <a className="perk" style={{ '--c': p.color }} {...(p.url ? { href: p.url, target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              <a className="perk px" style={{ '--c': p.color }} {...(p.url ? { href: p.url, target: '_blank', rel: 'noopener noreferrer' } : {})}>
                 <img src={p.logo} alt="" width="44" height="44" loading="lazy" />
                 <div>
                   <strong>{p.what}</strong>
@@ -77,7 +77,7 @@ export default function Resources() {
         <ul className="lib__grid">
           {visible.map((r) => (
             <li key={r.url}>
-              <a className={`lib-card is-${r.access}`} href={r.url} target="_blank" rel="noopener noreferrer">
+              <a className={`lib-card px is-${r.access}`} href={r.url} target="_blank" rel="noopener noreferrer">
               <div className="lib-card__top">
                 <span className="lib-card__cat">{catLabel[r.cat]}</span>
                 {r.beginner && <span className="lib-card__beg">Beginner</span>}

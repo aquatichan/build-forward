@@ -11,7 +11,7 @@ export default function FAQ() {
         </h2>
         <div className="faq__list">
           {faq.map((f, i) => (
-            <details key={f.q} className="faq__item reveal" style={{ '--d': `${i * 50}ms` }}>
+            <details key={f.q} className="faq__item px reveal" style={{ '--d': `${i * 50}ms` }}>
               <summary>
                 <span>{f.q}</span>
                 <span className="faq__plus" aria-hidden="true" />

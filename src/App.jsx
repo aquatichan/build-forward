@@ -5,6 +5,7 @@ import Stories from './components/sections/Stories.jsx'
 import Challenges from './components/sections/Challenges.jsx'
 import Awards from './components/sections/Awards.jsx'
 import HowItWorks from './components/sections/HowItWorks.jsx'
+import Hours from './components/sections/Hours.jsx'
 import Schedule from './components/sections/Schedule.jsx'
 import Resources from './components/sections/Resources.jsx'
 import Programs from './components/sections/Programs.jsx'
@@ -20,6 +21,7 @@ import './components/fx/fx.css'
 import './styles/system.css'
 import './styles/light.css'
 import './styles/ui-pass.css'
+import './styles/pixel.css'
 
 // Reveal-on-scroll. Content is visible without JS; the .js class opts into the effect.
 function useReveal() {
@@ -66,6 +68,7 @@ export default function App() {
         <Hero />
         <Stories />
         <HowItWorks />
+        <Hours />
         <Rulebook />
         <Challenges />
         <Schedule />
